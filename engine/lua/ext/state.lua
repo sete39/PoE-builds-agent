@@ -350,7 +350,8 @@ function C.new_set(args)
 	local title = args.title ~= nil and tostring(args.title) or nil
 	if title and not title:match("%S") then error("title must not be blank") end
 	local prev = k.active(b)
-	local i = k.copy(b, title)
+	-- PoB's copy helpers concatenate the source title, which may be nil ("Default")
+	local i = k.copy(b, title or (titleOf(b, k, prev) .. " (Copy)"))
 	if args.activate == false then
 		if k.active(b) ~= prev then k.use(b, prev) end
 	elseif k.active(b) ~= i then
@@ -535,6 +536,9 @@ function C.view(args)
 	end
 	for _, g in ipairs(v.skills or {}) do
 		g.weapon_set = slotWeaponSet(b, g.slot)
+		-- false while bound to the inactive weapon set (PoB still calculates the main skill group)
+		local sg = b.skillsTab.socketGroupList[g.index]
+		g.slot_enabled = not (sg and sg.slotEnabled == false)
 	end
 	-- Masteries with their chosen effect
 	local masteries = {}

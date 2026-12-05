@@ -513,6 +513,7 @@ impl State {
 
     /// `tree_layout` JSON for the session's tree version, cached per game + version.
     pub fn tree_json(&mut self, name: &str) -> Result<Arc<String>> {
+        self.ensure_session(name, None)?; // restores the autosave after a daemon restart
         let s = self.bridge(name)?;
         let game = s.game;
         let version = s.bridge.call("lua", json!({ "code": "return build and build.spec and build.spec.treeVersion" })).ok();
