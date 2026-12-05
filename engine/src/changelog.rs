@@ -12,6 +12,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 pub const UI_COMMANDS: &[&str] = &[
     "alloc_nodes", "dealloc_nodes", "set_config", "set_main_skill", "set_gem", "set_group", "add_item",
     "unequip", "add_skill_group", "remove_skill_group", "set_level", "set_class",
+    // ext/state.lua
+    "set_mastery", "use_set", "new_set", "rename_set", "delete_set", "set_weapon_set", "set_group_slot",
 ];
 
 /// Commands that change the loaded build and therefore land in the change log
@@ -46,6 +48,16 @@ pub fn compute_delta(before: &Value, after: &Value) -> Value {
         }
     }
     Value::Object(out)
+}
+
+/// Whether a logged change altered the build (everything except notes).
+pub fn changes_build(change: &Value) -> bool {
+    change["kind"].as_str() != Some("note")
+}
+
+/// `view.build_rev` for a loaded log: the seq of the last change that altered the build.
+pub fn build_rev(changes: &[Value]) -> u64 {
+    changes.iter().filter(|c| changes_build(c)).filter_map(|c| c["seq"].as_u64()).max().unwrap_or(0)
 }
 
 /// The change-log `kind` for a mutating command.
@@ -171,6 +183,9 @@ pub fn summarize(cmd: &str, args: &Value, result: &Value, before: Option<&Value>
             } else {
                 format!("{verb} {} node{}: {}", done.len(), if done.len() == 1 { "" } else { "s" }, name_list(&done, 6))
             };
+            if let Some(ws) = args["weapon_set"].as_u64().or_else(|| args["weapon_set"].as_f64().map(|f| f as u64)).filter(|w| *w > 0) {
+                s.push_str(&format!(" to weapon set {ws}"));
+            }
             s.push_str(&points_suffix(before, result));
             let failed: Vec<String> = result["failed"].as_array().map(|a| a.iter().map(|f| show(&f["ref"])).collect()).unwrap_or_default();
             if !failed.is_empty() {
@@ -333,6 +348,18 @@ mod tests {
     }
 
     #[test]
+    fn build_rev_skips_notes() {
+        let log = vec![
+            json!({ "seq": 1, "kind": "load" }),
+            json!({ "seq": 2, "kind": "cmd" }),
+            json!({ "seq": 3, "kind": "note" }),
+        ];
+        assert_eq!(build_rev(&log), 2);
+        assert_eq!(build_rev(&[]), 0);
+        assert!(changes_build(&json!({ "kind": "restore" })) && !changes_build(&json!({ "kind": "note" })));
+    }
+
+    #[test]
     fn utc_format() {
         assert_eq!(format_utc(0), "1970-01-01T00:00:00Z");
         assert_eq!(format_utc(951_782_400), "2000-02-29T00:00:00Z");
@@ -358,6 +385,10 @@ mod tests {
             "Set config: Do you have Onslaught? default → on");
         assert_eq!(s("alloc_nodes", json!({}), json!({ "allocated": [{ "id": 1, "name": "A" }, { "id": 2, "name": "B" }], "failed": [], "points_used": 103 })),
             "Allocated 2 nodes: A, B (+3 points)");
+        assert_eq!(s("alloc_nodes", json!({ "weapon_set": 2 }), json!({ "allocated": [{ "id": 1, "name": "A" }], "failed": [], "points_used": 101 })),
+            "Allocated 1 node: A to weapon set 2 (+1 points)");
+        assert_eq!(s("use_set", json!({ "kind": "spec" }), json!({ "_summary": "Tree: A → B" })), "Tree: A → B");
+        assert!(UI_COMMANDS.contains(&"set_mastery") && is_mutating("new_set") && !is_mutating("list_sets"));
         assert_eq!(s("add_item", json!({ "slot": "Ring 1" }), json!({ "name": "Gold Ring" })), "Equipped Gold Ring in Ring 1");
         assert_eq!(s("unequip", json!({ "slot": "Ring 1" }), json!({})), "Unequipped Vermillion Ring from Ring 1");
         assert_eq!(s("set_level", json!({ "level": 95 }), json!({})), "Level 93 → 95");
