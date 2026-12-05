@@ -30,30 +30,43 @@ skills/poe-builds/        The skill: one portable folder. Copy or symlink it int
   knowledge/poe1/         PoE1 mechanics, benchmarks, archetypes, current-patch notes
   knowledge/poe2/         PoE2 mechanics, benchmarks, archetypes, current-patch notes
   scripts/poe-agent       Shim that runs the engine CLI
-engine/                   Python CLI `poe-agent` + Lua bridge into headless Path of Building
-scripts/                  Setup: fetch/pin PoB, install skill into agents
+engine/                   Rust CLI `poe-agent` + Lua bridge into headless Path of Building
+scripts/                  setup.sh (build + fetch PoB for both games), install_skill.sh
 docs/                     Design, data sources & policies, roadmap
 tests/                    Engine tests and fixture builds
 ```
 
 ## Quick start
 
+Needs Rust (cargo), git and LuaJIT 2.1 (`apt install luajit`, `brew install luajit`).
+
 ```bash
-# 1. Engine (Python 3.10+). uv recommended.
-cd engine && uv sync && cd ..
+scripts/setup.sh                  # builds engine/target/release/poe-agent, fetches pinned PoB for poe1+poe2, smoke test
+ln -s "$PWD/engine/target/release/poe-agent" ~/.local/bin/poe-agent   # or set POE_AGENT_BIN
 
-# 2. Path of Building checkouts (pinned in engine/pob-versions.toml) + LuaJIT
-scripts/setup_pob.sh            # needs git, luajit, luarocks (for luautf8)
-
-# 3. Install the skill into your agent(s)
-scripts/install_skill.sh claude   # ~/.claude/skills
-scripts/install_skill.sh codex    # ~/.codex/skills  (repo-local: .agents/skills is already linked)
-scripts/install_skill.sh hermes   # ~/.hermes/skills
+scripts/install_skill.sh claude   # ~/.claude/skills/poe-builds
+scripts/install_skill.sh codex    # ~/.codex/skills/poe-builds
+scripts/install_skill.sh hermes   # ~/.hermes/skills/poe-builds
 ```
 
 Working inside this repo, Claude Code picks the skill up from `.claude/skills/` and Codex
 from `.agents/skills/` (both are symlinks to `skills/poe-builds`).
 
+### Try the engine
+
+```bash
+poe-agent pob load https://pobb.in/<id>        # or a PoB code / file; game auto-detected
+poe-agent pob audit                            # which assumptions inflate the numbers, and by how much
+poe-agent pob validate
+poe-agent market price "Mageblood" --game poe1
+poe-agent version-check
+```
+
+Example `pob audit` finding on a test build: "# of Overlapping Spikes = 8" accounts
+for −87.5% of the DPS, flasks for −43%, Rage 25 for −28%; the Uber preset shows 11.5M
+against 37.5M as authored.
+
 ## Status
 
-Early scaffold. See [docs/roadmap.md](docs/roadmap.md).
+Working engine for both games, skill and knowledge base in place; evals and more engine
+features next. See [docs/roadmap.md](docs/roadmap.md).

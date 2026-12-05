@@ -18,13 +18,13 @@
 │  skills/poe-builds  (SKILL.md → workflows/*.md → knowledge/**/*.md, loaded on demand)        │
 │        │                                   │                                 │                │
 │        ▼                                   ▼                                 ▼                │
-│  poe-agent CLI (engine)            Web search / fetch                 Browser (if available)  │
+│  poe-agent CLI (Rust engine)            Web search / fetch                 Browser (if available)  │
 │   ├─ code: decode/encode PoB codes  (patch notes, guides,             (poe.ninja builds pages,│
 │   ├─ build: summarize/inspect XML    wiki, forum, reddit)              trade listings, JS     │
 │   ├─ pob:  headless PoB calc  ──► Lua bridge ──► PathOfBuilding (PoE1) or PathOfBuilding-PoE2│
 │   ├─ ninja: economy prices (poe.ninja documented endpoints)                                   │
 │   ├─ trade: build trade-site search URLs                                                      │
-│   └─ browse: render a JS page to text (optional, Playwright)                                  │
+│   └─ notes: user-local research notes with source tiers                                       │
 └───────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -41,13 +41,27 @@ Every runtime that supports skills can run a shell command; MCP support varies. 
 prints JSON so agents can parse it. An MCP wrapper over the same functions can be added
 later without changing the skill.
 
+### Language: Rust engine, Lua inside PoB
+
+- The engine is **Rust**: it runs on every agent tool call, so start-up time matters, it
+  ships as one binary (no Python environment for Codex/Hermes users), and the CPU-heavy
+  parts (transpiling PoB's Lua, parsing builds, future tree optimisation) are fast.
+- The calculation hot path stays in **LuaJIT** because it *is* Path of Building.
+  Reimplementing PoB's calcs would drift from the real tool every patch.
+- PoB ships a patched LuaJIT with syntax extensions (`+=`, `continue`, `?.`). `pob setup`
+  transpiles the affected files (`engine/src/luafix.rs`) into an overlay directory that the
+  bridge loads first, so stock LuaJIT 2.1 works and PoB's checkout stays untouched.
+- Booting PoB takes ~6 s, so a local **daemon** keeps bridges alive in named sessions
+  (127.0.0.1, random port and token in `<home>/daemon.json`, idle exit after 30 min).
+  Later calls take milliseconds.
+
 ### Engine: numbers come from Path of Building
 
 - Both PoB forks share most of their structure (`src/HeadlessWrapper.lua`, `Modules/Build`,
   `Modules/Calcs`). The Lua bridge (`engine/lua/bridge.lua`) loads PoB through
   `HeadlessWrapper.lua` and serves a JSON-lines protocol on stdin/stdout:
-  `load_xml`, `stats`, `set_config`, `compare`, ...
-- PoB versions are **pinned** in `engine/pob-versions.toml`. `scripts/setup_pob.sh` checks
+  `load_xml`, `info`, `stats`, `audit`, `validate`, `set_config`, editing primitives...
+- PoB versions are **pinned** in `engine/pob-versions.json`. `poe-agent pob setup` checks
   out the pinned versions. The patch-sync workflow bumps the pin, runs fixture builds,
   and records any differences.
 - The model never invents DPS or EHP numbers. When the engine isn't available, it says
@@ -73,10 +87,13 @@ Rules:
 - `workflows/patch-sync.md` is the procedure for a new patch or league. It covers: read
   patch notes, update `current.md`, flag affected archetypes and benchmarks, bump the
   pinned PoB version, run the fixtures, and commit.
-- Research results worth keeping get written back into `current.md` with source and date,
-  so the knowledge base improves over time instead of being re-researched every session.
+- Research results worth keeping go to **user-local notes** (`poe-agent notes add`, tagged
+  with source tier 1–4), which survive skill reinstalls. Tier 1–2 facts can also be proposed
+  as edits to `current.md` when working in the repo. Tier 3–4 stays marked unverified.
+- `poe-agent version-check` compares the pinned PoB with the latest release tag and lists
+  poe.ninja's leagues, so staleness is detected automatically, not by memory.
 
-## Data sources and policy (summary; details in data-sources.md)
+## Data sources and policy (summary; details in skills/poe-builds/knowledge/principles/data-access.md)
 
 - **Prices:** poe.ninja economy endpoints (`/poe1/api/economy/...`, `/poe2/api/economy/...`).
   These are documented and supported, but with no SLA. Cache responses and keep request
@@ -98,8 +115,9 @@ The most important knowledge files are `principles/build-evaluation.md` and
 `principles/pob-pitfalls.md`. Every review or create workflow ends with a **reality
 check** step that must:
 
-1. Recompute with realistic config (map vs boss presets, uptime-honest buffs).
-2. List each inflated assumption and its effect on DPS.
+1. Run `pob audit`: the engine resets each non-default config option alone, turns flasks
+   off, and evaluates every boss preset, reporting the % effect of each.
+2. List each inflated assumption and its effect on DPS, and recompute with a realistic profile.
 3. Check defence layers against the benchmark for the user's content goal.
 4. Check QoL and playability: movement, ailment handling, mana sustain, clear vs single
    target, button count, how it feels to play.

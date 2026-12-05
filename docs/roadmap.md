@@ -1,0 +1,59 @@
+# Roadmap
+
+Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
+
+## Done
+
+- Rust engine `poe-agent`: PoB code decode/encode and share links, offline build
+  summary, poe.ninja prices (cached), trade URL builder, version check (git tags + poe.ninja
+  leagues), user-local research notes with source tiers.
+- Headless PoB for **both** games via a Lua bridge, kept warm by a local daemon (first load
+  ~6 s, later calls ~ms). PoB's Lua dialect (`+=`, `continue`, `?.`) is transpiled to stock
+  LuaJIT at setup.
+- Engine-level reality check (A): `pob audit` (each non-default config option reset alone
+  with the % effect, flasks off, every boss preset, Full DPS makeup, custom mods, unparsed
+  item lines, PoB warnings) and `pob validate`.
+- Build editing primitives (A): new build, class/ascendancy, allocate/deallocate nodes
+  (PoB pathing), add items from item text, add skill groups, level, data search
+  (gems/uniques/bases from PoB's data).
+- `calc_validity` on load (A): old trees, unparsed mods, pinned game version.
+- Skill: router, 7 workflows, shared principles, per-game knowledge with version headers;
+  PoE2 benchmarks intentionally structural until 1.0 (A).
+
+## Next (high value)
+
+1. **Judgment evals (A)**: 15–30 fixture builds with planted problems and expected findings
+   (custom-mod DPS, 50% shock ticked, Full DPS double count, zero chaos res, magic-find swap,
+   Sanctum runner, legacy item, boss-swap gear). A script runs the review workflow and
+   checks the findings. Rerun on every PoB pin bump and knowledge change.
+2. **Named config profiles (A)**: `pob profile mapping|pinnacle|uber|burst` that apply
+   realistic settings per game in one call, with the as-authored vs profile diff.
+3. **`pob defence` (A)**: max hit per type with flasks/guard/charges off, recovery per second
+   by source, ailment and stun coverage summary.
+4. **Node power / suggestions**: expose PoB's node-power calculation to rank tree nodes by
+   DPS/EHP per point; tree optimisation (wahid/pob-mcp's integer-programming approach is a
+   good reference).
+5. **PoE2 1.0**: when PoB-PoE2 ships 1.0 support, bump the pin, run patch-sync, write
+   real PoE2 benchmarks from HC medians.
+6. **Gem editing**: set gem level/quality/enabled within a group; persist correctly in saves.
+7. **Weapon-set / item-set / skill-set switching** for swap-aware analysis.
+
+## Later
+
+- MCP wrapper over the same engine functions (for runtimes that prefer MCP).
+- Prebuilt engine binaries per platform (GitHub releases) so users don't need Rust.
+- Windows support for the daemon (currently TCP on 127.0.0.1, works cross-platform in
+  principle; untested on Windows) and LuaJIT discovery on Windows.
+- Leveling planner (staged trees per act/level) (A).
+- Craft-or-buy helper with Craft of Exile-style odds (A).
+- Death diagnosis helper using PoE2 1.0's death recap (A).
+- Trade stat-id lookup table (from public trade data the site serves to browsers) so
+  rare-item trade links can include stat filters automatically.
+
+## Known limitations
+
+- PoB-PoE2's latest release (0.23.1) predates 0.5.5 and 1.0.
+- Compound-assignment transpiling evaluates the left side twice (harmless for PoB's code).
+- `continue` inside `repeat … until` places the label before `until` (none in PoB today).
+- PoE2 unique/rare prices: not in poe.ninja's economy API; trade links only.
+- The bridge's `lua` command runs arbitrary Lua inside PoB (local only; for advanced use).
