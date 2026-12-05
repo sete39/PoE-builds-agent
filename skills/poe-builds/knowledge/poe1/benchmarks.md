@@ -4,6 +4,7 @@ game_version: "3.30"
 last_verified: 2026-12-05
 sources:
   - Community heuristics from expert experience (advisor review 2026-12-05). Not GGG figures.
+  - No tier 1–2 source exists for these numbers; checked 2026-12-05 and left tagged [unverified]. Non-numeric checks re-checked against PoB 2.69.0 data and the 3.29 notes (https://poedb.tw/us/Version_3.29.0).
 note: Re-derive each league from HC-ladder medians for comparable builds. Numbers are PoB values with temporary buffs (flasks, guard skills, charges) OFF.
 ---
 
@@ -11,6 +12,8 @@ note: Re-derive each league from HC-ladder medians for comparable builds. Number
 
 These are rules of thumb for *comfortable* play, not hard requirements. Skilled players
 do content with less; HC players want more. Always say they're heuristics.
+**[unverified: every number in this file is an unsourced community heuristic for 3.30;
+replace with observed poe.ninja HC medians when available.]**
 
 ## Defence, by content (softcore)
 
@@ -31,11 +34,12 @@ do content with less; HC players want more. Always say they're heuristics.
 - Spell suppression 100% or an explicit alternative (block, high max res, big ES pool).
 - Block/evasion reliability; ailments (freeze, chill, shock, ignite, bleed, corrupted
   blood, poison); stun; curse sensitivity.
-- Thorns (3.29+) exposure for fast hitters vs rare monsters.
+- Thorns (3.29+: reflect map mods became Physical/Elemental Thorns on rare monsters)
+  exposure for fast hitters.
 - Recovery: at least two sources, one that works on bosses and under no-leech/no-regen mods.
 - Mana and reservation; flask dependence; guard-skill dependence; one-item dependency.
 
-## Damage (very rough, realistic config, Pinnacle preset)
+## Damage (very rough, realistic config, Pinnacle preset) [unverified heuristics]
 
 | Goal | Single-target DPS |
 |---|---|
