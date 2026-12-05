@@ -677,6 +677,175 @@ function commands.validate()
 	return { issues = issues, points_used = used, ascendancy_points_used = ascUsed, level = build.characterLevel }
 end
 
+
+---------------------------------------------------------------------------
+-- UI data: static tree layout, one-call build view, full config option list
+---------------------------------------------------------------------------
+local NODE_TYPE = { Normal = "n", Notable = "N", Keystone = "K", Mastery = "M", Socket = "J",
+	ClassStart = "C", AscendClassStart = "A" }
+
+-- Static passive tree geometry for the loaded build's tree version (cache per version on the client).
+function commands.tree_layout()
+	requireBuild()
+	local t = build.spec.tree
+	local nodes, edges, groups, seen = {}, {}, {}, {}
+	for id, node in pairs(t.nodes) do
+		if node.x and node.y then
+			local gid = node.g or (node.group and node.group.id)
+			if node.group and gid and not groups[tostring(gid)] then
+				groups[tostring(gid)] = { x = node.group.x, y = node.group.y }
+			end
+			nodes[#nodes + 1] = {
+				id = id, x = math.floor(node.x + 0.5), y = math.floor(node.y + 0.5),
+				n = cleanText(node.dn or node.name), t = NODE_TYPE[node.type] or "n",
+				sd = node.sd, g = gid, o = node.o, asc = node.ascendancyName,
+				cls = node.classStartIndex, jewel = node.isJewelSocket or nil,
+				pts = node.passivePointsGranted and node.passivePointsGranted > 0 and node.passivePointsGranted or nil,
+			}
+			for _, otherId in ipairs(node.linkedId or {}) do
+				local other = t.nodes[otherId] or { id = otherId }
+				local a, b = id, otherId
+				if a > b then a, b = b, a end
+				local key = a .. ":" .. b
+				if not seen[key] and node.type ~= "Mastery" and other.type ~= "Mastery"
+					and node.ascendancyName == other.ascendancyName
+					and not (node.type == "ClassStart" and other.ascendancyName) then
+					seen[key] = true
+					-- same group + same orbit => drawn as an arc around the group centre
+					local arc = (node.g == other.g and node.o == other.o and (node.o or 0) > 0) or nil
+					edges[#edges + 1] = { a, b, arc and 1 or 0 }
+				end
+			end
+		end
+	end
+	table.sort(nodes, function(x, y) return x.id < y.id end)
+	return { tree_version = build.spec.treeVersion, bounds = { t.min_x, t.min_y, t.max_x, t.max_y },
+		orbit_radii = t.orbitRadii, groups = groups, nodes = nodes, edges = edges,
+		classes = (function()
+			local res = {}
+			for i, c in pairs(t.classes or {}) do
+				local asc = {}
+				for _, a in ipairs(c.classes or {}) do asc[#asc + 1] = a.name end
+				res[#res + 1] = { index = i, name = c.name, ascendancies = asc }
+			end
+			table.sort(res, function(a, b) return a.index < b.index end)
+			return res
+		end)() }
+end
+
+-- Every config option PoB offers, with current value, default and choices.
+function commands.config_options()
+	requireBuild()
+	local cfg = build.configTab
+	local res, section, seen = {}, nil, {}
+	for _, opt in ipairs(configVarList()) do
+		if opt.section then section = opt.section end
+		local var = opt.var
+		if var and not seen[var] and opt.type then
+			seen[var] = true
+			local v = cfg.input[var]
+			local default = cfg:GetDefaultState(var, opt.type == "check" and "boolean" or (opt.type == "list" and type(v)) or "number")
+			local choices
+			if opt.list then
+				choices = {}
+				for _, c in ipairs(opt.list) do choices[#choices + 1] = { val = c.val, label = cleanText(c.label) } end
+			end
+			res[#res + 1] = { var = var, label = cleanText(opt.label), section = section, type = opt.type,
+				value = v, default = opt.defaultState ~= nil and opt.defaultState or default, choices = choices,
+				tooltip = type(opt.tooltip) == "string" and cleanText(opt.tooltip) or nil,
+				set = v ~= nil and v ~= default or nil }
+		end
+	end
+	return res
+end
+
+local function itemDetail(slotName, item, id)
+	local mods = {}
+	for _, key in ipairs({ "implicitModLines", "explicitModLines" }) do
+		for _, l in ipairs(item[key] or {}) do
+			mods[#mods + 1] = { line = cleanText(l.line), kind = key == "implicitModLines" and "implicit" or "explicit",
+				crafted = l.crafted or nil, unsupported = l.extra and true or nil }
+		end
+	end
+	local raw
+	pcall(function() raw = item:BuildRaw() end)
+	return { slot = slotName, id = id, name = cleanText(item.name), rarity = item.rarity, base = item.baseName,
+		type = item.type, mods = mods, raw = raw }
+end
+
+-- Everything the build UI shows, in one call.
+function commands.view(args)
+	requireBuild()
+	local spec = build.spec
+	local alloc = {}
+	for id in pairs(spec.allocNodes or {}) do alloc[#alloc + 1] = id end
+	table.sort(alloc)
+	local used, ascUsed = spec:CountAllocNodes()
+	local items = {}
+	for slotName, slot in pairs(build.itemsTab.slots or {}) do
+		local id = slot.selItemId
+		local item = id and id ~= 0 and build.itemsTab.items[id]
+		if item then items[#items + 1] = itemDetail(slotName, item, id) end
+	end
+	table.sort(items, function(a, b) return a.slot < b.slot end)
+	local skills = {}
+	for i, sg in ipairs(build.skillsTab.socketGroupList or {}) do
+		local gems = {}
+		for gi, g in ipairs(sg.gemList or {}) do
+			local ge = g.grantedEffect or (g.gemData and g.gemData.grantedEffect)
+			gems[#gems + 1] = { index = gi, name = g.nameSpec or (ge and ge.name), level = g.level, quality = g.quality,
+				enabled = g.enabled ~= false, support = ge and ge.support or false,
+				color = g.gemData and g.gemData.grantedEffect and g.gemData.grantedEffect.color or nil }
+		end
+		local actives = {}
+		for _, a in ipairs(sg.displaySkillList or {}) do
+			actives[#actives + 1] = a.activeEffect and a.activeEffect.grantedEffect and a.activeEffect.grantedEffect.name
+		end
+		skills[#skills + 1] = { index = i, label = sg.label, slot = sg.slot, enabled = sg.enabled ~= false,
+			main = (i == build.mainSocketGroup), main_active = sg.mainActiveSkill or 1, actives = actives,
+			include_full_dps = sg.includeInFullDPS or false, gems = gems }
+	end
+	return {
+		game = gameName(), pob_version = launch and launch.versionNumber or "?",
+		class = spec.curClassName, ascendancy = spec.curAscendClassName, level = build.characterLevel,
+		tree_version = spec.treeVersion, pob_latest_tree = latestTreeVersion,
+		allocated = alloc, points_used = used, ascendancy_points_used = ascUsed,
+		main_skill = mainSkillInfo(), stats = commands.stats({}), skills = skills, items = items,
+		config = configList(), warnings = commands.warnings(),
+	}
+end
+
+local function gemAt(args)
+	local sg = build.skillsTab.socketGroupList[tonumber(args.group_index)]
+	assert(sg, "valid group_index required")
+	return sg, args.gem_index and sg.gemList[tonumber(args.gem_index)]
+end
+
+-- Edit one gem: level, quality, enabled.
+function commands.set_gem(args)
+	requireBuild()
+	local sg, g = gemAt(args)
+	assert(g, "valid gem_index required")
+	if args.level then g.level = tonumber(args.level) end
+	if args.quality then g.quality = tonumber(args.quality) end
+	if args.enabled ~= nil then g.enabled = args.enabled and true or false end
+	build.skillsTab:ProcessSocketGroup(sg)
+	build.skillsTab:AddUndoState()
+	recalc()
+	return { group_index = tonumber(args.group_index), gem = { name = g.nameSpec, level = g.level, quality = g.quality, enabled = g.enabled } }
+end
+
+-- Toggle a socket group, or its Full DPS inclusion.
+function commands.set_group(args)
+	requireBuild()
+	local sg = gemAt(args)
+	if args.enabled ~= nil then sg.enabled = args.enabled and true or false end
+	if args.include_full_dps ~= nil then sg.includeInFullDPS = args.include_full_dps and true or false end
+	build.skillsTab:AddUndoState()
+	recalc()
+	return { group_index = tonumber(args.group_index), enabled = sg.enabled, include_full_dps = sg.includeInFullDPS }
+end
+
 ---------------------------------------------------------------------------
 -- Main loop
 ---------------------------------------------------------------------------

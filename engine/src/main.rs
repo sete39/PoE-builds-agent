@@ -280,6 +280,36 @@ enum PobCmd {
     },
     /// Run a Lua snippet inside PoB with `build` in scope (advanced)
     Lua { code: String },
+    /// Everything a build UI shows in one call (stats, skills, items with mods, allocated nodes, config)
+    View,
+    /// Static passive tree geometry for the loaded build's tree version
+    TreeLayout,
+    /// Every PoB config option with current value, default and choices
+    ConfigOptions,
+    /// Edit a gem: level, quality, enabled
+    SetGem {
+        /// Socket group index (from `pob info`/`pob view`)
+        #[arg(long)]
+        group: u32,
+        /// Gem index within the group (1-based)
+        #[arg(long)]
+        gem: u32,
+        #[arg(long)]
+        level: Option<u32>,
+        #[arg(long)]
+        quality: Option<u32>,
+        #[arg(long)]
+        enabled: Option<bool>,
+    },
+    /// Enable/disable a socket group, or include/exclude it from Full DPS
+    SetGroup {
+        #[arg(long)]
+        group: u32,
+        #[arg(long)]
+        enabled: Option<bool>,
+        #[arg(long)]
+        full_dps: Option<bool>,
+    },
     /// List daemon sessions
     Sessions,
     /// Close the session
@@ -508,6 +538,17 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
             Ok(Value::Object(res))
         }
         PobCmd::Lua { code } => call("lua", json!({ "code": code })),
+        PobCmd::View => call("view", json!({})),
+        PobCmd::TreeLayout => call("tree_layout", json!({})),
+        PobCmd::ConfigOptions => call("config_options", json!({})),
+        PobCmd::SetGem { group, gem, level, quality, enabled } => call(
+            "set_gem",
+            json!({ "group_index": group, "gem_index": gem, "level": level, "quality": quality, "enabled": enabled }),
+        ),
+        PobCmd::SetGroup { group, enabled, full_dps } => call(
+            "set_group",
+            json!({ "group_index": group, "enabled": enabled, "include_full_dps": full_dps }),
+        ),
         PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }
