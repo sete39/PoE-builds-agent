@@ -2,7 +2,9 @@
 
 mod buildxml;
 mod changelog;
+mod cmd_core;
 mod daemon;
+mod lua_ext;
 mod luafix;
 mod market;
 mod pob;
@@ -344,6 +346,9 @@ enum PobCmd {
     },
     /// List daemon sessions
     Sessions,
+    // ---- Feature modules (src/cmd_*.rs): one flatten line each ----
+    #[command(flatten)]
+    Core(cmd_core::Cmd),
     /// Close the session
     Close,
 }
@@ -669,6 +674,8 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
                 "changes": boot["changes"].as_array().map(|a| a.len()).unwrap_or(0) }))
         }
         PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
+        // ---- Feature modules: one arm each ----
+        PobCmd::Core(c) => cmd_core::run(c, session),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }
 }

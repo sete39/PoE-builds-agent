@@ -131,3 +131,20 @@ check** step that must:
 4. Check QoL and playability: movement, ailment handling, mana sustain, clear vs single
    target, button count, how it feels to play.
 5. Report a *confidence* level and what would change the verdict.
+
+## Adding an engine feature
+
+Features are additive so several can be developed in parallel:
+
+1. **Bridge:** `engine/lua/ext/<name>.lua` receives `ctx` (bridge helpers such as
+   `requireBuild`, `recalc`, `snap`, `delta`, `resolveNode`, `newItem`, `configVarList`, plus
+   `ctx.commands`) and adds functions to `ctx.commands`. Register it with one line in
+   `engine/src/lua_ext.rs`. Template: `ext/core.lua`.
+2. **CLI:** `engine/src/cmd_<name>.rs` with its own clap `Cmd` enum and `run(cmd, session)`;
+   add `mod cmd_<name>;`, one `#[command(flatten)]` variant in `PobCmd` and one dispatch arm in
+   `main.rs`. Template: `cmd_core.rs`.
+3. **Edits vs reads:** a command that changes the build must be listed in
+   `changelog::UI_COMMANDS` (logged, undoable, autosaved) and may return `_summary` for the log.
+   Read-only commands (what-if, data, power) must not be listed and must leave the build as
+   they found it.
+4. **Tests:** a smoke step in `tests/smoke.sh` on the current-tree fixtures.

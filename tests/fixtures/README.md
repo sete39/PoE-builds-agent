@@ -8,3 +8,14 @@
 Planned (see docs/roadmap.md): 15–30 fixtures with planted problems and expected findings
 (Full DPS double count, custom mods, 50% shock, zero chaos res, magic-find swap,
 legacy items, Sanctum runner, ...), used as regression evals for the review workflow.
+
+## Current-tree fixtures (authored with the engine, 2026-12-05)
+
+- `poe1/deadeye-la-3.30.xml`: Deadeye level 92 on tree 3_30, Lightning Arrow (main) and Tornado
+  Shot, Wrath/Precision/Herald of Thunder, 102 passives, full rare gear, capped elemental
+  resists, chaos −9%. Authored with `pob new/add-skill/alloc/add-item`; numbers are whatever PoB
+  computes, not a tuned build.
+- `poe2/infernalist-fireball-0.5.xml`: Infernalist level 80 on tree 0_5 (PoB-PoE2 0.23.1),
+  Fireball (main), Flame Wall, Raise Zombie, 76 passives, rare gear, capped elemental resists.
+- Not yet covered (feature acceptance tests will add them): a cluster jewel, a mastery choice,
+  PoE2 weapon set 2, multiple tree specs / item sets.

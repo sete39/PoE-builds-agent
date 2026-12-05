@@ -2,7 +2,8 @@
 # End-to-end smoke test: needs LuaJIT and `poe-agent pob setup` done for the games tested.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-A="${POE_AGENT:-$ROOT/engine/target/debug/poe-agent}"
+A="${POE_AGENT:-${POE_AGENT_BIN:-$ROOT/engine/target/release/poe-agent}}"
+[[ -x "$A" ]] || A="$ROOT/engine/target/debug/poe-agent"
 F="$ROOT/tests/fixtures"
 j() { python3 -c "import sys,json; d=json.load(sys.stdin); $1"; }
 
@@ -29,6 +30,15 @@ boot, _ = json.JSONDecoder().raw_decode(html, html.index(marker) + len(marker))
 assert boot["mode"] == "static" and boot["view"]["class"] == "Marauder" and len(boot["tree"]["nodes"]) > 1000, boot.keys()
 assert "smoke <\\/script>" in html and boot["code"]
 EOF
+
+echo "== current-tree fixtures"
+"$A" pob -s smoke3 load "$F/poe1/deadeye-la-3.30.xml" | j 'assert d["info"]["ascendancy"]=="Deadeye", d'
+"$A" pob -s smoke3 view | j 'assert d["tree_version"]=="3_30" and len(d["skills"])==3 and not any(g.get("unknown") for s in d["skills"] for g in s["gems"]), d["tree_version"]'
+printf 'Rarity: RARE\nTest Loop\nAmethyst Ring\nItem Level: 84\nImplicits: 1\n+20%% to Chaos Resistance\n+50 to maximum Life\n' | "$A" pob -s smoke3 add-item - --slot "Ring 2" | j 'assert d["name"].startswith("Test Loop"), d'
+"$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"]'
+"$A" pob -s smoke3 close >/dev/null
+"$A" pob -s smoke4 load "$F/poe2/infernalist-fireball-0.5.xml" | j 'assert d["info"]["ascendancy"]=="Infernalist", d'
+"$A" pob -s smoke4 close >/dev/null
 
 echo "== poe2 new/edit"
 "$A" pob -s smoke2 new --game poe2 --class Ranger | j 'assert d["class"]=="Ranger"'

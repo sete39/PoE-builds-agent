@@ -198,11 +198,23 @@ impl Bridge {
         if std::fs::read_to_string(&bridge_path).ok().as_deref() != Some(BRIDGE_LUA) {
             std::fs::write(&bridge_path, BRIDGE_LUA)?;
         }
+        // Feature extensions (engine/lua/ext/*.lua), written next to the bridge.
+        let ext_dir = home().join("ext");
+        std::fs::create_dir_all(&ext_dir)?;
+        let mut ext_paths = Vec::new();
+        for (name, code) in crate::lua_ext::EXT {
+            let p = ext_dir.join(format!("{name}.lua"));
+            if std::fs::read_to_string(&p).ok().as_deref() != Some(*code) {
+                std::fs::write(&p, code)?;
+            }
+            ext_paths.push(p.to_string_lossy().into_owned());
+        }
         let luajit = std::env::var("POE_AGENT_LUAJIT").unwrap_or_else(|_| "luajit".into());
         let mut child = Command::new(luajit)
             .arg(&bridge_path)
             .current_dir(&src)
             .env("POE_AGENT_OVERLAY", overlay_dir(&dir))
+            .env("POE_AGENT_EXT", ext_paths.join(";"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(if std::env::var("POE_AGENT_DEBUG").is_ok() { Stdio::inherit() } else { Stdio::null() })

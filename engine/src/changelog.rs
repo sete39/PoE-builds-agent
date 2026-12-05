@@ -6,7 +6,9 @@ use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// Bridge commands the build UI may run through `POST /api/cmd` (docs/ui.md).
+/// Bridge commands the build UI may run through `POST /api/cmd` (docs/ui.md). Every command that
+/// changes the build must be listed here (or in `is_mutating`) so it is logged, undoable and
+/// autosaved. Read-only commands (what-if, data, power) must NOT be listed.
 pub const UI_COMMANDS: &[&str] = &[
     "alloc_nodes", "dealloc_nodes", "set_config", "set_main_skill", "set_gem", "set_group", "add_item",
     "unequip", "add_skill_group", "remove_skill_group", "set_level", "set_class",
@@ -295,7 +297,8 @@ pub fn summarize(cmd: &str, args: &Value, result: &Value, before: Option<&Value>
             s
         }
         "new_build" => format!("New build: {}", fmt_class(result)),
-        _ => cmd.to_string(),
+        // Feature commands describe themselves: a bridge command may return `_summary`.
+        _ => result["_summary"].as_str().map(String::from).unwrap_or_else(|| cmd.to_string()),
     };
     if s.is_empty() { cmd.to_string() } else { s }
 }

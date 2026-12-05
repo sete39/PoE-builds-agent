@@ -241,6 +241,14 @@ local function configList()
 	return res
 end
 
+-- PoB 2.69+ constructs objects as new("Item"):Item(raw); older forks (PoB-PoE2 0.23) as
+-- new("Item", raw). The new style rejects the extra argument before doing anything.
+local function newItem(raw)
+	local ok, obj = pcall(new, "Item", raw)
+	if ok then return obj end
+	return new("Item"):Item(raw)
+end
+
 local function recalc()
 	build.buildFlag = true
 	frame()
@@ -460,7 +468,7 @@ end
 
 function commands.add_item(args)
 	requireBuild()
-	local item = new("Item", assert(args.text, "args.text (item text as copied in game) required"))
+	local item = newItem((assert(args.text, "args.text (item text as copied in game) required")))
 	if not item.base then error("PoB could not parse the item base") end
 	item:NormaliseQuality()
 	local slot = args.slot and build.itemsTab.slots[args.slot]
@@ -495,7 +503,14 @@ function commands.add_skill_group(args)
 	requireBuild()
 	-- text format, one gem per line: "Gem Name 20/20 1" (level/quality count); optional "Slot: X", "Label: Y"
 	local before = #build.skillsTab.socketGroupList
-	build.skillsTab:PasteSocketGroup(assert(args.text, "args.text required"))
+	-- PoB wants "Name 20/20 1" (trailing count); accept "Name 20/20" too.
+	local text = assert(args.text, "args.text required"):gsub("[^\n]+", function(l)
+		-- PoB names supports without the in-game " Support" suffix.
+		l = l:gsub(" Support( %d+/%d+)", "%1")
+		if l:match("%d+/%d+%s*%a*%s*$") then return (l:gsub("%s*$", "")) .. " 1" end
+		return l
+	end)
+	build.skillsTab:PasteSocketGroup(text)
 	if #build.skillsTab.socketGroupList == before then error("no gems parsed; format is 'Gem Name 20/20 1' per line") end
 	local idx = #build.skillsTab.socketGroupList
 	build.skillsTab:ProcessSocketGroup(build.skillsTab.socketGroupList[idx])
@@ -881,6 +896,26 @@ function commands.set_group(args)
 	build.skillsTab:AddUndoState()
 	recalc()
 	return { group_index = tonumber(args.group_index), enabled = sg.enabled, include_full_dps = sg.includeInFullDPS }
+end
+
+---------------------------------------------------------------------------
+-- Extensions: feature modules in engine/lua/ext/*.lua (embedded in the engine, written to
+-- <home>/ext/ and listed in POE_AGENT_EXT). Each file is a chunk receiving `ctx` and adding
+-- functions to ctx.commands. Bridge helpers are local to this file, so they are passed in.
+---------------------------------------------------------------------------
+local ctx = {
+	commands = commands, json = json, build = function() return build end,
+	requireBuild = requireBuild, recalc = recalc, frame = frame, cleanText = cleanText,
+	numericOutput = numericOutput, KEY_STATS = KEY_STATS, mainSkillInfo = mainSkillInfo,
+	socketGroups = socketGroups, configVarList = configVarList, configList = configList,
+	configResetValue = configResetValue, snap = snap, delta = delta, resolveNode = resolveNode,
+	unsupportedLines = unsupportedLines, gameName = gameName, itemDetail = itemDetail,
+	NODE_TYPE = NODE_TYPE, newItem = newItem,
+}
+for path in (os.getenv("POE_AGENT_EXT") or ""):gmatch("[^;]+") do
+	local chunk, err = l_loadfile(path)
+	if not chunk then error("extension " .. path .. ": " .. tostring(err)) end
+	chunk(ctx)
 end
 
 ---------------------------------------------------------------------------
