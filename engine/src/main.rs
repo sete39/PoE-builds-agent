@@ -61,6 +61,13 @@ enum Cmd {
     VersionCheck,
     /// Transpile a PoB-dialect Lua file to standard Lua (debugging)
     Luafix { file: String },
+    /// User-local research notes (survive skill reinstalls), tagged by source tier
+    Notes {
+        #[command(subcommand)]
+        cmd: NotesCmd,
+    },
+    /// Print where poe-agent keeps data (PoB checkouts, cache, notes)
+    Paths,
     /// Background daemon that keeps PoB loaded between calls
     Daemon {
         #[command(subcommand)]
@@ -74,6 +81,36 @@ enum CodeCmd {
     Decode { build: String },
     /// XML file (or - for stdin) → code
     Encode { file: String },
+}
+
+#[derive(Subcommand)]
+enum NotesCmd {
+    /// Show notes for a game (newest last)
+    Show {
+        #[arg(long, value_enum)]
+        game: Game,
+        /// Only notes for this game version (e.g. 3.30)
+        #[arg(long)]
+        version: Option<String>,
+    },
+    /// Append a dated note
+    Add {
+        #[arg(long, value_enum)]
+        game: Game,
+        /// Game version the note applies to (e.g. 3.30, 0.5, 1.0)
+        #[arg(long)]
+        version: String,
+        /// Source tier: 1 official/PoB-verified, 2 datamined/wiki, 3 curated guide, 4 community signal
+        #[arg(long)]
+        tier: u8,
+        /// Source URL or description
+        #[arg(long)]
+        source: String,
+        /// Topic keyword(s), e.g. "prices", "Winter Orb", "meta"
+        #[arg(long)]
+        topic: String,
+        text: String,
+    },
 }
 
 #[derive(Subcommand)]
@@ -339,6 +376,9 @@ fn run(cli: Cli) -> Result<Value> {
             DaemonCmd::Stop => daemon::stop(),
         },
         Cmd::VersionCheck => version_check(),
+        Cmd::Paths => Ok(json!({ "home": pob::home(), "poe1_pob": pob::checkout_dir(Game::Poe1), "poe2_pob": pob::checkout_dir(Game::Poe2),
+            "cache": pob::home().join("cache"), "notes": pob::home().join("notes") })),
+        Cmd::Notes { cmd } => notes_cmd(cmd),
         Cmd::Market { cmd } => market_cmd(cmd),
         Cmd::Pob { session, cmd } => pob_cmd(&session, cmd),
     }
@@ -520,4 +560,39 @@ fn latest_tag(repo: &str, pinned: &str) -> Result<String> {
         }
     }
     best.map(|(_, t)| t).ok_or_else(|| anyhow!("no version tags found"))
+}
+
+fn notes_path(game: Game) -> std::path::PathBuf {
+    pob::home().join("notes").join(format!("{}.jsonl", game.as_str()))
+}
+
+fn notes_cmd(cmd: NotesCmd) -> Result<Value> {
+    match cmd {
+        NotesCmd::Add { game, version, tier, source, topic, text } => {
+            if !(1..=4).contains(&tier) {
+                bail!("tier must be 1-4");
+            }
+            let path = notes_path(game);
+            std::fs::create_dir_all(path.parent().unwrap())?;
+            let date = std::process::Command::new("date").arg("+%Y-%m-%d").output().ok()
+                .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default();
+            let entry = json!({ "date": date, "game_version": version, "tier": tier, "source": source, "topic": topic, "text": text,
+                "verified": tier <= 2 });
+            let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&path)?;
+            use std::io::Write;
+            writeln!(f, "{entry}")?;
+            Ok(json!({ "added": entry, "file": path }))
+        }
+        NotesCmd::Show { game, version } => {
+            let path = notes_path(game);
+            let text = std::fs::read_to_string(&path).unwrap_or_default();
+            let notes: Vec<Value> = text
+                .lines()
+                .filter_map(|l| serde_json::from_str::<Value>(l).ok())
+                .filter(|n| version.as_deref().is_none_or(|v| n["game_version"].as_str() == Some(v)))
+                .collect();
+            Ok(json!({ "file": path, "count": notes.len(), "notes": notes,
+                "reminder": "Tier 3-4 notes are unverified signal; re-check before stating them as fact." }))
+        }
+    }
 }

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Locate and run the poe-agent engine binary.
+# Order: $POE_AGENT_BIN, poe-agent on PATH, a build inside the repo this skill came from.
+set -euo pipefail
+if [[ -n "${POE_AGENT_BIN:-}" && -x "$POE_AGENT_BIN" ]]; then exec "$POE_AGENT_BIN" "$@"; fi
+if command -v poe-agent >/dev/null 2>&1; then exec poe-agent "$@"; fi
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+for cand in "$here/../../../engine/target/release/poe-agent" "$here/../../../engine/target/debug/poe-agent"; do
+  if [[ -x "$cand" ]]; then exec "$cand" "$@"; fi
+done
+echo '{"error": "poe-agent engine not found. Build it: cd engine && cargo build --release, then put target/release/poe-agent on PATH or set POE_AGENT_BIN."}'
+exit 1
