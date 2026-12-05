@@ -249,6 +249,39 @@ local function newItem(raw)
 	return new("Item"):Item(raw)
 end
 
+-- Custom modifiers: PoB 2.69+ keeps them as blocks per config set (customModsList); older
+-- forks (PoB-PoE2 0.23) as one text field, configTab.input.customMods.
+local function customModBlocks()
+	local cfg = build.configTab
+	local set = cfg.configSets and cfg.configSets[cfg.activeConfigSetId]
+	if set and set.customModsList then
+		local res = {}
+		for _, b in ipairs(set.customModsList) do
+			if b.text and b.text:match("%S") then
+				res[#res + 1] = { title = b.title, enabled = b.enabled ~= false, text = b.text }
+			end
+		end
+		return res, set.customModsList
+	end
+	local t = cfg.input.customMods
+	if t and t:match("%S") then return { { title = "Custom", enabled = true, text = t } }, nil end
+	return {}, nil
+end
+
+-- Turn all custom mods off (returns a function that restores them).
+local function disableCustomMods()
+	local cfg = build.configTab
+	local _, list = customModBlocks()
+	if list then
+		local saved = {}
+		for i, b in ipairs(list) do saved[i] = b.enabled; b.enabled = false end
+		return function() for i, b in ipairs(list) do b.enabled = saved[i] end end
+	end
+	local t = cfg.input.customMods
+	cfg.input.customMods = nil
+	return function() cfg.input.customMods = t end
+end
+
 local function recalc()
 	build.buildFlag = true
 	frame()
@@ -643,6 +676,17 @@ function commands.audit(args)
 		entries[#entries + 1] = { kind = "flasks", slots = flaskSlots, effect_when_reset = delta(base, snap()) }
 		setActive(true); recalc()
 	end
+	-- 2b. Custom modifiers: the classic way to make PoB say anything.
+	local customs = customModBlocks()
+	local anyOn = false
+	for _, b in ipairs(customs) do if b.enabled then anyOn = true end end
+	if anyOn then
+		local restore = disableCustomMods()
+		cfg:BuildModList(); recalc()
+		entries[#entries + 1] = { kind = "custom_mods", blocks = customs, effect_when_reset = delta(base, snap()) }
+		restore()
+		cfg:BuildModList(); recalc()
+	end
 	-- 3. Boss presets (realistic targets).
 	local bossOpt
 	for _, opt in ipairs(configVarList()) do if opt.var == "enemyIsBoss" then bossOpt = opt end end
@@ -679,7 +723,7 @@ function commands.audit(args)
 		boss_presets = bosses,
 		full_dps_groups = fullDps,
 		full_dps_skills = fullDpsSkills,
-		custom_mods = cfg.input.customMods,
+		custom_mods = customModBlocks(),
 		unsupported_item_lines = unsupportedLines(),
 		pob_warnings = commands.warnings(),
 	}
@@ -863,7 +907,7 @@ function commands.view(args)
 		points_max = maxAt100 - (100 - (build.characterLevel or 100)), points_max_at_100 = maxAt100,
 		ascendancy_points_max = 8, unsupported_item_lines = unsupportedLines(),
 		main_skill = mainSkillInfo(), stats = commands.stats({}), skills = skills, items = items,
-		config = configList(), warnings = commands.warnings(),
+		config = configList(), warnings = commands.warnings(), custom_mods = customModBlocks(),
 	}
 end
 
@@ -910,7 +954,7 @@ local ctx = {
 	socketGroups = socketGroups, configVarList = configVarList, configList = configList,
 	configResetValue = configResetValue, snap = snap, delta = delta, resolveNode = resolveNode,
 	unsupportedLines = unsupportedLines, gameName = gameName, itemDetail = itemDetail,
-	NODE_TYPE = NODE_TYPE, newItem = newItem,
+	NODE_TYPE = NODE_TYPE, newItem = newItem, customModBlocks = customModBlocks,
 }
 for path in (os.getenv("POE_AGENT_EXT") or ""):gmatch("[^;]+") do
 	local chunk, err = l_loadfile(path)
