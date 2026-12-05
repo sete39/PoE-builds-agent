@@ -7,3 +7,6 @@ __pycache__/
 vendor/
 # Local caches
 .cache/
+
+# Rust build output
+target/
