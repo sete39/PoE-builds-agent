@@ -48,7 +48,7 @@ pub fn get_json(url: &str, ttl_secs: u64) -> Result<Value> {
     if let Some(v) = cache_get(url, Duration::from_secs(ttl_secs)) {
         return Ok(v);
     }
-    let mut resp = ureq::get(url)
+    let mut resp = crate::http().get(url)
         .header("User-Agent", crate::USER_AGENT)
         .call()
         .with_context(|| format!("GET {url}"))?;

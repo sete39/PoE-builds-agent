@@ -13,6 +13,19 @@ use serde_json::{Map, Value, json};
 
 use pob::Game;
 
+/// Shared HTTP agent using the OS trust store (works behind TLS-inspecting proxies).
+pub fn http() -> &'static ureq::Agent {
+    static AGENT: std::sync::OnceLock<ureq::Agent> = std::sync::OnceLock::new();
+    AGENT.get_or_init(|| {
+        use ureq::tls::{RootCerts, TlsConfig};
+        ureq::Agent::config_builder()
+            .tls_config(TlsConfig::builder().root_certs(RootCerts::PlatformVerifier).build())
+            .timeout_global(Some(std::time::Duration::from_secs(30)))
+            .build()
+            .into()
+    })
+}
+
 pub const USER_AGENT: &str = concat!("poe-builds-agent/", env!("CARGO_PKG_VERSION"), " (open-source build assistant)");
 
 #[derive(Parser)]
@@ -465,8 +478,9 @@ fn version_check() -> Result<Value> {
     for game in [Game::Poe1, Game::Poe2] {
         let pin = pob::pin(game)?;
         let repo = pin.repo.trim_end_matches(".git").replace("https://github.com/", "");
-        let latest = market::get_json(&format!("https://api.github.com/repos/{repo}/releases/latest"), 3600)
-            .map(|v| json!({ "tag": v["tag_name"], "published": v["published_at"], "url": v["html_url"] }))
+        let _ = &repo;
+        let latest = latest_tag(&pin.repo, &pin.git_ref)
+            .map(|t| json!({ "tag": t, "source": "git ls-remote" }))
             .unwrap_or_else(|e| json!({ "error": format!("{e:#}") }));
         let leagues = market::leagues(game).unwrap_or_else(|e| json!({ "error": format!("{e:#}") }));
         let installed = pob::status(game);
@@ -480,4 +494,30 @@ fn version_check() -> Result<Value> {
     }
     out.insert("advice".into(), json!("If a newer PoB release exists, follow workflows/patch-sync.md. If the game patched but PoB did not, treat PoB numbers as approximate and say so."));
     Ok(Value::Object(out))
+}
+
+/// Highest vX.Y.Z tag of a git remote with the same major version as the pin
+/// (no GitHub API, no rate limits; the PoE2 repo also carries old v2.x PoE1 tags).
+fn latest_tag(repo: &str, pinned: &str) -> Result<String> {
+    let major = pinned.trim_start_matches('v').split('.').next().and_then(|m| m.parse::<u64>().ok());
+    let out = std::process::Command::new("git").args(["ls-remote", "--tags", "--refs", repo]).output()?;
+    if !out.status.success() {
+        bail!("git ls-remote failed: {}", String::from_utf8_lossy(&out.stderr));
+    }
+    let text = String::from_utf8_lossy(&out.stdout);
+    let mut best: Option<(Vec<u64>, String)> = None;
+    for line in text.lines() {
+        let Some(tag) = line.split("refs/tags/").nth(1) else { continue };
+        let Some(ver) = tag.strip_prefix('v') else { continue };
+        let parts: Option<Vec<u64>> = ver.split('.').map(|p| p.parse().ok()).collect();
+        if let Some(parts) = parts {
+            if major.is_some_and(|m| parts.first() != Some(&m)) {
+                continue;
+            }
+            if best.as_ref().is_none_or(|(b, _)| parts > *b) {
+                best = Some((parts, tag.to_string()));
+            }
+        }
+    }
+    best.map(|(_, t)| t).ok_or_else(|| anyhow!("no version tags found"))
 }

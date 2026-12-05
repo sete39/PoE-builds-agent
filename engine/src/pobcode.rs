@@ -29,7 +29,7 @@ pub fn encode(xml: &str) -> Result<String> {
 }
 
 fn http_get(url: &str) -> Result<String> {
-    let mut resp = ureq::get(url)
+    let mut resp = crate::http().get(url)
         .header("User-Agent", crate::USER_AGENT)
         .call()
         .with_context(|| format!("GET {url}"))?;
