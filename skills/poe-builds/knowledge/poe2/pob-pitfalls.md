@@ -3,9 +3,11 @@ game: poe2
 game_version: "0.5"
 pob_version: "0.23.1"
 last_verified: 2026-12-05
-expires: 2026-12-11 (PoE2 1.0); re-verify everything after a PoB-PoE2 release supports 1.0
+expires: 2026-12-11 (PoE2 1.0); needs a full 1.0 pass once a PoB-PoE2 release supports 1.0
 sources:
-  - PoB-PoE2 0.23.1 source (Modules/ConfigOptions.lua, Modules/Data.lua)
+  - PoB-PoE2 0.23.1 data (Modules/ConfigOptions.lua var names, labels, defaults and boss presets; Modules/Data.lua; Modules/CalcSetup.lua; Modules/CalcDefence.lua; Data/Misc.lua; Data/Skills/sup_dex.lua; GameVersions.lua tree list ends at 0_5), checked 2026-12-05
+  - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; fetched 2026-12-05)
+  - poe-agent version-check 2026-12-05 (latest PoB-PoE2 tag v0.23.1)
   - Advisor review 2026-12-05 (expert knowledge, lower confidence for PoE2)
 ---
 
@@ -24,15 +26,22 @@ audit` measures each setting on the actual build; this file says what's realisti
 
 ## Enemy setup
 
-- **`enemyIsBoss`**: `None`, `Boss`, `Pinnacle`, `Uber`. PoB presets (0.23.1): Standard
-  +30% elemental res; Pinnacle +50% elemental res, boss armour/evasion, more boss damage
-  and penetration; Uber adds 70% less damage taken. (PoE2 presets don't add chaos res.)
-  Quote Pinnacle/Uber for bossing claims.
+- **`enemyIsBoss`** ("Is the enemy a Boss?"): `None`, `Boss`, `Pinnacle`, `Uber`.
+  **Default is `Pinnacle`** (`defaultIndex = 3`); a build that doesn't store it loads as
+  Pinnacle. PoB presets (0.23.1): Standard +30% elemental res; Pinnacle +50% elemental
+  res, boss armour/evasion, more boss damage and penetration; Uber adds 70% less damage
+  taken. Enemy level 82 in all presets; chaos res placeholder 0 (no chaos res added).
+  Every boss preset also gives the enemy **50% less curse effect, 50% less exposure
+  effect, 50% less slow effect** and a much higher poise (stun) threshold, so curse,
+  exposure and stun value drop on bosses. Quote Pinnacle/Uber for bossing claims.
 - **Payoff conditions assumed permanent**: `conditionEnemyArmourBroken` (fully broken
   armour), `conditionEnemyFrozen`, `conditionEnemyElectrocuted`, `conditionEnemyPinned`,
   `conditionEnemyHeavyStunned`, `conditionEnemyImmobilised`, `conditionEnemyDazed`,
-  `conditionEnemyBlinded`, exposure (`conditionEnemyFireExposure` etc.), critical weakness,
-  marks. On bosses, freeze/electrocute/stun build-up is slow and thresholds rise after each
+  `conditionEnemyBlinded`, exposure (`conditionEnemyFireExposure`,
+  `conditionEnemyColdExposure`, `conditionEnemyLightningExposure`; −20% res each in
+  0.23.1, halved on bosses), critical weakness (`conditionEnemyCriticalWeakness`,
+  `enemyCriticalWeaknessStacks`), marks (`conditionCastMarkRecently` and skill-specific
+  ones). `conditionEnemyArmourBroken` ("Is enemy Armour Broken?") means **fully** broken. On bosses, freeze/electrocute/stun build-up is slow and thresholds rise after each
   application, so uptime is a **fraction**. Model the payoff window separately from
   sustained DPS.
 - **Shock**: `conditionEnemyShocked` + `conditionShockEffect`, `conditionShockConsumed`.
@@ -49,20 +58,22 @@ audit` measures each setting on the actual build; this file says what's realisti
 - **Charges consumed by skills** at max: `usePowerCharges`, `useFrenzyCharges`,
   `useEnduranceCharges`. Generation must match the consumption rate.
 - **Combo, Rage, Seals, infusions, perfect-timing bonuses** at max: `multiplierCombo`,
-  `multiplierRage`, `infusedChannellingInfusion`, stages (`whirlwindStages` and others).
-  0.5 changed Combo (cap 10, +4% per combo on Culmination II) and unified Seals; values
-  from older guides are wrong.
+  `multiplierRage`, `infusedChannellingInfusion`, `waitForMaxSeals`, stages
+  (`whirlwindStages` and others). 0.5 changed Culmination II (up to 10 Combo, previously
+  20; 4% more damage per Combo, previously 2%) and made all Seal supports share one Seal
+  concept; values from older guides are wrong.
 - **Recently/kill conditions**: `conditionKilledRecently` and multipliers, `conditionCritRecently`,
   `conditionFrozenEnemyRecently`, `multiplierShockedEnemyKilledRecently`: false on bosses.
-- **Buffs**: `buffOnslaught`, `buffAdrenaline`, `buffElusive`, `multiplierTailwind`,
-  `overrideFortification`: need a source and uptime.
+- **Buffs**: `buffOnslaught`, `buffAdrenaline`, `buffElusive`, `multiplierTailwind`
+  (Tailwind stacks), `overrideFortification`: need a source and uptime.
 - **Attack time**: slams have fixed added attack time; verify time per use vs claims.
 - **Triggers and meta gems**: energy generation varies by enemy rarity and ailment
   application; reservation is paid in Spirit.
 - **Weapon sets**: Spirit from the second weapon set and passives allocated to a weapon
   set apply only while that set is active. PoB shows one set at a time.
 - **Presence-limited effects** (auras, some minion/debuff effects) need you near the target.
-- **Poison/bleed**: default poison stack limit is 1 unless raised; bleed bonuses vs moving
+- **Poison/bleed**: default poison stack limit is 1 unless raised (PoB base
+  `PoisonStacksMax` 1); bleed bonuses vs moving
   or aggravated targets are situational.
 - **Minions**: count limited by Spirit; revive timers and boss AoE make uptime < 100%.
 - **Mana**: high gem levels are costly; check cost/s against regen/leech and flask reliance.
@@ -70,9 +81,12 @@ audit` measures each setting on the actual build; this file says what's realisti
 ## Defence calcs
 
 - Flasks aren't instant; charms only trigger on their condition.
-- **ES recharge was heavily nerfed in 0.5**: old ES benchmarks are wrong.
-- Leech: one instance per resource with a per-hit cap (40,000 in 0.5).
-- **Deflect** (formula changed in 0.5) and **Runic Ward** (new in 0.5) change the
-  armour/evasion maths. Confirm PoB-PoE2 models them for the user's version.
+- **ES recharge was nerfed in 0.5** (e.g. small faster-start passives 6%, previously
+  15%; many notables changed): old ES benchmarks are wrong.
+- Leech: one instance per resource; hits above 40,000 damage are treated as 40,000 for
+  leech (0.5 notes; PoB `EffectiveMaxDamageForLeech` 40000).
+- **Deflect** (0.5 formula: chance = 150 × (1 − A / (A + 0.12 × D)), capped at 95%) is
+  modelled in PoB-PoE2 0.23.1. **Runic Ward** (new in 0.5) appears in 0.23.1 as Ward
+  [unverified: how completely its 0.5 behaviour is modelled]. Re-check both for 1.0.
 - Player stun, freeze and ailment thresholds are real failure points EHP doesn't show.
 - Max hit with temporary buffs on is the best case; report the floor.
