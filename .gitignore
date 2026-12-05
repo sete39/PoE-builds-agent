@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+# Path of Building checkouts fetched by scripts/setup_pob.sh
+vendor/
+# Local caches
+.cache/
