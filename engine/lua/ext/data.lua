@@ -85,6 +85,15 @@ local function maxLevel(ge)
 	return m
 end
 
+local function levelSpan(ge)
+	local ks = {}
+	for l in pairs(ge.levels or {}) do if type(l) == "number" then ks[#ks + 1] = l end end
+	table.sort(ks)
+	if #ks == 0 then return "none" end
+	if ks[#ks] - ks[1] + 1 == #ks then return ks[1] == ks[#ks] and tostring(ks[1]) or (ks[1] .. "-" .. ks[#ks]) end
+	return table.concat(ks, ",")
+end
+
 local function levelExists(ge, level)
 	if not ge.levels[level] then return false end
 	for _, set in ipairs(ge.statSets or {}) do
@@ -233,7 +242,7 @@ local function effectDetail(gem, ge, level, quality, primary)
 		d.at_level = levelFields(ge, level)
 		d.stat_sets = effectStatSets(ge, inst)
 	else
-		d.note = ("no level %d data for this effect (max %d)"):format(level, maxLevel(ge))
+		d.note = ("no level %d data for this effect (levels %s)"):format(level, levelSpan(ge))
 	end
 	if primary or ge.qualityStats or ge.altQualityStats then d.quality_effects = qualityEffects(ge, quality) end
 	return d
@@ -306,9 +315,13 @@ function commands.data_gem(args)
 	local gem = findGem(assert(args.name, "args.name required"))
 	local ge = gem.grantedEffect
 	local quality = tonumber(args.quality) or 0
-	local level = tonumber(args.level) or gem.naturalMaxLevel or maxLevel(ge)
+	local level = tonumber(args.level)
+	if not level then
+		level = gem.naturalMaxLevel
+		if not (level and ge.levels[level]) then level = maxLevel(ge) end
+	end
 	if not ge.levels[level] then
-		error(("%s has no level %d in PoB data (levels 1-%d)"):format(gem.name, level, maxLevel(ge)))
+		error(("%s has no level %d in PoB data (levels %s)"):format(gem.name, level, levelSpan(ge)))
 	end
 	local attr, colour = gemAttribute(gem)
 	local res = {
@@ -330,7 +343,7 @@ function commands.data_gem(args)
 			l = tonumber(l)
 			if not levelExists(ge, l) then
 				res.levels[#res.levels + 1] = { level = l, missing = true,
-					note = ("no level %d in PoB data (max %d)"):format(l, maxLevel(ge)) }
+					note = ("no level %d in PoB data (levels %s)"):format(l, levelSpan(ge)) }
 			else
 				local row = { level = l, requirements = gemRequirements(gem, ge, l), effects = {} }
 				for i, e in ipairs(effectsOf(gem)) do
