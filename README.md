@@ -62,11 +62,26 @@ poe-agent market price "Mageblood" --game poe1
 poe-agent version-check
 ```
 
+### Build UI
+
+```bash
+poe-agent pob load <code|url|file> -s mine
+poe-agent ui -s mine                            # PoB-like page on 127.0.0.1, live PoB recalculation
+poe-agent pob changes -s mine                   # what you changed in the page (the agent reads this)
+poe-agent pob report -s mine --out build.html   # self-contained page, no engine needed (e.g. a Claude artifact)
+poe-agent pob save --code -s mine               # PoB import code
+```
+
+The page has a stats sidebar, the passive tree (click to allocate), skills and gems, items,
+every config option, a reality-check tab with the agent's findings and the audit, a change
+log with notes for the agent and undo, and export. Edits made there run in the same PoB
+session the agent uses, so it sees them. See [docs/ui.md](docs/ui.md).
+
 Example `pob audit` finding on a test build: "# of Overlapping Spikes = 8" accounts
 for −87.5% of the DPS, flasks for −43%, Rage 25 for −28%; the Uber preset shows 11.5M
 against 37.5M as authored.
 
 ## Status
 
-Working engine for both games, skill and knowledge base in place; evals and more engine
-features next. See [docs/roadmap.md](docs/roadmap.md).
+Working engine for both games, build UI, skill and knowledge base in place; evals and
+more engine features next. See [docs/roadmap.md](docs/roadmap.md).

@@ -17,7 +17,12 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
   (PoB pathing), add items from item text, add skill groups, level, data search
   (gems/uniques/bases from PoB's data).
 - `calc_validity` on load (A): old trees, unparsed mods, pinned game version.
-- Skill: router, 7 workflows, shared principles, per-game knowledge with version headers;
+- Build UI (`poe-agent ui`, `pob report`): PoB-like page served by the daemon with live PoB
+  recalculation, a change log the agent reads (`pob changes`), notes for the agent, undo, agent
+  findings in the page (`pob findings set`), and a self-contained static report. Export to
+  PoB verified lossless on the fixtures (stats, gems, items, tree, gem/group edits).
+- Gem editing (`pob set-gem`, `pob set-group`).
+- Skill: router, 8 workflows, shared principles, per-game knowledge with version headers;
   PoE2 benchmarks intentionally structural until 1.0 (A).
 
 ## Next (high value)
@@ -35,7 +40,9 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
    good reference).
 5. **PoE2 1.0**: when PoB-PoE2 ships 1.0 support, bump the pin, run patch-sync, write
    real PoE2 benchmarks from HC medians.
-6. **Gem editing**: set gem level/quality/enabled within a group; persist correctly in saves.
+6. **UI gaps**: cluster-jewel subgraphs on the tree, mastery effect choice, per-line item mod
+   kinds (crafted/fractured/enchant) from the bridge, PoE2 class start nodes, item sets and
+   tree specs, mark the audit stale after edits.
 7. **Weapon-set / item-set / skill-set switching** for swap-aware analysis.
 
 ## Later
@@ -55,5 +62,8 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
 - PoB-PoE2's latest release (0.23.1) predates 0.5.5 and 1.0.
 - Compound-assignment transpiling evaluates the left side twice (harmless for PoB's code).
 - `continue` inside `repeat … until` places the label before `until` (none in PoB today).
+- The daemon exits after 30 min with no requests; an open UI keeps it alive by polling.
+- Claude artifacts can't reach the local engine, so a published report can't recalculate:
+  edits there become a "requested changes" list to paste back to the agent.
 - PoE2 unique/rare prices: not in poe.ninja's economy API; trade links only.
 - The bridge's `lua` command runs arbitrary Lua inside PoB (local only; for advanced use).
