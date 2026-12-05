@@ -2,6 +2,8 @@
 scope: both games
 lifetime: durable (principles)
 last_verified: 2026-12-05
+sources:
+  - PoB 2.69.0 data and PoB-PoE2 0.23.1 data (enemyIsBoss default, Modules/ConfigOptions.lua; game-specific lines only, checked 2026-12-05)
 ---
 
 # Evaluating a build: beyond the big number
@@ -30,7 +32,7 @@ Detailed game-specific lists are in `knowledge/<game>/pob-pitfalls.md`. The fami
 | Family | Example | What to do |
 |---|---|---|
 | **Config toggles** | Enemy shocked 50%, "killed recently" on a boss, max charges with no generator | `pob audit`; keep only what the build reliably maintains in the target content |
-| **Boss preset** | Enemy left as "None"/standard boss | Quote Pinnacle (and Uber when relevant) |
+| **Boss preset** | Enemy set to "None"/Standard Boss (PoB's default is Pinnacle in both games, so this is the author's choice) | Quote Pinnacle (and Uber when relevant) |
 | **Uptime fantasies** | Vaal skills, long-cooldown buffs, all flasks, ramping stacks at max | Report sustained and burst separately; flasks-off number |
 | **Count/overlap** | Projectiles overlapping 5x, 8 spikes overlapping, 20 minions all hitting | Use realistic counts for the target's size and the user's play |
 | **Full DPS double counting** | Same skill twice, swap sets, skills that can't run together | Inspect `full_dps_skills` |

@@ -5,6 +5,7 @@ last_verified: 2026-12-05
 sources:
   - https://www.pathofexile.com/developer/docs (GGG developer docs, terms)
   - https://poe.ninja/docs/api (poe.ninja API docs)
+  - https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy (Terms of Use §7 Restrictions, clause (i): no reverse engineering; re-checked 2026-12-05)
 ---
 
 # Data access rules

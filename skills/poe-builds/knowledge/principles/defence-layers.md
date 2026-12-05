@@ -2,6 +2,8 @@
 scope: both games (game specifics in knowledge/<game>/mechanics.md and benchmarks.md)
 lifetime: durable (principles)
 last_verified: 2026-12-05
+sources:
+  - https://poedb.tw/us/Version_3.29.0 (mirror of official 3.29.0 notes; Thorns line, fetched 2026-12-05)
 ---
 
 # Defence layers and single points of failure
@@ -47,7 +49,8 @@ Walk this for every review. Each "no" is a finding.
 - **Movement**: a fast, reliable way out of ground effects and slams.
 - **Dependency**: does the build fall over if a guard skill is on cooldown, a flask is
   empty, an aura is turned off by a map mod, or one specific item is swapped?
-- **Reflect/Thorns** (PoE1 3.29+: Thorns on rare monsters replaced reflect map mods):
+- **Reflect/Thorns** (PoE1 3.29+: reflect map mods now give rare monsters Physical or
+  Elemental Thorns; red tier 800 physical / 1,500 elemental):
   fast-hitting builds should know their exposure.
 
 ## Diagnosing deaths

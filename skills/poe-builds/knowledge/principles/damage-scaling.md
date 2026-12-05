@@ -2,6 +2,8 @@
 scope: both games (game specifics in knowledge/<game>/mechanics.md)
 lifetime: durable (principles); check specifics per patch
 last_verified: 2026-12-05
+sources:
+  - PoB 2.69.0 data and PoB-PoE2 0.23.1 data (boss presets in Modules/ConfigOptions.lua; game-specific lines only, checked 2026-12-05)
 ---
 
 # Damage scaling: how builds actually get damage
@@ -18,7 +20,10 @@ small relative to its peers is worth more than adding to one that's already big:
 - **"More"** modifiers multiply each other and everything else: usually the best value.
 - **Enemy-side multipliers** (penetration, exposure, resistance reduction, curses,
   "increased damage taken", shock, wither and similar) multiply everything and often
-  outvalue more "increased". Bosses resist curses and ailments more (preset dependent).
+  outvalue more "increased". Bosses resist some of these: PoB's PoE1 boss presets raise
+  the enemy ailment threshold (weaker shock/chill) but apply no curse penalty; PoE2's
+  presets raise the stun (poise) threshold and give 50% less curse, exposure and slow
+  effect.
 - **Speed** multiplies hit DPS but also costs (mana, attack-time breakpoints, triggers).
 - **Base damage** (added flat, gem level, weapon base for attacks) multiplies with every
   "increased/more", so it's strong when multipliers are high.
