@@ -10,3 +10,7 @@ vendor/
 
 # Rust build output
 target/
+
+# UI test generated data and output
+tests/ui/data/
+tests/ui/out/
