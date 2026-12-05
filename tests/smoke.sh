@@ -35,7 +35,8 @@ echo "== current-tree fixtures"
 "$A" pob -s smoke3 load "$F/poe1/deadeye-la-3.30.xml" | j 'assert d["info"]["ascendancy"]=="Deadeye", d'
 "$A" pob -s smoke3 view | j 'assert d["tree_version"]=="3_30" and len(d["skills"])==3 and not any(g.get("unknown") for s in d["skills"] for g in s["gems"]), d["tree_version"]'
 printf 'Rarity: RARE\nTest Loop\nAmethyst Ring\nItem Level: 84\nImplicits: 1\n+20%% to Chaos Resistance\n+50 to maximum Life\n' | "$A" pob -s smoke3 add-item - --slot "Ring 2" | j 'assert d["name"].startswith("Test Loop"), d'
-"$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"] and "data" in d["extensions"]'
+"$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"]'
+"$A" pob -s smoke3 ext-ping | j 'assert "data" in d["extensions"]'
 # Ranked supports-for is read-only: the saved build and its stats must not change.
 B1=$("$A" pob -s smoke3 save); S1=$("$A" pob -s smoke3 stats)
 "$A" pob -s smoke3 supports-for "Lightning Arrow" --top 5 | j 'assert d["ranked_by"]=="CombinedDPS" and len(d["supports"])==5 and d["base_dps"]>0 and d["supports"][0]["dps"]>=d["supports"][-1]["dps"], d'
