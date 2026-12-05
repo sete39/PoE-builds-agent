@@ -8,6 +8,7 @@
 //! - compound assignment: `a.b[c] += x` → `a.b[c] = a.b[c] + (x)`  (`+= -= *= /= %= ^= ..=`)
 //! - `continue` inside loops → `goto __continue_N` with a `::__continue_N::` label before
 //!   the loop's closing `end`
+//! - lambdas: `|a, b| -> expr` → `function(a, b) return expr end`
 //! - safe navigation: `a?.b` → `(a or {}).b`, `a?.[k]` / `a?[k]` → `(a or {})[k]`,
 //!   `(x)?.:m()` / `x?:m()` → `(x):m()` / `x:m()`
 //!
@@ -291,11 +292,91 @@ fn pass_safe_nav(src: &str) -> String {
     ed.apply(src)
 }
 
+
+/// `|a, b| -> expr`  →  `function(a, b) return expr end`
+fn pass_lambda(src: &str) -> String {
+    let d = Doc::new(src);
+    let mut ed = Edits(Vec::new());
+    let n = d.sig.len();
+    let mut i = 0;
+    while i < n {
+        if !d.is(i, "|") {
+            i += 1;
+            continue;
+        }
+        // parameter list: names and commas up to the closing '|'
+        let mut j = i + 1;
+        while j < n && (d.is_ident(j) || d.is(j, ",")) {
+            j += 1;
+        }
+        let arrow = d.is(j, "|") && d.is(j + 1, "-") && d.is(j + 2, ">") && d.sig[j + 2].start == d.sig[j + 1].end;
+        if !arrow || j + 3 >= n {
+            i += 1;
+            continue;
+        }
+        let params = if j > i + 1 { &src[d.sig[i + 1].start..d.sig[j - 1].end] } else { "" };
+        let body_start = j + 3;
+        let last = expr_end(&d, body_start);
+        ed.0.push((d.sig[i].start, d.sig[body_start].start, format!("function({params}) return ")));
+        ed.0.push((d.sig[last].end, d.sig[last].end, " end".into()));
+        i = last + 1;
+    }
+    ed.apply(src)
+}
+
 const COMPOUND: &[&str] = &["+=", "-=", "*=", "/=", "%=", "^=", "..="];
 const STMT_KEYWORDS: &[&str] = &[
     "end", "else", "elseif", "until", "then", "do", "local", "return", "break", "goto", "if", "for",
     "while", "repeat", "in",
 ];
+
+/// Index of the last token of the expression starting at token `first`.
+fn expr_end(d: &Doc, first: usize) -> usize {
+    let n = d.sig.len();
+    let mut j = first;
+    let mut depth = 0i32; // brackets
+    let mut blocks = 0i32; // function/if/do ... end inside the expression
+    let mut last = first.saturating_sub(1);
+    while j < n {
+        let t = d.text(j);
+        if depth == 0 && blocks == 0 && j > first {
+            if t == ";" || t == "," || t == ")" || t == "]" || t == "}" {
+                break;
+            }
+            if d.sig[j].kind == Kind::Name && STMT_KEYWORDS.contains(&t) {
+                break;
+            }
+            if t == "continue" && d.sig[j].kind == Kind::Name {
+                break;
+            }
+            let starts_primary = d.is_ident(j)
+                || t == "function"
+                || (t == "(" && d.newline_between(last, j))
+                || d.sig[j].kind == Kind::Number;
+            if starts_primary && d.ends_operand(last) {
+                break;
+            }
+        }
+        if depth == 0 && blocks == 0 && j == first && matches!(t, ")" | "]" | "}" | ",") {
+            break;
+        }
+        match t {
+            "(" | "[" | "{" => depth += 1,
+            ")" | "]" | "}" => {
+                if depth == 0 {
+                    break;
+                }
+                depth -= 1
+            }
+            "function" | "if" | "do" if d.sig[j].kind == Kind::Name => blocks += 1,
+            "end" if d.sig[j].kind == Kind::Name => blocks -= 1,
+            _ => {}
+        }
+        last = j;
+        j += 1;
+    }
+    last
+}
 
 fn pass_compound(src: &str) -> String {
     let d = Doc::new(src);
@@ -310,41 +391,7 @@ fn pass_compound(src: &str) -> String {
         }
         let lv_start = d.prefix_start(i - 1);
         let lv = &src[d.sig[lv_start].start..d.sig[i - 1].end];
-        // Find the end of the right-hand side expression.
-        let mut j = i + 1;
-        let mut depth = 0i32; // brackets
-        let mut blocks = 0i32; // function/if/do ... end inside the expression
-        let mut last = i; // last token included in rhs
-        while j < n {
-            let t = d.text(j);
-            if depth == 0 && blocks == 0 && j > i + 1 {
-                if t == ";" || t == "," || t == ")" || t == "]" || t == "}" {
-                    break;
-                }
-                if d.sig[j].kind == Kind::Name && STMT_KEYWORDS.contains(&t) {
-                    break;
-                }
-                if t == "continue" && d.sig[j].kind == Kind::Name {
-                    break;
-                }
-                let starts_primary = d.is_ident(j)
-                    || t == "function"
-                    || (t == "(" && d.newline_between(last, j))
-                    || d.sig[j].kind == Kind::Number;
-                if starts_primary && d.ends_operand(last) {
-                    break;
-                }
-            }
-            match t {
-                "(" | "[" | "{" => depth += 1,
-                ")" | "]" | "}" => depth -= 1,
-                "function" | "if" | "do" if d.sig[j].kind == Kind::Name => blocks += 1,
-                "end" if d.sig[j].kind == Kind::Name => blocks -= 1,
-                _ => {}
-            }
-            last = j;
-            j += 1;
-        }
+        let last = expr_end(&d, i + 1);
         let rhs = &src[d.sig[i + 1].start..d.sig[last].end];
         let bin = &op[..op.len() - 1];
         ed.0.push((d.sig[i].start, d.sig[last].end, format!("= {lv} {bin} ({rhs})")));
@@ -429,7 +476,7 @@ pub fn needs_transpile(src: &str) -> bool {
     let d = Doc::new(src);
     (0..d.sig.len()).any(|i| {
         let t = d.text(i);
-        (d.sig[i].kind == Kind::Op && (t == "?" || COMPOUND.contains(&t))) || is_continue_stmt(&d, i)
+        (d.sig[i].kind == Kind::Op && (t == "?" || t == "|" || COMPOUND.contains(&t))) || is_continue_stmt(&d, i)
     })
 }
 
@@ -438,7 +485,8 @@ pub fn transpile(src: &str) -> String {
     if !needs_transpile(src) {
         return src.to_string();
     }
-    let s = pass_safe_nav(src);
+    let s = pass_lambda(src);
+    let s = pass_safe_nav(&s);
     let s = pass_compound(&s);
     pass_continue(&s)
 }
@@ -490,6 +538,16 @@ mod tests {
         // nested function resets the target; while loop with inner do-block
         let src2 = "while x do do continue end end";
         assert_eq!(transpile(src2), "while x do do goto __continue_1 end ::__continue_1:: end");
+    }
+
+    #[test]
+    fn lambda() {
+        assert_eq!(
+            transpile("local m = { __index = |_, key| -> a.c[key] or b.c[key] }"),
+            "local m = { __index = function(_, key) return a.c[key] or b.c[key] end }"
+        );
+        assert_eq!(transpile("f(|x| -> x * 2, 3)"), "f(function(x) return x * 2 end, 3)");
+        assert_eq!(transpile("local g = || -> 1\nh()"), "local g = function() return 1 end\nh()");
     }
 
     #[test]

@@ -182,6 +182,7 @@ pub struct Bridge {
     stdin: ChildStdin,
     stdout: BufReader<ChildStdout>,
     next_id: u64,
+    #[allow(dead_code)]
     pub ready: Value,
 }
 

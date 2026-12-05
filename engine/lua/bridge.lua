@@ -16,11 +16,14 @@ Commands: ping, load_xml, info, stats, config_list, set_config, set_main_skill,
 local realStdout = io.stdout
 local function emit(s) realStdout:write(s, "\n"); realStdout:flush() end
 
--- Everything PoB prints goes to stderr.
+-- Everything PoB prints goes to stderr. The last line is kept: on a startup error
+-- HeadlessWrapper prints the message and returns early.
+local lastPrinted
 print = function(...)
 	local parts = {}
 	for i = 1, select("#", ...) do parts[#parts + 1] = tostring((select(i, ...))) end
-	io.stderr:write(table.concat(parts, "\t"), "\n")
+	lastPrinted = table.concat(parts, "\t")
+	io.stderr:write(lastPrinted, "\n")
 end
 
 package.path = "../runtime/lua/?.lua;../runtime/lua/?/init.lua;" .. package.path
@@ -70,15 +73,23 @@ end)
 ---------------------------------------------------------------------------
 -- Boot PoB
 ---------------------------------------------------------------------------
+-- HeadlessWrapper waits on io.read("*l") after a startup error; our stdin is the command
+-- pipe, so that would hang forever. Neutralise it for the duration of boot.
+local realRead = io.read
+io.read = function() return nil end
 local bootOk, bootErr = pcall(dofile, "HeadlessWrapper.lua")
+io.read = realRead
 local json = require("dkjson")
 
 local function prompt()
-	return __mainObject__ and __mainObject__.promptMsg
+	local m = __mainObject__ or mainObject
+	return m and m.promptMsg
 end
 
-if not bootOk or prompt() then
-	emit(json.encode({ id = 0, ok = false, error = "boot failed: " .. tostring(bootErr or prompt()) }))
+-- `build` is set only after a clean start (PoE2's HeadlessWrapper keeps mainObject local,
+-- so its promptMsg is invisible here).
+if not bootOk or prompt() or type(build) ~= "table" then
+	emit(json.encode({ id = 0, ok = false, error = "boot failed: " .. tostring(bootErr or prompt() or lastPrinted or "unknown error") }))
 	os.exit(1)
 end
 
