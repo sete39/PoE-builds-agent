@@ -6,4 +6,5 @@
 
 pub const EXT: &[(&str, &str)] = &[
     ("core", include_str!("../lua/ext/core.lua")),
+    ("whatif", include_str!("../lua/ext/whatif.lua")),
 ];
