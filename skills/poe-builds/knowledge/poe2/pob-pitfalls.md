@@ -30,7 +30,7 @@ audit` measures each setting on the actual build; this file says what's realisti
   **Default is `Pinnacle`** (`defaultIndex = 3`); a build that doesn't store it loads as
   Pinnacle. PoB presets (0.23.1): Standard +30% elemental res; Pinnacle +50% elemental
   res, boss armour/evasion, more boss damage and penetration; Uber adds 70% less damage
-  taken. Enemy level 82 in all presets; chaos res placeholder 0 (no chaos res added).
+  taken. Enemy level falls back to 82 (at least 82 for Pinnacle/Uber); chaos res placeholder 0 (no chaos res added).
   Every boss preset also gives the enemy **50% less curse effect, 50% less exposure
   effect, 50% less slow effect** and a much higher poise (stun) threshold, so curse,
   exposure and stun value drop on bosses. Quote Pinnacle/Uber for bossing claims.
@@ -41,7 +41,8 @@ audit` measures each setting on the actual build; this file says what's realisti
   `conditionEnemyColdExposure`, `conditionEnemyLightningExposure`; −20% res each in
   0.23.1, halved on bosses), critical weakness (`conditionEnemyCriticalWeakness`,
   `enemyCriticalWeaknessStacks`), marks (`conditionCastMarkRecently` and skill-specific
-  ones). `conditionEnemyArmourBroken` ("Is enemy Armour Broken?") means **fully** broken. On bosses, freeze/electrocute/stun build-up is slow and thresholds rise after each
+  ones). `conditionEnemyArmourBroken` ("Is enemy Armour Broken?") assumes **fully**
+  broken armour unless `multiplierArmourBreak` sets a partial break. On bosses, freeze/electrocute/stun build-up is slow and thresholds rise after each
   application, so uptime is a **fraction**. Model the payoff window separately from
   sustained DPS.
 - **Shock**: `conditionEnemyShocked` + `conditionShockEffect`, `conditionShockConsumed`.

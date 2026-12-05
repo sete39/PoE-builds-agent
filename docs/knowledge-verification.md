@@ -7,14 +7,18 @@ rewritten for 1.0, which launches 2026-12-11.
 
 ## Method and sources
 
-- **Counting unit:** one bullet, sub-bullet or table row is one claim. "Kept" means
+- **Counting unit:** one bullet, sub-bullet or table row is one claim. Counts are
+  **approximate**, because some bullets bundle several facts or carry two statuses. "Kept" means
   judgement or opinion (realistic-uptime advice, archetype scaling) that no data source can
   confirm. It was left alone and isn't counted as verified.
 - **PoB 2.69.0:** `Modules/ConfigOptions.lua` (all 632 `var` names were extracted and every
   var cited in the knowledge files was matched exactly), `Modules/Data.lua`,
   `Data/Misc.lua`, `Modules/CalcSetup.lua`, `CalcDefence.lua`, `CalcOffence.lua`,
   `CalcPerform.lua`, `CalcTriggers.lua`, `Classes/ConfigTab.lua`, `TreeData/3_30`,
-  `Modules/Build.lua`, `CHANGELOG.md`. Engine `pob data` was used to check that every gem
+  `Modules/Build.lua`, `CHANGELOG.md`. After editing, every backticked identifier in the
+  final poe1/poe2 files was diffed against the extracted var lists. The only misses are
+  non-config identifiers: values like `Pinnacle`, stat names like `PhysicalMaximumHitTaken`,
+  `skillStageCount`, `CustomModifierBlock`, and the legacy `customMods`. Engine `pob data` was used to check that every gem
   and unique the files name exists.
 - **PoB-PoE2 0.23.1:** the same modules, plus `TreeData/0_5` and `Data/Skills/sup_dex.lua`.
 - **Patch notes** (tier 2 mirrors of the official text): https://poedb.tw/us/Version_3.30.0,
@@ -35,7 +39,7 @@ rewritten for 1.0, which launches 2026-12-11.
 |---|---|---|---|---|
 | poe1/pob-pitfalls.md | 22 | 10 | 3 | 7 |
 | poe1/mechanics.md | 16 | 3 | 0 | 9 |
-| poe1/current.md | 22 | 9 | 3 | 1 |
+| poe1/current.md | 22 | 8 | 4 | 1 |
 | poe1/benchmarks.md | 7 | 1 | 9 | 0 |
 | poe1/archetypes.md | 14 (names exist) | 1 | 0 | 2 |
 | principles/build-evaluation.md (game-specific) | 1 | 1 | 0 | – |
@@ -55,7 +59,8 @@ rewritten for 1.0, which launches 2026-12-11.
 1. **PoE1/PoE2 `enemyIsBoss` default**: "a build left on 'None'" → PoB's default is
    **Pinnacle** (`defaultIndex = 3`). PoB saves only non-default config values, so a code
    without `enemyIsBoss` loads as Pinnacle, and `None` is the author's choice. Source:
-   ConfigOptions.lua:2116 (PoE1), :1964 (PoE2); ConfigTab.lua:973. This also changed
+   ConfigOptions.lua:2116 (PoE1), :1964 (PoE2); ConfigTab.lua:973. Confirmed empirically:
+   the Deadeye fixture stores no `enemyIsBoss` and `pob config-options` reports `Pinnacle`. This also changed
    principles/build-evaluation.md.
 2. **PoE1 boss curse penalty**: "Bosses resist curses and ailments more; PoB applies the
    related penalties" → PoB 2.69.0 presets raise the enemy **ailment threshold** (MORE 488
@@ -79,12 +84,14 @@ rewritten for 1.0, which launches 2026-12-11.
    CalcActiveSkill.lua:686). All `...Xxx` abbreviations were expanded to exact var names.
 7. **`customMods`**: given as a config var → not in ConfigOptions.lua. In 2.69.0, custom
    mods are `CustomModifierBlock`s and the legacy `customMods` input is migrated and
-   cleared on load (ConfigTab.lua:928-935, 997).
+   cleared on load (ConfigTab.lua:928-935, 997). `pob audit`, `pob view`, `pob config` and
+   `summary` don't show them, so the file now says to `pob save --out` and grep the XML.
 8. **PoE1 classes**: "7 classes + Scion" → 6 classes + Scion. Scion = Ascendant,
    Reliquarian, Luminary (TreeData/3_30; Luminary per 3.29 notes). Passive points made
    exact: 99 + 23 quest + 1 bandit = 123 (Build.lua:644-682; ConfigOptions bandit tooltip).
-9. **3.30 crafting**: "single prefix/suffix locks (1–2 divine)" → 1 Divine Orb each (patchbot
-   mirror). **Mercenary nerf** (`[verify]`) → up to 20% less attack damage at level 83;
+9. **3.30 crafting**: "single prefix/suffix locks (1–2 divine)" → 1 Divine Orb for one
+   mod and 2 for two (the original was roughly right); full-lock costs per item class were
+   added from quoted note lines. **Mercenary nerf** (`[verify]`) → up to 20% less attack damage at level 83;
    −30% resists in level 46–67 areas, −60% in level 68+ areas and hideouts. **Minions**
    → non-Spectre only (3.29). **Shavronne's Wrappings** "buffed" → mixed change. **Flame
    Link** "changed" → buffed. **Pathfinder** "reworked" → named notable changes.
@@ -114,7 +121,8 @@ rewritten for 1.0, which launches 2026-12-11.
 4. Does Wickerman/Viscera power carry into Standard? The notes are silent. It is tagged
    league-only and unverified.
 5. **poe.ninja units:** item `divineValue` implies about 189 chaos per divine, while the
-   currency overview says 108.6 chaos (2026-12-05). Which one is right for conversions?
+   currency overview `chaosEquivalent` (which the engine's currency branch uses) says 108.6
+   (2026-12-05). The "Divine ≈ 108" line is now tagged unverified.
 6. Where do 5-flask Magebloods come from (PoB rolls 2-4)?
 7. How completely does PoB-PoE2 0.23.1 model Runic Ward? It parses "maximum runic ward" as Ward.
 8. **poe1/benchmarks.md:** every number lacks a tier 1–2 source. Replace them with observed
@@ -122,6 +130,11 @@ rewritten for 1.0, which launches 2026-12-11.
 9. **Not re-checked:** PoE2 1.0 pre-release section (tier 4, expires 2026-12-11), 0.5.x
    event details, the 3.30.0e hotfix, poe.ninja/OAuth policy claims in data-access.md, and
    meta claims.
+
+10. **PoE1 boss curse penalty:** poewiki.net blocked the fetch (bot protection), so the tag
+    stays.
+11. **Follow-ups outside knowledge/:** none found. `workflows/review-build.md:35` ("not
+    'None'") is consistent with the corrected text.
 
 ## 1.0 note
 

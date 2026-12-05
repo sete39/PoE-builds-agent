@@ -39,9 +39,10 @@ Standard]: don't assume it in builds meant for later or for Standard.
   fractured-item sources removed (Legion, Ritual, Heist, Blight, Delirium, Delve,
   Incursion). **Old price and crafting intuition is unreliable**; check prices and
   research crafting methods.
-- **Crafting**: new bench options "1 Prefix Modifier cannot be changed" and "1 Suffix
-  Modifier cannot be changed" for 1 Divine Orb each, alongside full prefix/suffix locks
-  (4 divine plus other currency, by item class); Orbs of Chance much rarer but much more
+- **Crafting**: new bench options to lock 1 prefix or 1 suffix (1 Divine Orb) or 2
+  prefixes or 2 suffixes (2 Divine Orbs), alongside full prefix/suffix locks (4 Divine
+  Orbs plus 1 Sacred Orb on weapons, 4 Blessed Orbs on armour/quivers, 8 Exalted Orbs on
+  jewellery); Orbs of Chance much rarer but much more
   likely to make uniques (no longer sold by vendors); Delirium Orbs now reforge rare maps
   instead of enchanting them.
 - **Atziri** moved into the Temple of Atzoatl; Mirages appear in map areas (core);
@@ -83,7 +84,8 @@ Light balance patch:
 
 ## Prices snapshot (poe.ninja, league Covens, 2026-12-05)
 
-Divine ≈ 108 chaos (currency overview). Mageblood by flask count: 2 ≈ 59 div, 3 ≈ 166,
+Divine ≈ 108 chaos (currency overview `chaosEquivalent`) [unverified: poe.ninja's item
+overview implies ≈189, see below]. Mageblood by flask count: 2 ≈ 59 div, 3 ≈ 166,
 4 ≈ 297, 5 ≈ 2,100 (Foulborn versions priced separately). PoB's Mageblood rolls (2-4)
 flasks, so the 5-flask variant comes from outside the normal roll [unverified: how].
 Headhunter ≈ 105 div, Nimis ≈ 179 div. poe.ninja's item `divine` values imply about 189

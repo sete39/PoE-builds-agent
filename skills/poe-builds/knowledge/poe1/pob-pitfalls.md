@@ -23,11 +23,12 @@ them with `poe-agent pob config-options`). Labels in quotes are PoB's UI labels.
   **PoB's default is `Pinnacle`** (`defaultIndex = 3`), and PoB saves only non-default
   config values, so a build whose code doesn't store `enemyIsBoss` loads as Pinnacle.
   `None` or `Boss` in a build is a deliberate choice by its author. Presets (2.69.0):
-  - Standard Boss: +40% enemy elemental res, +25% chaos res, enemy level 83 by default.
+  - Standard Boss: +40% enemy elemental res, +25% chaos res (enemy level falls back to 83
+    if the build sets none).
   - Pinnacle: +50% elemental, +30% chaos res, boss armour/evasion multipliers, enemy
-    level 84, higher boss damage and 3% elemental penetration for defensive calcs.
-  - Uber: as Pinnacle plus **70% less damage taken**, enemy level 85, more boss damage
-    and 8% penetration.
+    level at least 84, higher boss damage and 3% elemental penetration for defensive calcs.
+  - Uber: as Pinnacle plus **70% less damage taken**, enemy level at least 85, more boss
+    damage and 8% penetration.
   - Quote **Pinnacle** for endgame bossing claims, **Uber** for uber claims. The same build
     often reads several times lower on Uber than on `None` (70% less damage taken alone
     is a 3.33x cut). The preset also changes the boss damage used for max-hit calcs.
@@ -101,7 +102,8 @@ them with `poe-agent pob config-options`). Labels in quotes are PoB's UI labels.
 - **Custom modifiers** (Configuration tab, "Custom Modifiers" section): unverified power.
   Print it, ablate it. In PoB 2.69.0 these are stored as custom-modifier blocks; the old
   `customMods` input is legacy and is migrated into a block on load, so it isn't in the
-  config var list. If a tool reports no custom mods, look at the Configuration tab anyway.
+  config var list. `pob audit`, `pob view` and `summary` may not show these blocks: run
+  `poe-agent pob save --out <file>` and grep the XML for `CustomModifierBlock`.
 - **Party/external buffs**: party tab, aurabots, link skills, mercenary or spectre buffs.
   Solo unless the user really plays with them. Mercenaries were nerfed in 3.30: lower
   attack damage scaling at high levels (up to 20% less attack damage at level 83), −30%
