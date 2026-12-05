@@ -1,0 +1,37 @@
+---
+game: poe2
+game_version: "0.5"
+last_verified: 2026-12-05
+expires: 2026-12-11
+note: Intentionally no numeric defence benchmarks. 0.5 changed armour/evasion values, ES recharge and leech and added Runic Ward and Deflect; 0.5.2 reduced monster lethality; 1.0 reworks the tree and supports. Numbers written now would be wrong within days.
+---
+
+# PoE2 benchmarks: structure only (until 1.0 settles)
+
+## How to produce numbers when needed
+
+1. Find comparable characters (same content tier, SC and HC) on the poe.ninja PoE2 builds
+   page (browser) and import a few into PoB. Read their life/ES/ward pool, resists and max
+   hits under PoB. Use **HC medians** as the defence reference.
+2. State the numbers as "observed medians, <league>, <date>", not as rules.
+3. Save useful findings with `poe-agent notes add --game poe2 --version <v> --tier 2 ...`.
+
+## Checks to run (all content tiers)
+
+- Elemental resists capped after campaign penalties; chaos resistance.
+- Combined life + ES (+ Runic Ward) pool against the content tier.
+- Physical mitigation source (armour, and how much applies to elemental).
+- Evasion + deflection reliability; block.
+- Stun threshold and ailment threshold; answers to freeze, electrocute, bleed, ignite,
+  poison and slows (charms are conditional and limited).
+- Recovery that works mid-fight (flasks are slow; leech is capped).
+- Mana sustain; Spirit budget; attribute requirements.
+- Movement speed and dodge-roll dependence (can the build survive if a roll is mistimed?).
+- Honour viability for Trial of the Sekhemas if the build still needs ascendancy points.
+- Endgame death costs (limited attempts, XP loss) [verify current rules].
+
+## When the user asks "is this enough?"
+
+Compare against observed HC medians for similar characters, check the single points of
+failure above, and give a qualitative verdict with low-medium confidence. Be explicit
+that PoE2 benchmarks are in flux around 1.0.
