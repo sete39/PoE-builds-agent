@@ -273,16 +273,15 @@ function C.whatif_item(args)
 end
 
 local function findGemData(name)
+	-- PoB names supports without the in-game " Support" suffix; accept both.
 	local q = name:lower():gsub(" support$", "")
-	local gems = (B().data or data).gems or {}
-	local best
-	for _, gd in pairs(gems) do
+	local loose
+	for _, gd in pairs((B().data or data).gems or {}) do
 		local n = (gd.name or ""):lower()
-		if n == q or n == q .. " support" or n:gsub(" support$", "") == q then
-			if not best or (gd.grantedEffect and not gd.grantedEffect.support) == false then best = gd end
-		end
+		if n == q then return gd end
+		if n:gsub(" support$", "") == q then loose = loose or gd end
 	end
-	return best
+	return loose
 end
 
 function C.whatif_gem(args)
@@ -313,7 +312,8 @@ function C.whatif_gem(args)
 		if args.enabled ~= nil then gem.enabled = args.enabled and true or false end
 		return run({})
 	end)
-	local afterGem = { name = gem.nameSpec, level = gem.level, quality = gem.quality, enabled = gem.enabled ~= false }
+	local afterGem = { name = gem.nameSpec, level = gem.level, quality = gem.quality, enabled = gem.enabled ~= false,
+		gem_id = args.name and gem.gemId or nil }
 	for k in pairs(gem) do if saved[k] == nil then gem[k] = nil end end
 	for k, v in pairs(saved) do gem[k] = v end
 	if not ok then error(out, 0) end

@@ -177,8 +177,9 @@ Validation, at three levels:
 3. **`--verify`:** the session's XML is loaded into a scratch session (`_whatif_verify`) and the change
    is applied for real there (`alloc_nodes`, `add_item` in the chosen slot, `set_gem`, `set_config`;
    for power: alloc → stats → dealloc the path → stats). The real deltas are compared with the
-   predicted ones (`max_relative_error`, `match` below 1e-6). On both fixtures the error was 0.0.
-   Gem swaps (`--name`) can't be verified this way, because `set_gem` can't swap a gem.
+   predicted ones (`max_relative_error`, `match` below 1e-6). A gem swap (`--name`) is applied for
+   real by setting the gem id the way PoB's gem picker does, then running `set_gem`, which calls
+   `ProcessSocketGroup` and recalculates. On both fixtures the error was 0.0 for every subcommand.
 
 Timings (release build, warm daemon): power with `--kind major` takes about 3.6 s on the PoE1 3.30
 fixture (462 candidates) and 4.2 s on the PoE2 0.5 fixture (825 candidates). `--kind all` takes

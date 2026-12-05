@@ -234,9 +234,7 @@ fn what_if(session: &str, cmd: WhatIfCmd) -> Result<Value> {
         }
         WhatIfCmd::Gem { group, gem, level, quality, enabled, name, verify } => {
             let args = json!({ "group_index": group, "gem_index": gem, "level": level, "quality": quality, "enabled": enabled, "name": name });
-            // set_gem cannot swap gems, so a swap is not verified for real.
-            let real = if name.is_none() { Some(("set_gem", args.clone())) } else { None };
-            ("whatif_gem", args, real, verify)
+            ("whatif_gem", args.clone(), Some(("set_gem", args)), verify)
         }
         WhatIfCmd::Config { set, verify } => {
             let (values, reset) = parse_config(&set)?;
@@ -255,10 +253,21 @@ fn what_if(session: &str, cmd: WhatIfCmd) -> Result<Value> {
             // equip in the slot the what-if picked (add_item without a slot only adds to the list)
             Some(("add_item", mut args)) => {
                 args["slot"] = res["slot"].clone();
-                verify_real(session, "add_item", args, &res["before"], &res["after"])?
+                verify_real(session, vec![("add_item", args)], &res["before"], &res["after"])?
             }
-            Some((cmd, args)) => verify_real(session, cmd, args, &res["before"], &res["after"])?,
-            None => json!({ "skipped": "no real command to compare with (set_gem cannot swap gems)" }),
+            // a swap: set the gem id the way PoB's gem picker does, then set_gem re-processes the
+            // group (ProcessSocketGroup resolves gemData from gemId) and recalculates
+            Some(("set_gem", mut args)) if res["gem_after"]["gem_id"].is_string() => {
+                let a = &res["gem_after"];
+                let code = format!(
+                    "local g = build.skillsTab.socketGroupList[{}].gemList[{}]; g.gemId = {}; g.skillId = nil; g.nameSpec = {}",
+                    args["group_index"], args["gem_index"], lua_str(a["gem_id"].as_str().unwrap_or("")), lua_str(a["name"].as_str().unwrap_or("")));
+                args["level"] = a["level"].clone();
+                args["quality"] = a["quality"].clone();
+                verify_real(session, vec![("lua", json!({ "code": code })), ("set_gem", args)], &res["before"], &res["after"])?
+            }
+            Some((cmd, args)) => verify_real(session, vec![(cmd, args)], &res["before"], &res["after"])?,
+            None => Value::Null,
         };
     }
     Ok(res)
@@ -310,17 +319,29 @@ pub fn compare_deltas(pred_before: &Value, pred_after: &Value, real_before: &Val
     json!({ "max_relative_error": max_err, "match": max_err < 1e-6, "deltas": stats })
 }
 
-fn verify_real(session: &str, cmd: &str, args: Value, pred_before: &Value, pred_after: &Value) -> Result<Value> {
+fn lua_str(s: &str) -> String {
+    format!("{:?}", s) // Rust debug quoting is a valid Lua string literal for plain names
+}
+
+fn verify_real(session: &str, steps: Vec<(&str, Value)>, pred_before: &Value, pred_after: &Value) -> Result<Value> {
     load_scratch(session)?;
     let keys = stat_keys(pred_after);
     let res = (|| -> Result<Value> {
         let real_before = stats_for(VERIFY_SESSION, &keys)?;
-        let applied = daemon::call(VERIFY_SESSION, None, cmd, args)?;
+        let mut failed = None;
+        let mut cmds = Vec::new();
+        for (cmd, args) in steps {
+            let applied = daemon::call(VERIFY_SESSION, None, cmd, args)?;
+            if let Some(f) = applied.get("failed").filter(|f| f.as_array().is_some_and(|a| !a.is_empty())) {
+                failed = Some(f.clone());
+            }
+            cmds.push(cmd);
+        }
         let real_after = stats_for(VERIFY_SESSION, &keys)?;
         let mut cmp = compare_deltas(pred_before, pred_after, &real_before, &real_after);
-        cmp["real_command"] = json!(cmd);
-        if let Some(f) = applied.get("failed").filter(|f| f.as_array().is_some_and(|a| !a.is_empty())) {
-            cmp["real_failed"] = f.clone();
+        cmp["real_command"] = json!(cmds.join(" + "));
+        if let Some(f) = failed {
+            cmp["real_failed"] = f;
         }
         Ok(cmp)
     })();
