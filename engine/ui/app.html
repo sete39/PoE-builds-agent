@@ -1,4 +1,1797 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PoE Build</title></head>
-<body><p>Placeholder: the real build UI is being written (see docs/ui.md).</p>
-<script>const BOOT = /*POE_UI_BOOT*/null;</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoE Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0c0a;--bg2:#15130f;--bg3:#1d1a16;--bg4:#26221c;--line:#2f2922;--line2:#463c30;
+  --text:#dad2c4;--muted:#9a8f7e;--dim:#6c6357;--accent:#c9a45c;--accent2:#e8c982;--accent-ink:#1a1408;
+  --good:#62c46c;--bad:#e2604f;--warn:#e0b04a;--info:#6fa8dc;
+  --r-normal:#c8c8c8;--r-magic:#8888ff;--r-rare:#ffff77;--r-unique:#af6025;--r-gem:#1ba29b;--r-relic:#82ad6a;
+  --crafted:#b8daf1;--fractured:#a29160;--corrupt:#e03030;--enchant:#b8daf1;
+  --life:#e05030;--es:#88ffff;--mana:#7a7aff;--spirit:#e7d9a8;--ward:#d6b26a;
+  --fire:#e8743c;--cold:#6a9ae8;--light:#e0d454;--chaos:#d55ab0;--phys:#c8c8c8;
+  --armour:#c9a882;--evasion:#7fd08a;--g-red:#d65a4a;--g-green:#6cc46a;--g-blue:#6f8ef0;--g-white:#d8d8d8;
+  --t-bg:#0b0a09;--t-edge:#3a342c;--t-edge-alloc:#e6c068;--t-node:#2a2520;--t-node-line:#5c5246;
+  --t-alloc:#e6c068;--t-notable:#8a7a5c;--t-key:#b08f52;--t-mastery:#4b4438;--t-jewel:#5f8fa8;
+  --t-search:#43d1ff;--t-hover:#ffffff;--t-queue:#7aa2ff;--t-unqueue:#ff6a5a;--t-dimalpha:.13;--t-label:#e8dcc0;
+  --shadow:0 6px 24px rgba(0,0,0,.55);
+  --f-title:"Cinzel","Trajan Pro","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --f-ui:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ebe5da;--bg2:#f6f2ea;--bg3:#fffdf8;--bg4:#efe8db;--line:#d9cfbe;--line2:#c3b49c;
+  --text:#221d17;--muted:#675c4c;--dim:#8f8473;--accent:#8a6a26;--accent2:#6f541b;--accent-ink:#fffaf0;
+  --good:#23863a;--bad:#c2341f;--warn:#9a6a00;--info:#2d6aa8;
+  --r-normal:#4d4d4d;--r-magic:#3d3dc4;--r-rare:#857000;--r-unique:#9a4f17;--r-gem:#11756f;--r-relic:#4c7a34;
+  --crafted:#2a6c98;--fractured:#7b6a32;--corrupt:#b81c1c;--enchant:#2a6c98;
+  --life:#c0391c;--es:#0f8585;--mana:#3d3dc4;--spirit:#8a6d10;--ward:#8a6420;
+  --fire:#b9531c;--cold:#2f5fae;--light:#857a00;--chaos:#a8207a;--phys:#555;
+  --armour:#8a6236;--evasion:#2f7d3a;--g-red:#b8382a;--g-green:#2f8a35;--g-blue:#3550c0;--g-white:#777;
+  --t-bg:#f3eee4;--t-edge:#cbbfa9;--t-edge-alloc:#a87a12;--t-node:#e2d9c8;--t-node-line:#a89a82;
+  --t-alloc:#b8860b;--t-notable:#9a8a68;--t-key:#8a6a26;--t-mastery:#cfc4ae;--t-jewel:#4a7d96;
+  --t-search:#0088cc;--t-hover:#111;--t-queue:#2a5ad8;--t-unqueue:#d0301c;--t-dimalpha:.22;--t-label:#3a2e18;
+  --shadow:0 6px 24px rgba(60,40,10,.22);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#ebe5da;--bg2:#f6f2ea;--bg3:#fffdf8;--bg4:#efe8db;--line:#d9cfbe;--line2:#c3b49c;
+    --text:#221d17;--muted:#675c4c;--dim:#8f8473;--accent:#8a6a26;--accent2:#6f541b;--accent-ink:#fffaf0;
+    --good:#23863a;--bad:#c2341f;--warn:#9a6a00;--info:#2d6aa8;
+    --r-normal:#4d4d4d;--r-magic:#3d3dc4;--r-rare:#857000;--r-unique:#9a4f17;--r-gem:#11756f;--r-relic:#4c7a34;
+    --crafted:#2a6c98;--fractured:#7b6a32;--corrupt:#b81c1c;--enchant:#2a6c98;
+    --life:#c0391c;--es:#0f8585;--mana:#3d3dc4;--spirit:#8a6d10;--ward:#8a6420;
+    --fire:#b9531c;--cold:#2f5fae;--light:#857a00;--chaos:#a8207a;--phys:#555;
+    --armour:#8a6236;--evasion:#2f7d3a;--g-red:#b8382a;--g-green:#2f8a35;--g-blue:#3550c0;--g-white:#777;
+    --t-bg:#f3eee4;--t-edge:#cbbfa9;--t-edge-alloc:#a87a12;--t-node:#e2d9c8;--t-node-line:#a89a82;
+    --t-alloc:#b8860b;--t-notable:#9a8a68;--t-key:#8a6a26;--t-mastery:#cfc4ae;--t-jewel:#4a7d96;
+    --t-search:#0088cc;--t-hover:#111;--t-queue:#2a5ad8;--t-unqueue:#d0301c;--t-dimalpha:.22;--t-label:#3a2e18;
+    --shadow:0 6px 24px rgba(60,40,10,.22);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:13px/1.45 var(--f-ui);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent2)}
+.num,.tnum{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;min-width:0}
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:linear-gradient(180deg,var(--bg3),var(--bg2));border-bottom:1px solid var(--line2);flex:none;min-width:0}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1;overflow:hidden}
+.title{font-family:var(--f-title);font-weight:700;font-size:19px;letter-spacing:.04em;color:var(--accent2);white-space:nowrap;font-variant:small-caps}
+.sub{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top-r{display:flex;align-items:center;gap:6px;flex:none}
+.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:3px;padding:1px 7px;font-size:11px;color:var(--muted);white-space:nowrap;background:var(--bg2)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.badge.live .dot{background:var(--good);box-shadow:0 0 6px var(--good)}
+.badge.offline .dot{background:var(--bad)}
+.spin{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;visibility:hidden}
+.busy .spin{visibility:visible}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* buttons and inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:26px;padding:3px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--bg3);color:var(--text);cursor:pointer;white-space:nowrap;font-size:12px}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover:not(:disabled){background:var(--accent2);color:var(--accent-ink)}
+.btn.sm{min-height:22px;padding:1px 7px;font-size:11px}
+.btn.icon{width:28px;padding:0}
+.btn.danger:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}
+input[type=text],input[type=number],input[type=search],select,textarea{background:var(--bg3);border:1px solid var(--line2);border-radius:3px;padding:3px 6px;min-height:26px;min-width:0}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:1px solid var(--accent);outline-offset:0}
+textarea{width:100%;resize:vertical;font-family:var(--f-mono);font-size:12px;line-height:1.4}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0;vertical-align:middle}
+input[type=number]{width:62px;text-align:right;font-variant-numeric:tabular-nums}
+label.chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.static-edit input:not([type=search]):not(.free),.static-edit select:not(.free){border-style:dashed}
+/* layout */
+.layout{flex:1;display:flex;min-height:0;min-width:0}
+#side{width:276px;flex:none;overflow-y:auto;overflow-x:hidden;background:var(--bg2);border-right:1px solid var(--line2)}
+main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;flex:none;overflow-x:auto;scrollbar-width:thin;background:var(--bg2);border-bottom:1px solid var(--line2);padding:0 6px}
+.tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px 6px;color:var(--muted);cursor:pointer;font-family:var(--f-title);font-weight:600;font-size:13px;letter-spacing:.03em;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--accent2);border-bottom-color:var(--accent)}
+.tab .cnt{display:inline-block;min-width:16px;margin-left:4px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:600 10px/16px var(--f-ui);text-align:center}
+.panels{flex:1;min-height:0;position:relative;overflow:hidden}
+.panel{position:absolute;inset:0;overflow:auto;padding:12px 14px 24px}
+.panel.flush{padding:0;overflow:hidden;display:flex;flex-direction:column}
+#banner{flex:none;background:#5a1c14;color:#ffe2dc;padding:6px 12px;font-size:12px;border-bottom:1px solid #8a2c20;display:flex;gap:10px;align-items:flex-start}
+#banner pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--f-mono);flex:1}
+:root[data-theme="light"] #banner{background:#fde3dd;color:#6a160c;border-color:#e5a99e}
+.note-static{display:flex;gap:8px;align-items:center;background:var(--bg3);border:1px dashed var(--line2);border-radius:4px;padding:6px 10px;margin-bottom:10px;color:var(--muted);font-size:12px}
+.note-static b{color:var(--text)}
+h2.sec{font-family:var(--f-title);font-variant:small-caps;font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--accent2);margin:4px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2.sec .r{margin-left:auto;display:flex;gap:6px;align-items:center;font:12px var(--f-ui);color:var(--muted);letter-spacing:0}
+h3.sub{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed var(--line2);border-radius:4px;background:var(--bg2)}
+.empty code,.muted code,code.k{font-family:var(--f-mono);background:var(--bg4);padding:0 4px;border-radius:3px;color:var(--text)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+/* sidebar */
+.char{padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.char .nm{font-family:var(--f-title);font-variant:small-caps;font-weight:700;font-size:17px;color:var(--accent2);letter-spacing:.03em;line-height:1.2}
+.char .cl{color:var(--muted);font-size:12px;margin-top:1px}
+.char .ctl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;margin-top:8px;font-size:12px}
+.char .ctl label{color:var(--muted)}
+.char .ctl select{width:100%}
+.warns{margin:8px 12px 0;padding:6px 8px;border-left:3px solid var(--warn);background:var(--bg3);font-size:12px;color:var(--warn)}
+.warns div+div{margin-top:3px}
+.keystrip{display:none}
+.sgroup{padding:6px 12px 8px;border-bottom:1px solid var(--line)}
+.sgroup h4{margin:2px 0 4px;font-family:var(--f-title);font-variant:small-caps;font-weight:600;font-size:13px;letter-spacing:.05em;color:var(--accent)}
+.stat{display:flex;align-items:baseline;gap:6px;padding:1px 0;min-width:0}
+.stat .l{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.stat .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--text)}
+.stat .v small{color:var(--dim);font-size:11px;margin-left:3px}
+.stat.big .v{font-size:15px;font-weight:600}
+.stat .d{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.d.up{color:var(--good)}.d.down{color:var(--bad)}
+.stat.chg{background:linear-gradient(90deg,transparent,var(--bg4));margin:0 -12px;padding:1px 12px}
+.side-foot{padding:8px 12px;color:var(--dim);font-size:11px}
+.side-toggle{display:none}
+/* tree */
+.tree-bar{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--bg2);flex-wrap:wrap;flex:none}
+.tree-bar input[type=search]{width:190px;flex:0 1 190px}
+.tree-bar .pts{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.tree-bar .pts b{color:var(--text);font-variant-numeric:tabular-nums}
+.tree-wrap{position:relative;flex:1;min-height:0;background:var(--t-bg);overflow:hidden;touch-action:none;cursor:grab}
+.tree-wrap.drag{cursor:grabbing}
+.tree-wrap.ptr{cursor:pointer}
+.tree-wrap canvas{position:absolute;left:0;top:0;display:block}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.zoom .btn{width:30px;height:30px;padding:0;font-size:15px;background:var(--bg2)}
+.tree-legend{position:absolute;left:8px;bottom:8px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--bg2) 85%,transparent);padding:3px 8px;border-radius:3px;border:1px solid var(--line);z-index:2;max-width:calc(100% - 60px)}
+.tree-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tip{position:absolute;z-index:5;pointer-events:none;max-width:320px;background:var(--bg2);border:1px solid var(--line2);border-radius:3px;box-shadow:var(--shadow);padding:7px 10px;font-size:12px}
+.tip .tn{font-family:var(--f-title);font-variant:small-caps;font-weight:700;font-size:14px;color:var(--accent2);line-height:1.2}
+.tip .tt{color:var(--dim);font-size:11px;margin-bottom:4px}
+.tip .sd{color:var(--r-magic);margin:1px 0}
+.tip .st{margin-top:5px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.tip .st.on{color:var(--good)}
+/* skills */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-items:start}
+.grp{background:var(--bg2);border:1px solid var(--line);border-radius:4px;min-width:0}
+.grp.main{border-color:var(--accent)}
+.grp.off{opacity:.62}
+.grp-h{padding:5px 8px 4px;border-bottom:1px solid var(--line);background:var(--bg3);border-radius:4px 4px 0 0}
+.grp-h .r1,.grp-h .r2{display:flex;align-items:center;gap:6px;min-width:0}
+.grp-h .r2{gap:12px;margin-top:3px;font-size:12px;color:var(--muted)}
+.grp-h .r2 .slotn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp-h .gt{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.tag{display:inline-block;font-size:10px;padding:0 5px;border-radius:2px;border:1px solid var(--line2);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;line-height:15px}
+.tag.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gems{width:100%;border-collapse:collapse;table-layout:fixed}
+.gems col.c-n{width:auto}.gems col.c-l,.gems col.c-q{width:58px}.gems col.c-o{width:36px}
+.gems td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.gems tr:last-child td{border-bottom:0}
+.gems td.n{min-width:0;overflow:hidden}
+.gems td:not(.n){text-align:right}
+.gem{display:flex;align-items:center;gap:6px;min-width:0}
+.gem .gd{width:8px;height:8px;border-radius:50%;flex:none;background:var(--g-white)}
+.gem .gn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--r-gem)}
+.gem.act .gn{font-weight:600}
+.gem.sup .gn{color:var(--text)}
+.gem.dis .gn{text-decoration:line-through;color:var(--dim)}
+.gem .star{color:var(--accent2);font-size:11px}
+.gems input[type=number]{width:46px}
+.gems th{font-size:10px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;text-align:right;padding:3px 6px 0}
+.gems th:first-child{text-align:left}
+.add-grp{margin-top:14px;max-width:560px}
+/* items */
+.items{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:12px;align-items:start}
+.slots{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.slot{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:4px 8px;cursor:pointer;min-width:0}
+.slot:last-child{border-bottom:0}
+.slot-card{padding:8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.slot-card .icard{max-width:none}
+.slot:hover{background:var(--bg3)}
+.slot[aria-selected=true]{background:var(--bg4);box-shadow:inset 3px 0 0 var(--accent)}
+.slot .sl{flex:none;width:92px;color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .si{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .si.empty-s{color:var(--dim);font-style:italic}
+.slot .wf{color:var(--bad);font-size:11px}
+.slot-hd{padding:5px 8px 3px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);background:var(--bg3);border-bottom:1px solid var(--line)}
+.rar-NORMAL{color:var(--r-normal)}.rar-MAGIC{color:var(--r-magic)}.rar-RARE{color:var(--r-rare)}.rar-UNIQUE{color:var(--r-unique)}.rar-RELIC{color:var(--r-relic)}.rar-GEM{color:var(--r-gem)}
+.icard{background:var(--bg2);border:1px solid var(--line2);border-radius:4px;max-width:520px;text-align:center;overflow:hidden}
+.icard .ih{padding:8px 12px;border-bottom:1px solid var(--line2);background:var(--bg3)}
+.icard .ih .in{font-family:var(--f-title);font-weight:700;font-size:16px;letter-spacing:.02em;line-height:1.25}
+.icard .ih .ib{font-family:var(--f-title);font-size:14px}
+.icard.r-RARE .ih,.icard.r-UNIQUE .ih,.icard.r-MAGIC .ih,.icard.r-RELIC .ih{border-bottom-color:currentColor}
+.icard .ibody{padding:6px 12px 10px}
+.icard .sep{height:1px;background:var(--line2);margin:6px 18%}
+.icard .prop{color:var(--muted)}
+.icard .prop b{color:var(--text);font-weight:500}
+.icard .mod{color:var(--r-magic);margin:1px 0}
+.icard .mod.crafted,.icard .mod.enchant{color:var(--crafted)}
+.icard .mod.fractured{color:var(--fractured)}
+.icard .mod.unsup{color:var(--dim);font-style:italic}
+.icard .mod.unsup::after{content:" (not supported by PoB)";font-size:10px;color:var(--bad);font-style:normal}
+.icard .flag{color:var(--muted);font-size:12px}
+.icard .flag.corrupt{color:var(--corrupt)}
+.icard .iact{display:flex;gap:6px;justify-content:center;padding:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sockets{display:inline-flex;gap:2px;vertical-align:middle;align-items:center}
+.sockets i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.4)}
+.sockets i.R{background:var(--g-red)}.sockets i.G{background:var(--g-green)}.sockets i.B{background:var(--g-blue)}.sockets i.W{background:var(--g-white)}.sockets i.A{background:#333}.sockets i.S{background:#999}
+.sockets em{width:5px;height:2px;background:var(--muted);display:inline-block}
+.paste{margin-top:12px;max-width:520px}
+/* config */
+.cfg-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:-12px;z-index:3;background:var(--bg);padding:8px 0 6px;margin-top:-8px}
+.cfg-bar input[type=search]{flex:1 1 200px;max-width:340px}
+.cfg-cols{columns:2 400px;column-gap:14px}
+.cfg-sec{break-inside:avoid-column;background:var(--bg2);border:1px solid var(--line);border-radius:4px;margin-bottom:12px;display:inline-block;width:100%}
+.cfg-sec>h4{margin:0;padding:5px 10px;font-family:var(--f-title);font-variant:small-caps;font-weight:600;font-size:13px;letter-spacing:.05em;color:var(--accent);border-bottom:1px solid var(--line);background:var(--bg3);border-radius:4px 4px 0 0}
+.opt{display:flex;align-items:center;gap:8px;padding:3px 10px;border-bottom:1px solid var(--line);min-width:0}
+.opt:last-child{border-bottom:0}
+.opt .ol{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt .oi{flex:none;display:flex;align-items:center;gap:4px}
+.opt select{max-width:180px}
+.opt.set{box-shadow:inset 3px 0 0 var(--accent);background:var(--bg3)}
+.opt.set .ol{color:var(--accent2)}
+.opt .q{display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:50%;border:1px solid var(--line2);font-size:10px;color:var(--muted);cursor:help;margin-left:4px;vertical-align:1px}
+.opt .rs{visibility:hidden}
+.opt.set .rs{visibility:visible}
+/* reality */
+.verdict{background:var(--bg2);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:4px;padding:10px 12px;margin-bottom:12px}
+.verdict .vt{font-family:var(--f-title);font-weight:700;font-size:17px;color:var(--accent2);line-height:1.25}
+.verdict .vs{margin-top:4px}
+.find{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.find:first-child{border-radius:4px 4px 0 0}.find:last-child{border-bottom:0;border-radius:0 0 4px 4px}
+.flist{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.sev{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:2px;align-self:start;margin-top:2px;text-align:center;width:64px}
+.sev.high{background:var(--bad);color:#fff}.sev.medium{background:var(--warn);color:#1a1200}.sev.low{background:var(--info);color:#fff}.sev.info{background:var(--bg4);color:var(--muted);border:1px solid var(--line2)}
+.find .ft{font-weight:600}
+.find .fx{grid-column:2;color:var(--muted)}
+.find .fx b{color:var(--text);font-weight:600}
+.find .fe{grid-column:2;font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+table.tbl{border-collapse:collapse;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+table.tbl th,table.tbl td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:600;background:var(--bg3)}
+table.tbl td.r,table.tbl th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(90px,1fr) minmax(90px,1fr);gap:0;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bars>div{padding:4px 8px;border-bottom:1px solid var(--line);min-width:0}
+.bars .bh{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:600;background:var(--bg3)}
+.bars .bl{overflow-wrap:anywhere}
+.bars .bl small{color:var(--dim);margin-left:4px}
+.bar{position:relative;height:16px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.bar>span{position:relative;font-size:11px;line-height:16px;padding:0 5px;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 3px var(--bg)}
+.bar.dps>i{background:color-mix(in srgb,var(--bad) 70%,transparent)}
+.bar.ehp>i{background:color-mix(in srgb,var(--info) 70%,transparent)}
+.bar.boss>i{background:color-mix(in srgb,var(--accent) 65%,transparent)}
+.bar.zero>span{color:var(--dim)}
+.bossbars{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:4px 10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+details.more>summary{cursor:pointer;color:var(--muted);margin:6px 0;font-size:12px}
+/* changes */
+.chg-list{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.chg{padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.chg:last-child{border-bottom:0}
+.chg .ch{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.chg .cs{margin-top:2px;overflow-wrap:anywhere}
+.chg .ct{margin-top:3px;padding:4px 8px;border-left:3px solid var(--accent);background:var(--bg3);white-space:pre-wrap;overflow-wrap:anywhere}
+.src{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:0 5px;border-radius:2px;border:1px solid var(--line2)}
+.src.ui{color:var(--accent2)}.src.cli{color:var(--info)}.src.agent{color:var(--good)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chip{font-size:11px;padding:0 6px;border-radius:9px;background:var(--bg4);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.up{border-color:color-mix(in srgb,var(--good) 55%,transparent)}.chip.down{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.chip .d.up,.chip .d.down{margin-left:3px}
+.notebox{max-width:640px;margin-bottom:14px}
+/* export */
+.codebox{max-width:760px}
+.codebox textarea{height:120px;word-break:break-all}
+.reqs{counter-reset:rq;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:760px}
+.reqs li{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.reqs li:last-child{border-bottom:0}
+.reqs li::before{counter-increment:rq;content:counter(rq) ".";color:var(--dim);font-variant-numeric:tabular-nums;min-width:18px}
+.reqs li span{flex:1;min-width:0;overflow-wrap:anywhere}
+/* toasts */
+#toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:50;max-width:min(380px,calc(100vw - 24px))}
+.toast{background:var(--bg3);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:3px;padding:7px 10px;box-shadow:var(--shadow);font-size:12px;overflow-wrap:anywhere}
+.toast.err{border-left-color:var(--bad)}
+.toast.ok{border-left-color:var(--good)}
+.boot-msg{max-width:560px;margin:12vh auto;padding:22px 26px;background:var(--bg2);border:1px solid var(--line2);border-radius:6px}
+.boot-msg h1{font-family:var(--f-title);font-variant:small-caps;color:var(--accent2);font-size:22px;margin:0 0 10px}
+.boot-msg code{font-family:var(--f-mono);background:var(--bg4);padding:1px 5px;border-radius:3px}
+/* responsive */
+@media (max-width:860px){
+  #side{width:236px}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .icard,.paste{max-width:none}
+}
+@media (max-width:640px){
+  #app{height:auto;min-height:100vh}
+  .layout{flex-direction:column}
+  #side{width:auto;border-right:0;border-bottom:1px solid var(--line2);overflow:visible}
+  .panels{overflow:visible;flex:none}
+  .panel{position:static;overflow:visible;padding:10px 10px 20px}
+  .panel.flush{padding:0}
+  .tree-wrap{flex:none;height:64vh;min-height:300px}
+  .tabs{position:sticky;top:0;z-index:4}
+  .char{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .char .ctl{width:100%;grid-template-columns:auto 1fr auto 1fr}
+  .keystrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px 10px;padding:6px 12px;border-bottom:1px solid var(--line)}
+  .keystrip div{display:flex;flex-direction:column;min-width:0}
+  .keystrip span{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .keystrip b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .side-toggle{display:flex;width:100%;justify-content:center;border:0;border-bottom:1px solid var(--line);background:var(--bg3);color:var(--muted);padding:5px;cursor:pointer;font-size:12px}
+  #side:not(.open) .sgroup,#side:not(.open) .side-foot{display:none}
+  #side.open .sgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .top{flex-wrap:wrap;padding:6px 10px}
+  .title{font-size:17px}
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .cfg-cols{columns:1}
+  .bars{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+  .tree-bar input[type=search]{flex:1 1 120px;width:auto}
+  .cfg-bar{top:34px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top" id="top">
+    <div class="brand"><span class="title" id="hTitle">Build</span><span class="sub" id="hSub"></span></div>
+    <div class="top-r" id="hRight"><span class="spin" id="spin" title="Working"></span></div>
+  </header>
+  <div id="banner" hidden></div>
+  <div class="layout" id="layout">
+    <aside id="side" aria-label="Character stats"></aside>
+    <main>
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="panels" id="panels"></div>
+    </main>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>const BOOT = /*POE_UI_BOOT*/null;</script>
+<script>{
+'use strict';
+/* ---------- tiny helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (k in e && k.indexOf('-') < 0 && k !== 'list' && k !== 'form') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+  return e;
+}
+const clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
+const isNum = v => typeof v === 'number' && isFinite(v);
+function fmtBig(n) {
+  if (!isNum(n)) return '—';
+  const a = Math.abs(n);
+  if (a >= 1e9) return (n / 1e9).toFixed(a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2) + 'B';
+  if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + 'M';
+  if (a >= 1e4) return (n / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'k';
+  if (a >= 100) return Math.round(n).toLocaleString('en-US');
+  if (a >= 10) return String(+n.toFixed(1));
+  return String(+n.toFixed(2));
+}
+const fmtInt = n => isNum(n) ? Math.round(n).toLocaleString('en-US') : '—';
+const fmtPct = (n, d) => isNum(n) ? (+n.toFixed(d == null ? 1 : d)) + '%' : '—';
+const signed = (n, d) => (n > 0 ? '+' : n < 0 ? '−' : '±') + (+Math.abs(n).toFixed(d == null ? 1 : d));
+function fmtTime(ts) {
+  try { const d = new Date(ts); if (isNaN(d)) return String(ts || ''); return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+}
+function store(k, v) { try { if (v === undefined) return localStorage.getItem('poeui.' + k); if (v === null) localStorage.removeItem('poeui.' + k); else localStorage.setItem('poeui.' + k, v); } catch (e) { return null; } }
+
+function toast(msg, kind, ms) {
+  const t = h('div', { class: 'toast ' + (kind || ''), role: kind === 'err' ? 'alert' : 'status', text: msg });
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), ms || (kind === 'err' ? 7000 : 3200));
+}
+function banner(msg) {
+  const b = $('#banner'); clear(b); b.hidden = false;
+  b.append(h('pre', { text: msg }), h('button', { class: 'btn sm', text: 'Dismiss', onclick: () => { b.hidden = true; } }));
+}
+window.addEventListener('error', e => banner('Script error: ' + (e.message || e) + (e.lineno ? ' (line ' + e.lineno + ')' : '')));
+window.addEventListener('unhandledrejection', e => banner('Unhandled error: ' + ((e.reason && e.reason.message) || e.reason)));
+
+function copyText(text, fallbackArea) {
+  const done = () => toast('Copied to clipboard', 'ok');
+  const fb = () => {
+    let ta = fallbackArea, tmp = false;
+    if (!ta) { ta = h('textarea', { value: text, style: 'position:fixed;left:-9999px;top:0;height:10px' }); document.body.append(ta); tmp = true; }
+    ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (tmp) ta.remove();
+    if (ok) done(); else toast('Copy blocked here: the text is selected, press Ctrl+C / Cmd+C', 'err');
+  };
+  try {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fb);
+    else fb();
+  } catch (e) { fb(); }
+}
+
+/* ---------- state ---------- */
+const MODE = BOOT && BOOT.mode === 'live' ? 'live' : BOOT && BOOT.mode === 'static' ? 'static' : null;
+const LIVE = MODE === 'live';
+const S = {
+  session: (BOOT && BOOT.session) || 'default', sessions: (BOOT && BOOT.sessions) || [],
+  view: null, tree: null, config: null, audit: null, auditState: 'idle', findings: null,
+  changes: [], seq: 0, viewSeq: 0, code: null, xml: null, delta: {}, deltaSrc: '',
+  requests: [], tab: store('tab') || 'tree', busy: 0, selSlot: null, cfgQ: '', cfgChanged: false,
+  online: true, dirty: new Set(), sessionInfo: [],
+};
+const TABS = [['tree', 'Tree'], ['skills', 'Skills'], ['items', 'Items'], ['config', 'Config'], ['reality', 'Reality check'], ['changes', 'Changes'], ['export', 'Export']];
+if (!TABS.some(t => t[0] === S.tab)) S.tab = 'tree';
+
+/* ---------- API (live) ---------- */
+async function api(path, body) {
+  const url = path + (path.indexOf('?') >= 0 ? '&' : '?') + 'session=' + encodeURIComponent(S.session);
+  const opts = { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Poe-Token': BOOT.token } };
+  if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  let r;
+  try { r = await fetch(url, opts); } catch (e) { setOnline(false); throw new Error('Cannot reach the poe-agent daemon (is it still running?)'); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error('Bad response from server (' + r.status + ')'); }
+  setOnline(true);
+  if (!j || j.ok !== true) throw new Error((j && j.error) || ('Request failed (' + r.status + ')'));
+  return j.result;
+}
+let engineBanner = false;
+function setOnline(v) {
+  if (S.online === v) return;
+  S.online = v; renderHeader();
+  if (!v) { banner('The poe-agent engine stopped or cannot be reached (it exits after 30 minutes without requests). Run `poe-agent ui` again to reopen this page.'); engineBanner = true; }
+  else if (engineBanner) { $('#banner').hidden = true; engineBanner = false; }
+}
+function busy(d) { S.busy = Math.max(0, S.busy + d); $('#top').classList.toggle('busy', S.busy > 0); }
+
+/* ---------- stats ---------- */
+// kind: big | int | pct | pct2 | rate | mult | ms | res | attr ; vis: always | has | nz
+const STATS = [
+  ['Offence', [
+    ['CombinedDPS', 'Combined DPS', 'big', 'always', { big: 1 }],
+    ['FullDPS', 'Full DPS', 'big', 'nz', { big: 1 }],
+    ['TotalDPS', 'Hit DPS', 'big', 'has'],
+    ['AverageHit', 'Average hit', 'big', 'nz'],
+    ['TotalDotDPS', 'DoT DPS', 'big', 'nz'],
+    ['BleedDPS', 'Bleed DPS', 'big', 'nz'],
+    ['IgniteDPS', 'Ignite DPS', 'big', 'nz'],
+    ['PoisonDPS', 'Poison DPS', 'big', 'nz'],
+    ['ImpaleDPS', 'Impale DPS', 'big', 'nz'],
+    ['DecayDPS', 'Decay DPS', 'big', 'nz'],
+    ['CullingDPS', 'Culling DPS', 'big', 'nz'],
+    ['Speed', 'Attack / cast rate', 'rate', 'has'],
+    ['HitChance', 'Hit chance', 'pct', 'has'],
+    ['CritChance', 'Crit chance', 'pct2', 'has'],
+    ['CritMultiplier', 'Crit multiplier', 'mult', 'has'],
+    ['ManaCost', 'Mana cost', 'int', 'nz', { lower: 1, color: 'mana' }],
+    ['ManaPerSecondCost', 'Mana cost / s', 'rate', 'nz', { lower: 1, color: 'mana' }],
+    ['LifePerSecondCost', 'Life cost / s', 'rate', 'nz', { lower: 1, color: 'life' }],
+  ]],
+  ['Pools', [
+    ['Life', 'Life', 'int', 'always', { color: 'life', sub: 'LifeUnreserved' }],
+    ['EnergyShield', 'Energy shield', 'int', 'nz', { color: 'es' }],
+    ['Ward', 'Ward', 'int', 'nz', { color: 'ward' }],
+    ['Mana', 'Mana', 'int', 'always', { color: 'mana', sub: 'ManaUnreserved' }],
+    ['Spirit', 'Spirit', 'int', 'has', { color: 'spirit' }],
+    ['TotalEHP', 'Effective HP', 'big', 'always', { big: 1 }],
+  ]],
+  ['Max hit taken', [
+    ['PhysicalMaximumHitTaken', 'Physical', 'big', 'has', { color: 'phys' }],
+    ['FireMaximumHitTaken', 'Fire', 'big', 'has', { color: 'fire' }],
+    ['ColdMaximumHitTaken', 'Cold', 'big', 'has', { color: 'cold' }],
+    ['LightningMaximumHitTaken', 'Lightning', 'big', 'has', { color: 'light' }],
+    ['ChaosMaximumHitTaken', 'Chaos', 'big', 'has', { color: 'chaos' }],
+  ]],
+  ['Resistances', [
+    ['FireResist', 'Fire', 'res', 'has', { color: 'fire', over: 'FireResistOverCap' }],
+    ['ColdResist', 'Cold', 'res', 'has', { color: 'cold', over: 'ColdResistOverCap' }],
+    ['LightningResist', 'Lightning', 'res', 'has', { color: 'light', over: 'LightningResistOverCap' }],
+    ['ChaosResist', 'Chaos', 'res', 'has', { color: 'chaos', over: 'ChaosResistOverCap' }],
+  ]],
+  ['Mitigation', [
+    ['Armour', 'Armour', 'int', 'has', { color: 'armour' }],
+    ['Evasion', 'Evasion', 'int', 'has', { color: 'evasion' }],
+    ['BlockChance', 'Block', 'pct', 'nz'],
+    ['SpellBlockChance', 'Spell block', 'pct', 'nz'],
+    ['EffectiveSpellSuppressionChance', 'Spell suppression', 'pct', 'nz'],
+    ['MeleeEvadeChance', 'Evade (melee)', 'pct', 'nz'],
+    ['ProjectileEvadeChance', 'Evade (projectile)', 'pct', 'nz'],
+    ['AttackDodgeChance', 'Dodge (attacks)', 'pct', 'nz'],
+    ['SpellDodgeChance', 'Dodge (spells)', 'pct', 'nz'],
+    ['StunAvoidChance', 'Avoid stun', 'pct', 'nz'],
+  ]],
+  ['Recovery', [
+    ['LifeRegenRecovery', 'Life regen / s', 'rate', 'nz', { color: 'life' }],
+    ['LifeLeechGainRate', 'Life leech / s', 'rate', 'nz', { color: 'life' }],
+    ['EnergyShieldRegenRecovery', 'ES regen / s', 'rate', 'nz', { color: 'es' }],
+    ['ManaRegenRecovery', 'Mana regen / s', 'rate', 'nz', { color: 'mana' }],
+  ]],
+  ['Misc', [
+    ['EffectiveMovementSpeedMod', 'Movement speed', 'ms', 'has'],
+    ['_charges', 'Charges (E / F / P)', 'charges', 'has'],
+    ['Str', 'Strength', 'attr', 'has', { req: 'ReqStr', color: 'g-red' }],
+    ['Dex', 'Dexterity', 'attr', 'has', { req: 'ReqDex', color: 'g-green' }],
+    ['Int', 'Intelligence', 'attr', 'has', { req: 'ReqInt', color: 'g-blue' }],
+  ]],
+];
+const STAT_DEF = {};
+for (const [, rows] of STATS) for (const r of rows) STAT_DEF[r[0]] = r;
+const LOWER_BETTER = new Set(['ManaCost', 'ManaPerSecondCost', 'LifePerSecondCost', 'ReqStr', 'ReqDex', 'ReqInt', 'LifeCost', 'ESCost']);
+const PCT_KINDS = new Set(['pct', 'pct2', 'res', 'ms', 'mult']);
+const statLabel = k => {
+  const d = STAT_DEF[k]; if (!d) return k.replace(/([a-z])([A-Z])/g, '$1 $2');
+  if (k.endsWith('MaximumHitTaken')) return d[1] + ' max hit';
+  if (k.endsWith('Resist')) return d[1] + ' res';
+  return d[1];
+};
+function fmtStat(k, v, st) {
+  const d = STAT_DEF[k]; const kind = d ? d[2] : 'big';
+  switch (kind) {
+    case 'int': return fmtInt(v);
+    case 'pct': return fmtPct(v, 1);
+    case 'pct2': return fmtPct(v, 2);
+    case 'rate': return isNum(v) ? (+v.toFixed(v >= 100 ? 0 : 2)).toLocaleString('en-US') : '—';
+    case 'mult': return isNum(v) ? Math.round(v * 100) + '%' : '—';
+    case 'ms': return isNum(v) ? signed((v - 1) * 100, 0) + '%' : '—';
+    case 'res': return isNum(v) ? Math.round(v) + '%' : '—';
+    case 'attr': return fmtInt(v);
+    default: return fmtBig(v);
+  }
+}
+function deltaInfo(k, a, b) {
+  if (!isNum(a) || !isNum(b) || a === b) return null;
+  const better = LOWER_BETTER.has(k) ? b < a : b > a;
+  const d = STAT_DEF[k]; const kind = d ? d[2] : 'big';
+  let txt;
+  if (kind === 'mult') txt = signed((b - a) * 100, 0) + '%';
+  else if (kind === 'ms') txt = signed((b - a) * 100, 0) + '%';
+  else if (PCT_KINDS.has(kind)) txt = signed(b - a, 1);
+  else if (a !== 0 && Math.abs(a) >= 20) txt = signed((b - a) / Math.abs(a) * 100, 1) + '%';
+  else txt = signed(b - a, Math.abs(b - a) < 10 ? 2 : 0);
+  return { txt, cls: better ? 'up' : 'down' };
+}
+function deltaEl(k, a, b) { const i = deltaInfo(k, a, b); return i ? h('span', { class: 'd ' + i.cls, text: i.txt }) : null; }
+
+function statRow(k, st) {
+  const d = STAT_DEF[k]; const [, label, kind, vis, o = {}] = d;
+  if (kind === 'charges') {
+    if (!('EnduranceChargesMax' in st)) return null;
+    return h('div', { class: 'stat' }, h('span', { class: 'l', text: label }),
+      h('span', { class: 'v', text: [st.EnduranceChargesMax, st.FrenzyChargesMax, st.PowerChargesMax].map(x => isNum(x) ? x : '—').join(' / ') }));
+  }
+  const v = st[k];
+  if (vis === 'has' && v === undefined) return null;
+  if (vis === 'nz' && !v) return null;
+  const val = h('span', { class: 'v', text: fmtStat(k, v, st) });
+  if (o.color) val.style.color = 'var(--' + o.color + ')';
+  if (kind === 'res') {
+    const over = st[o.over];
+    if (k !== 'ChaosResist' && isNum(v) && v < 75 && !(over > 0)) val.style.color = 'var(--bad)';
+    if (k === 'ChaosResist' && isNum(v) && v < 0) val.append(h('small', { text: 'neg', style: 'color:var(--bad)' }));
+    if (isNum(over) && over > 0) val.append(h('small', { text: '+' + Math.round(over), title: 'Over cap' }));
+  }
+  if (o.sub && isNum(st[o.sub]) && st[o.sub] !== v) val.append(h('small', { text: fmtInt(st[o.sub]) + ' free', title: 'Unreserved' }));
+  if (kind === 'attr' && isNum(st[o.req]) && st[o.req] > 0) {
+    val.append(h('small', { text: '/ ' + fmtInt(st[o.req]), title: 'Highest requirement' }));
+    if (v < st[o.req]) val.style.color = 'var(--bad)';
+  }
+  const dl = S.delta[k];
+  const de = dl ? deltaEl(k, dl[0], dl[1]) : null;
+  return h('div', { class: 'stat' + (o.big ? ' big' : '') + (de ? ' chg' : ''), title: de ? statLabel(k) + ': ' + fmtStat(k, dl[0], st) + ' → ' + fmtStat(k, dl[1], st) : null },
+    h('span', { class: 'l', text: label }), de, val);
+}
+
+/* ---------- requests (static mode) ---------- */
+function request(key, text, cmd, args) {
+  const i = S.requests.findIndex(r => r.key === key);
+  if (i >= 0) S.requests.splice(i, 1);
+  if (text) S.requests.push({ key, text, cmd, args });
+  S.dirty.add('export'); renderTabs();
+  if (S.tab === 'export') renderPanel('export');
+}
+function hasRequest(key) { return S.requests.find(r => r.key === key); }
+// edit(): live → run in PoB; static → queue as requested change
+async function edit(cmd, args, text, key) {
+  if (LIVE) return runCmd(cmd, args, text);
+  request(key || (cmd + ':' + JSON.stringify(args)), text, cmd, args);
+  toast('Added to requested changes (Export tab)');
+  return null;
+}
+async function runCmd(cmd, args, what) {
+  busy(1);
+  try {
+    const r = await api('/api/cmd', { cmd, args });
+    if (r && isNum(r.seq)) S.viewSeq = Math.max(S.viewSeq, r.seq);
+    if (r && r.view) applyView(r.view, r.delta, what);
+    return r;
+  } catch (e) {
+    toast((what ? what + ': ' : '') + e.message, 'err');
+    markAll(); renderAll();
+    return null;
+  } finally { busy(-1); setTimeout(poll, 50); }
+}
+async function liveAction(path, body, what) {
+  busy(1);
+  try {
+    const r = await api(path, body);
+    if (r && isNum(r.seq)) S.viewSeq = Math.max(S.viewSeq, r.seq);
+    if (r && r.view) applyView(r.view, r.delta, what);
+    return r || {};
+  } catch (e) { toast((what ? what + ': ' : '') + e.message, 'err'); return null; }
+  finally { busy(-1); setTimeout(poll, 50); }
+}
+
+/* ---------- view updates ---------- */
+function syncConfigFromView() {
+  const v = S.view; if (!v || !Array.isArray(S.config)) return;
+  const m = new Map(); for (const o of v.config || []) if (o && o.var) m.set(o.var, o.value);
+  for (const o of S.config) {
+    if (m.has(o.var)) { o.value = m.get(o.var); o.set = true; }
+    else if (o.set) { o.set = false; o.value = o.default; }
+  }
+}
+function applyView(nv, srvDelta, src) {
+  const old = S.view;
+  S.view = nv;
+  if (old && old.stats && nv && nv.stats && old.game === nv.game) {
+    const d = {};
+    for (const k in nv.stats) {
+      const a = old.stats[k], b = nv.stats[k];
+      if (isNum(a) && isNum(b) && Math.abs(a - b) > 1e-7 * Math.max(1, Math.abs(a))) d[k] = [a, b];
+    }
+    if (srvDelta) for (const k in srvDelta) if (!d[k] && Array.isArray(srvDelta[k]) && isNum(srvDelta[k][0]) && isNum(srvDelta[k][1]) && srvDelta[k][0] !== srvDelta[k][1]) d[k] = srvDelta[k];
+    if (Object.keys(d).length) { S.delta = d; S.deltaSrc = src || ''; }
+  } else S.delta = {};
+  syncConfigFromView();
+  if (LIVE && old && nv && (old.game !== nv.game || old.tree_version !== nv.tree_version)) reloadStatic();
+  S.code = null; S.xml = null;
+  markAll(); renderAll();
+}
+async function reloadStatic() {
+  try {
+    const [t, c] = await Promise.all([api('/api/tree').catch(() => null), api('/api/config').catch(() => null)]);
+    S.tree = t; S.config = c; syncConfigFromView(); Tree.setData(t); markAll(); renderAll();
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+/* ---------- live polling ---------- */
+let polling = false, pollN = 0, pollTimer = null;
+async function poll() {
+  if (!LIVE || polling || S.busy) return;
+  polling = true;
+  try {
+    const r = await api('/api/changes?since=' + S.seq);
+    if (r && isNum(r.seq) && r.seq < S.seq) { S.changes = []; S.seq = 0; S.viewSeq = -1; }
+    let added = 0;
+    if (r && Array.isArray(r.changes)) for (const c of r.changes) if (c && !S.changes.some(x => x.seq === c.seq)) { S.changes.push(c); added++; }
+    if (added) { S.dirty.add('changes'); renderTabs(); if (S.tab === 'changes') renderPanel('changes'); }
+    if (r && isNum(r.seq)) {
+      S.seq = Math.max(S.seq, r.seq);
+      if (r.seq > S.viewSeq) {
+        S.viewSeq = r.seq;
+        const v = await api('/api/view');
+        const last = S.changes[S.changes.length - 1];
+        applyView(v, null, last && last.source !== 'ui' ? (last.source || 'cli') + ': ' + (last.summary || last.cmd || '') : 'refresh');
+      }
+    }
+    if (++pollN % 4 === 0) {
+      const f = await api('/api/findings').catch(() => undefined);
+      if (f !== undefined && JSON.stringify(f) !== JSON.stringify(S.findings)) { S.findings = f; S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality'); }
+    }
+  } catch (e) { /* offline state shown in header */ }
+  finally { polling = false; }
+}
+function startPoll() {
+  if (pollTimer) return;
+  pollTimer = setInterval(() => { if (!document.hidden) poll(); }, 3000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+}
+
+/* ---------- header, tabs, panels ---------- */
+const GAME_LABEL = { poe1: 'PoE 1', poe2: 'PoE 2' };
+function applyTheme(t) {
+  const r = document.documentElement;
+  if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+  Tree.palette();
+}
+function renderHeader() {
+  const v = S.view || {};
+  $('#hTitle').textContent = v.ascendancy || v.class || 'Build';
+  const sub = [];
+  if (v.ascendancy && v.class) sub.push(v.class);
+  if (v.level) sub.push('Level ' + v.level);
+  if (v.game) sub.push(GAME_LABEL[v.game] || v.game);
+  if (v.tree_version) sub.push('tree ' + v.tree_version);
+  if (v.pob_version) sub.push('PoB ' + v.pob_version);
+  $('#hSub').textContent = sub.join(' · ');
+  document.title = (v.ascendancy || v.class || 'Build') + (v.level ? ' ' + v.level : '') + ' · PoE build';
+  const r = clear($('#hRight'));
+  if (LIVE) {
+    const b = h('span', { class: 'badge ' + (S.online ? 'live' : 'offline'), title: S.online ? 'Connected to the poe-agent daemon; edits run in real PoB' : 'Daemon not reachable' },
+      h('span', { class: 'dot' }), S.online ? 'Live' : 'Offline');
+    r.append(b);
+    const names = S.sessionInfo.length ? S.sessionInfo.map(x => x.name) : S.sessions;
+    if (names.length > 1 || (names.length === 1 && names[0] !== S.session)) {
+      const sel = h('select', { title: 'Session', 'aria-label': 'Session', onchange: e => switchSession(e.target.value) });
+      const all = names.indexOf(S.session) < 0 ? [S.session].concat(names) : names;
+      for (const n of all) {
+        const inf = S.sessionInfo.find(x => x.name === n);
+        sel.append(h('option', { value: n, selected: n === S.session, text: n + (inf && inf.label ? ' — ' + inf.label : '') + (inf && inf.game ? ' (' + (GAME_LABEL[inf.game] || inf.game) + ')' : '') }));
+      }
+      sel.style.maxWidth = '210px';
+      r.append(sel);
+    } else r.append(h('span', { class: 'badge', text: S.session }));
+  } else if (MODE === 'static') {
+    r.append(h('span', { class: 'badge', title: BOOT.generated ? 'Generated ' + BOOT.generated : 'Static report' }, 'Static report' + (BOOT.generated ? ' · ' + String(BOOT.generated).slice(0, 10) : '')));
+  }
+  const cur = store('theme') || 'auto';
+  r.append(h('button', {
+    class: 'btn icon', title: 'Theme: ' + cur + ' (click to change)', 'aria-label': 'Theme ' + cur, text: cur === 'dark' ? '☾' : cur === 'light' ? '☀' : '◐',
+    onclick: () => { const n = { auto: 'dark', dark: 'light', light: 'auto' }[cur] || 'auto'; store('theme', n === 'auto' ? null : n); applyTheme(n); renderHeader(); }
+  }));
+  r.append(h('span', { class: 'spin', id: 'spin', title: 'Working' }));
+}
+function renderTabs() {
+  const nav = clear($('#tabs'));
+  for (const [id, label] of TABS) {
+    const b = h('button', { class: 'tab', role: 'tab', 'aria-selected': String(S.tab === id), id: 'tab-' + id, onclick: () => showTab(id) }, label);
+    if (id === 'export' && !LIVE && S.requests.length) b.append(h('span', { class: 'cnt', text: S.requests.length, title: 'Requested changes' }));
+    if (id === 'reality' && S.findings && Array.isArray(S.findings.findings)) {
+      const hi = S.findings.findings.filter(f => f && f.severity === 'high').length;
+      if (hi) b.append(h('span', { class: 'cnt', text: hi, title: hi + ' high-severity findings', style: 'background:var(--bad);color:#fff' }));
+    }
+    nav.append(b);
+  }
+}
+const PANELS = {};
+function panel(id) {
+  if (!PANELS[id]) {
+    const p = h('section', { class: 'panel' + (id === 'tree' ? ' flush' : ''), role: 'tabpanel', id: 'panel-' + id, 'aria-labelledby': 'tab-' + id });
+    if (!LIVE && id !== 'tree') p.classList.add('static-edit');
+    p.hidden = true; $('#panels').append(p); PANELS[id] = p;
+  }
+  return PANELS[id];
+}
+function showTab(id) {
+  S.tab = id; store('tab', id);
+  for (const [t] of TABS) panel(t).hidden = t !== id;
+  renderTabs();
+  if (S.dirty.has(id) || !panel(id).firstChild) renderPanel(id);
+  if (id === 'tree') Tree.onShow();
+  if (id === 'reality' && LIVE && S.auditState === 'idle') loadAudit();
+  const tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { }
+}
+function markAll() { for (const [t] of TABS) S.dirty.add(t); }
+const RENDER = {};
+if (window.matchMedia) try { matchMedia('(max-width: 860px)').addEventListener('change', () => { S.dirty.add('items'); if (S.tab === 'items') renderPanel('items'); }); } catch (e) { }
+function renderPanel(id) {
+  const p = panel(id);
+  S.dirty.delete(id);
+  try { RENDER[id](p); }
+  catch (e) {
+    console.error(e);
+    clear(p).append(h('div', { class: 'empty', style: 'border-color:var(--bad);color:var(--bad)', text: 'This tab failed to render: ' + (e && e.message || e) }));
+  }
+}
+function renderAll() {
+  try { renderHeader(); } catch (e) { banner('Header failed: ' + e.message); }
+  try { renderSide(); } catch (e) { console.error(e); banner('Stats sidebar failed: ' + e.message); }
+  renderTabs();
+  for (const [t] of TABS) panel(t).hidden = t !== S.tab;
+  renderPanel(S.tab);
+  if (S.tab === 'tree') Tree.onShow();
+}
+function staticNote(what) {
+  if (LIVE) return null;
+  return h('div', { class: 'note-static' }, h('span', null, h('b', { text: 'Static report. ' }), what || 'Edits here are not recalculated; they are collected as requested changes in the Export tab for you to copy back to the agent.'));
+}
+
+/* ---------- sidebar ---------- */
+let sideOpen = false;
+function mainSkillOptions(v) {
+  const opts = [];
+  for (const g of v.skills || []) {
+    const acts = Array.isArray(g.actives) && g.actives.length ? g.actives : (g.gems || []).filter(x => !x.support).map(x => x.name);
+    acts.forEach((a, i) => opts.push({ g: g.index, a: i + 1, label: a + (g.slot ? ' (' + g.slot + ')' : '') + (g.enabled === false ? ' [off]' : ''), on: !!g.main && (g.main_active || 1) === i + 1 }));
+  }
+  return opts;
+}
+function renderSide() {
+  const side = clear($('#side'));
+  const v = S.view; if (!v) { side.append(h('div', { class: 'side-foot', text: 'Loading…' })); return; }
+  const st = v.stats || {};
+  side.classList.toggle('open', sideOpen);
+  // character block
+  const ch = h('div', { class: 'char' + (LIVE ? '' : ' static-edit') });
+  ch.append(h('div', { class: 'nm', text: v.ascendancy || v.class || 'Character' }),
+    h('div', { class: 'cl', text: [v.ascendancy ? v.class : null, v.level ? 'Level ' + v.level : null].filter(Boolean).join(' · ') }));
+  const ctl = h('div', { class: 'ctl' });
+  const lvl = h('input', { type: 'number', min: 1, max: 100, value: v.level || 1, 'aria-label': 'Character level', onchange: e => {
+    const n = Math.max(1, Math.min(100, Math.round(+e.target.value || 1)));
+    edit('set_level', { level: n }, 'Set character level to ' + n, 'level');
+  } });
+  ctl.append(h('label', { text: 'Level' }), lvl);
+  const classes = (S.tree && Array.isArray(S.tree.classes)) ? S.tree.classes : [];
+  if (classes.length) {
+    const cs = h('select', { 'aria-label': 'Class', onchange: e => edit('set_class', { class: e.target.value }, 'Change class to ' + e.target.value, 'class') });
+    for (const c of classes) cs.append(h('option', { value: c.name, text: c.name, selected: c.name === v.class }));
+    if (!classes.some(c => c.name === v.class)) cs.prepend(h('option', { value: v.class || '', text: v.class || '—', selected: true }));
+    const cur = classes.find(c => c.name === v.class);
+    const as = h('select', { 'aria-label': 'Ascendancy', onchange: e => edit('set_class', { ascendancy: e.target.value }, 'Change ascendancy to ' + e.target.value, 'asc') });
+    as.append(h('option', { value: 'None', text: 'None', selected: !v.ascendancy }));
+    for (const a of (cur && cur.ascendancies) || []) as.append(h('option', { value: a, text: a, selected: a === v.ascendancy }));
+    ctl.append(h('label', { text: 'Class' }), cs, h('label', { text: 'Ascend.' }), as);
+  }
+  const ms = mainSkillOptions(v);
+  if (ms.length) {
+    const sel = h('select', { 'aria-label': 'Main skill', onchange: e => {
+      const o = ms[+e.target.value]; edit('set_main_skill', { group_index: o.g, active_index: o.a }, 'Set main skill to ' + o.label, 'main');
+    } });
+    let any = false;
+    ms.forEach((o, i) => { sel.append(h('option', { value: i, text: o.label, selected: o.on })); any = any || o.on; });
+    if (!any && v.main_skill && v.main_skill.skill) sel.prepend(h('option', { value: -1, text: v.main_skill.skill, selected: true, disabled: true }));
+    ctl.append(h('label', { text: 'Skill' }), sel);
+  } else ctl.append(h('label', { text: 'Skill' }), h('span', { class: 'dim', text: (v.main_skill && v.main_skill.skill) || 'none' }));
+  ch.append(ctl);
+  side.append(ch);
+  if (Array.isArray(v.warnings) && v.warnings.length) side.append(h('div', { class: 'warns', role: 'note' }, v.warnings.map(w => h('div', { text: '⚠ ' + w }))));
+  // compact strip (narrow screens)
+  const ks = h('div', { class: 'keystrip' });
+  const key = [['CombinedDPS', 'DPS'], ['Life', 'Life'], ['EnergyShield', 'ES'], ['TotalEHP', 'eHP'], ['FireResist', 'Fire'], ['ColdResist', 'Cold'], ['LightningResist', 'Light'], ['ChaosResist', 'Chaos']];
+  for (const [k, l] of key) {
+    if (k === 'EnergyShield' && !st[k]) continue;
+    const dl = S.delta[k];
+    const b = h('b', { text: fmtStat(k, st[k], st) }); const o = STAT_DEF[k] && STAT_DEF[k][4];
+    if (o && o.color) b.style.color = 'var(--' + o.color + ')';
+    ks.append(h('div', null, h('span', { text: l }), h('span', { style: 'display:flex;gap:4px;align-items:baseline;font-size:inherit;text-transform:none;letter-spacing:0' }, b, dl ? deltaEl(k, dl[0], dl[1]) : null)));
+  }
+  side.append(ks);
+  side.append(h('button', { class: 'side-toggle', 'aria-expanded': String(sideOpen), text: sideOpen ? 'Hide full stats ▴' : 'Show full stats ▾', onclick: () => { sideOpen = !sideOpen; renderSide(); } }));
+  const groups = h('div', { class: 'sgroups' });
+  for (const [g, rows] of STATS) {
+    const els = rows.map(r => statRow(r[0], st)).filter(Boolean);
+    if (els.length) groups.append(h('div', { class: 'sgroup' }, h('h4', { text: g }), els));
+  }
+  side.append(groups);
+  const n = Object.keys(S.delta).length;
+  const foot = h('div', { class: 'side-foot' });
+  if (n) foot.append(h('div', { class: 'row' }, h('span', { class: 'grow', text: 'Δ shown vs. before: ' + (S.deltaSrc || 'last edit') }),
+    h('button', { class: 'btn sm', text: 'Clear Δ', onclick: () => { S.delta = {}; renderSide(); } })));
+  else foot.append(h('span', { text: LIVE ? 'Edits show their effect on each stat here.' : 'Numbers from Path of Building at report time.' }));
+  side.append(foot);
+}
+
+/* ---------- passive tree (canvas) ---------- */
+const Tree = (() => {
+  const R = { n: 26, N: 38, K: 54, J: 36, M: 30, C: 64, A: 30 };
+  const MINPX = { n: 1.7, N: 2.6, K: 3.6, J: 2.6, M: 2, C: 5, A: 2.6 };
+  const TYPE = { n: 'Passive', N: 'Notable', K: 'Keystone', M: 'Mastery', J: 'Jewel socket', C: 'Class start', A: 'Ascendancy start' };
+  const CELL = 400;
+  const gk = (cx, cy) => (cx + 4096) * 8192 + (cy + 4096);
+  let T = null, built = false, noTree = null, tipAt = null, wrap, cv, ctx, tip, sIn, sCnt, ptsEl, legend, ascBtn;
+  let W = 0, H = 0, dpr = 1, vs = 0.05, vx = 0, vy = 0, fitted = false, raf = 0, hover = null;
+  let touchMode = false, alloc = new Set(), curAsc = null, matches = new Set(), missing = 0, pal = {}, query = '';
+
+  function setData(tree) {
+    T = null; fitted = false; hover = null; matches = new Set();
+    if (!tree || !Array.isArray(tree.nodes)) { schedule(); return; }
+    const nodes = [], byId = new Map();
+    for (const n of tree.nodes) {
+      if (!n || !isNum(n.x) || !isNum(n.y)) continue;
+      const t = R[n.t] ? n.t : 'n';
+      const sd = Array.isArray(n.sd) ? n.sd.map(String) : [];
+      const o = { id: n.id, x: n.x, y: n.y, n: n.n ? String(n.n) : '', t, sd, g: n.g, o: n.o, asc: n.asc || null, cls: n.cls, r: R[t], dim: false, lc: ((n.n || '') + '\n' + sd.join('\n')).toLowerCase() };
+      nodes.push(o); byId.set(o.id, o);
+    }
+    const radii = Array.isArray(tree.orbit_radii) ? tree.orbit_radii : [], groups = tree.groups || {};
+    const edges = [];
+    for (const e of tree.edges || []) {
+      const a = byId.get(e[0]), b = byId.get(e[1]); if (!a || !b) continue;
+      const ed = { a, b, arc: null };
+      if (e[2] === 1 && a.g === b.g && a.o === b.o && a.o > 0) {
+        const gr = groups[a.g], r = radii[a.o]; // orbit index o maps straight to orbit_radii[o]
+        if (gr && isNum(r) && r > 0) {
+          const a1 = Math.atan2(a.y - gr.y, a.x - gr.x), a2 = Math.atan2(b.y - gr.y, b.x - gr.x);
+          let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+          ed.arc = { cx: gr.x, cy: gr.y, r, a1, a2, ccw: d < 0 };
+        }
+      }
+      edges.push(ed);
+    }
+    const grid = new Map();
+    for (const n of nodes) { const k = gk(Math.floor(n.x / CELL), Math.floor(n.y / CELL)); let c = grid.get(k); if (!c) grid.set(k, c = []); c.push(n); }
+    let bounds = tree.bounds;
+    if (!Array.isArray(bounds) || bounds.length < 4) {
+      bounds = [Infinity, Infinity, -Infinity, -Infinity];
+      for (const n of nodes) { bounds[0] = Math.min(bounds[0], n.x); bounds[1] = Math.min(bounds[1], n.y); bounds[2] = Math.max(bounds[2], n.x); bounds[3] = Math.max(bounds[3], n.y); }
+    }
+    T = { nodes, byId, edges, grid, bounds, classes: tree.classes || [] };
+    if (query) runSearch(query);
+  }
+
+  function update() {
+    const v = S.view || {};
+    alloc = new Set(Array.isArray(v.allocated) ? v.allocated : []);
+    curAsc = v.ascendancy || null;
+    missing = 0;
+    if (T) {
+      for (const id of alloc) if (!T.byId.has(id)) missing++;
+      for (const n of T.nodes) n.dim = !!n.asc && n.asc !== curAsc;
+      for (const e of T.edges) { e.dim = e.a.dim || e.b.dim; }
+    }
+    if (ptsEl) {
+      clear(ptsEl);
+      ptsEl.append('Passives ', h('b', { text: isNum(v.points_used) ? v.points_used : '—' }), ' · Ascendancy ', h('b', { text: isNum(v.ascendancy_points_used) ? v.ascendancy_points_used : '—' }));
+      ptsEl.title = 'Points used. The page does not know the point total for this level yet.';
+      if (missing) ptsEl.append(h('span', { class: 'dim', text: ' · ' + missing + ' cluster-jewel nodes not drawn', title: 'Nodes added by cluster jewels are not part of the tree layout' }));
+    }
+    if (ascBtn) ascBtn.hidden = !(T && curAsc && T.nodes.some(n => n.asc === curAsc));
+    if (noTree) noTree.hidden = !!T || !S.view;
+    if (T && !fitted && W) { fitted = true; fitBuild(); }
+    if (hover && tip && !tip.hidden && tipAt) showTip(hover, tipAt.x, tipAt.y);
+    if (legend) {
+      clear(legend);
+      legend.append(h('span', null, h('i', { style: 'background:var(--t-alloc)' }), 'Allocated'));
+      if (matches.size) legend.append(h('span', null, h('i', { style: 'background:var(--t-search)' }), 'Search match'));
+      if (!LIVE) legend.append(h('span', null, h('i', { style: 'background:var(--t-queue)' }), 'Requested'));
+      legend.append(h('span', { class: 'dim', text: LIVE ? 'Click a node to allocate / deallocate' : 'Click a node to request a change' }));
+    }
+    schedule();
+  }
+
+  function palette() {
+    const cs = getComputedStyle(document.documentElement);
+    const g = k => cs.getPropertyValue('--t-' + k).trim();
+    pal = { bg: g('bg'), edge: g('edge'), edgeOn: g('edge-alloc'), node: g('node'), line: g('node-line'), alloc: g('alloc'), notable: g('notable'), key: g('key'), mastery: g('mastery'), jewel: g('jewel'), search: g('search'), hover: g('hover'), queue: g('queue'), unqueue: g('unqueue'), dimA: parseFloat(g('dimalpha')) || 0.15, label: g('label'), font: cs.getPropertyValue('--f-ui') };
+    schedule();
+  }
+  const schedule = () => { if (!raf && cv) raf = requestAnimationFrame(draw); };
+  const rr = n => Math.max(n.r, MINPX[n.t] / vs);
+
+  function draw() {
+    raf = 0;
+    if (!cv || !W || !H) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = pal.bg || '#000'; ctx.fillRect(0, 0, W, H);
+    if (!T) return;
+    ctx.setTransform(dpr * vs, 0, 0, dpr * vs, dpr * vx, dpr * vy);
+    const px = 1 / vs, pad = 120;
+    const x0 = -vx / vs - pad, y0 = -vy / vs - pad, x1 = (W - vx) / vs + pad, y1 = (H - vy) / vs + pad;
+    const vis = (x, y) => x > x0 && x < x1 && y > y0 && y < y1;
+    // edges
+    const eb = [], eo = [], ed = [];
+    for (const e of T.edges) {
+      const a = e.a, b = e.b;
+      if ((a.x < x0 && b.x < x0) || (a.x > x1 && b.x > x1) || (a.y < y0 && b.y < y0) || (a.y > y1 && b.y > y1)) continue;
+      if (e.dim) ed.push(e); else if (alloc.has(a.id) && alloc.has(b.id)) eo.push(e); else eb.push(e);
+    }
+    ctx.lineCap = 'round';
+    const strokeEdges = (list, col, w, alpha) => {
+      if (!list.length) return;
+      ctx.beginPath();
+      for (const e of list) {
+        if (e.arc) { const c = e.arc; ctx.moveTo(e.a.x, e.a.y); ctx.arc(c.cx, c.cy, c.r, c.a1, c.a2, c.ccw); }
+        else { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); }
+      }
+      ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); ctx.globalAlpha = 1;
+    };
+    strokeEdges(ed, pal.edge, Math.max(1.2 * px, 7), pal.dimA);
+    strokeEdges(eb, pal.edge, Math.max(1.4 * px, 9), 1);
+    strokeEdges(eo, pal.edgeOn, Math.max(2.6 * px, 15), 1);
+    // nodes
+    const buckets = {};
+    const put = (k, n) => (buckets[k] || (buckets[k] = [])).push(n);
+    const lab = [];
+    for (const n of T.nodes) {
+      if (!vis(n.x, n.y)) continue;
+      if (n.dim) { put('dim', n); continue; }
+      const on = alloc.has(n.id);
+      put((on ? 'on' : 'off') + n.t, n);
+      if (on && (n.t === 'K' || n.t === 'N') && vs >= 0.3) lab.push(n);
+      if (n.t === 'A' && n.asc === curAsc) lab.push(n);
+    }
+    const circles = (list, scale) => { ctx.beginPath(); for (const n of list) { const r = rr(n) * (scale || 1); ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, 6.2832); } };
+    const fillStroke = (k, fill, stroke, lw, alpha, scale) => {
+      const l = buckets[k]; if (!l) return;
+      circles(l, scale); ctx.globalAlpha = alpha == null ? 1 : alpha;
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    };
+    fillStroke('dim', pal.node, pal.line, Math.max(px, 4), pal.dimA);
+    fillStroke('offM', null, pal.mastery, Math.max(px, 6), 1);
+    fillStroke('offn', pal.node, pal.line, Math.max(px, 5), 1);
+    fillStroke('offN', pal.node, pal.notable, Math.max(1.4 * px, 8), 1);
+    fillStroke('offJ', pal.node, pal.jewel, Math.max(1.4 * px, 9), 1);
+    fillStroke('offK', pal.node, pal.key, Math.max(1.8 * px, 11), 1);
+    fillStroke('offA', null, pal.line, Math.max(1.4 * px, 6), 1);
+    fillStroke('offC', null, pal.line, Math.max(1.6 * px, 10), 0.8);
+    for (const t of ['n', 'N', 'K', 'M', 'J']) fillStroke('on' + t, pal.alloc, pal.edgeOn, Math.max(px, 4), 1);
+    fillStroke('onJ', null, pal.jewel, Math.max(1.6 * px, 10), 1, 0.62);
+    fillStroke('onA', pal.alloc, pal.edgeOn, Math.max(1.6 * px, 6), 1);
+    fillStroke('onC', null, pal.alloc, Math.max(2.2 * px, 14), 1);
+    // rings: search, requests, hover
+    const ring = (list, col, wpx, gap) => {
+      if (!list.length) return;
+      ctx.beginPath();
+      for (const n of list) { const r = rr(n) + gap * px; ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, 6.2832); }
+      ctx.strokeStyle = col; ctx.lineWidth = wpx * px; ctx.stroke();
+    };
+    if (matches.size) { const l = []; for (const id of matches) { const n = T.byId.get(id); if (n && vis(n.x, n.y)) l.push(n); } ring(l, pal.search, 2.2, 3); }
+    if (!LIVE && S.requests.length) {
+      const qa = [], qd = [];
+      for (const r of S.requests) if (r.key.slice(0, 5) === 'node:') { const n = T.byId.get(+r.key.slice(5)); if (n) (r.cmd === 'dealloc_nodes' ? qd : qa).push(n); }
+      ctx.setLineDash([5 * px, 3 * px]); ring(qa, pal.queue, 3, 3); ring(qd, pal.unqueue, 3, 3); ctx.setLineDash([]);
+    }
+    if (hover) ring([hover], pal.hover, 1.6, 1.5);
+    // labels (screen space)
+    if (lab.length) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      for (const n of lab) {
+        const sx = n.x * vs + vx, sy = n.y * vs + vy - rr(n) * vs - 4;
+        const big = n.t === 'A';
+        ctx.font = (big ? '600 13px ' : '11px ') + (pal.font || 'sans-serif');
+        const txt = n.n;
+        ctx.lineWidth = 3; ctx.strokeStyle = pal.bg; ctx.strokeText(txt, sx, sy);
+        ctx.fillStyle = big ? pal.alloc : pal.label; ctx.fillText(txt, sx, sy);
+      }
+    }
+  }
+
+  /* view transforms */
+  function minScale() { if (!T) return 0.01; const b = T.bounds; return Math.min(W / (b[2] - b[0]), H / (b[3] - b[1])) * 0.5; }
+  const clampS = s => Math.max(minScale(), Math.min(1.6, s));
+  function fitTo(list, minSize) {
+    if (!T || !W || !H) return;
+    if (!list.length) { fitAll(); return; }
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const n of list) { a = Math.min(a, n.x); b = Math.min(b, n.y); c = Math.max(c, n.x); d = Math.max(d, n.y); }
+    const w = Math.max(c - a, minSize || 0) * 1.12 + 160, hh = Math.max(d - b, minSize || 0) * 1.12 + 160;
+    vs = clampS(Math.min(W / w, H / hh));
+    vx = W / 2 - (a + c) / 2 * vs; vy = H / 2 - (b + d) / 2 * vs;
+    hideTip(); schedule();
+  }
+  function fitAll() {
+    if (!T || !W) return; const bd = T.bounds;
+    vs = Math.max(0.001, Math.min(W / (bd[2] - bd[0]), H / (bd[3] - bd[1])) * 0.96);
+    vx = W / 2 - (bd[0] + bd[2]) / 2 * vs; vy = H / 2 - (bd[1] + bd[3]) / 2 * vs; hideTip(); schedule();
+  }
+  function fitBuild() {
+    if (!T) return;
+    let list = T.nodes.filter(n => alloc.has(n.id) && !n.asc);
+    if (list.length <= 1) {
+      const v = S.view || {};
+      const ci = T.classes.find(c => c.name === v.class);
+      const start = list[0] || T.nodes.find(n => n.t === 'C' && ci && n.cls === ci.index);
+      if (start) list = [start];
+    }
+    fitTo(list, 2600);
+  }
+  function fitAsc() { if (T && curAsc) fitTo(T.nodes.filter(n => n.asc === curAsc), 900); }
+  function zoomAt(sx, sy, f) {
+    const ns = clampS(vs * f); if (ns === vs) return;
+    vx = sx - (sx - vx) * (ns / vs); vy = sy - (sy - vy) * (ns / vs); vs = ns; schedule();
+  }
+
+  /* hit testing */
+  function pick(sx, sy) {
+    if (!T) return null;
+    const wx = (sx - vx) / vs, wy = (sy - vy) / vs, slop = 5 / vs, reach = 80 + slop + MINPX.C / vs;
+    const c0 = Math.floor((wx - reach) / CELL), c1 = Math.floor((wx + reach) / CELL);
+    const r0 = Math.floor((wy - reach) / CELL), r1 = Math.floor((wy + reach) / CELL);
+    let best = null, bd = Infinity;
+    for (let cx = c0; cx <= c1; cx++) for (let cy = r0; cy <= r1; cy++) {
+      const cell = T.grid.get(gk(cx, cy)); if (!cell) continue;
+      for (const n of cell) {
+        if (n.dim) continue;
+        const dx = n.x - wx, dy = n.y - wy, d = dx * dx + dy * dy, r = rr(n) + slop;
+        if (d < r * r && d < bd) { bd = d; best = n; }
+      }
+    }
+    return best;
+  }
+  function jewelIn(id) { const v = S.view; return v && (v.items || []).find(i => i.slot === 'Jewel ' + id); }
+  function showTip(n, sx, sy) {
+    tipAt = { x: sx, y: sy };
+    clear(tip);
+    tip.append(h('div', { class: 'tn', text: n.n || 'Node ' + n.id }), h('div', { class: 'tt', text: TYPE[n.t] + (n.asc ? ' · ' + n.asc : '') + ' · #' + n.id }));
+    for (const l of n.sd) tip.append(h('div', { class: 'sd', text: l }));
+    if (n.t === 'J') { const j = jewelIn(n.id); if (j) tip.append(h('div', { class: 'sd rar-' + (j.rarity || 'NORMAL'), text: 'Socketed: ' + (j.name || j.base) })); }
+    if (n.t === 'M' && !n.sd.length) tip.append(h('div', { class: 'dim', text: 'Mastery effect choice is not shown here.' }));
+    const on = alloc.has(n.id);
+    const req = !LIVE && hasRequest('node:' + n.id);
+    let st;
+    if (n.t === 'C' || n.t === 'A') st = on ? 'Your start' : 'Start node';
+    else if (req) st = 'Requested: ' + (req.cmd === 'dealloc_nodes' ? 'deallocate' : 'allocate') + ' (click to undo)';
+    else st = (on ? 'Allocated · ' : 'Not allocated · ') + (touchMode ? 'tap again to ' : 'click to ') + (LIVE ? '' : 'request to ') + (on ? 'deallocate' : 'allocate');
+    tip.append(h('div', { class: 'st' + (on ? ' on' : ''), text: st }));
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = sx + 16, y = sy + 14;
+    if (x + tw > W - 4) x = Math.max(4, sx - tw - 16);
+    if (y + th > H - 4) y = Math.max(4, sy - th - 14);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { if (tip) tip.hidden = true; }
+  function clickNode(n) {
+    if (n.t === 'C' || n.t === 'A') { toast('Start nodes follow the class / ascendancy (change them in the sidebar).'); return; }
+    if (n.dim) return;
+    const on = alloc.has(n.id), nm = n.n || 'node ' + n.id;
+    if (LIVE) { runCmd(on ? 'dealloc_nodes' : 'alloc_nodes', { nodes: [n.id] }, (on ? 'Deallocate ' : 'Allocate ') + nm); return; }
+    const k = 'node:' + n.id;
+    if (hasRequest(k)) { request(k, null); toast('Removed request: ' + nm); }
+    else {
+      request(k, on ? 'Deallocate passive "' + nm + '" (node ' + n.id + ')' : 'Allocate passive "' + nm + '" (node ' + n.id + ') and the path to it', on ? 'dealloc_nodes' : 'alloc_nodes', { nodes: [n.id] });
+      toast((on ? 'Requested deallocation: ' : 'Requested allocation: ') + nm);
+    }
+    schedule();
+  }
+
+  /* search */
+  function runSearch(q) {
+    query = q; matches = new Set();
+    const s = q.trim().toLowerCase();
+    if (T && s.length >= 2) for (const n of T.nodes) if (!n.dim && n.lc.indexOf(s) >= 0) matches.add(n.id);
+    if (sCnt) sCnt.textContent = s.length >= 2 ? matches.size + ' match' + (matches.size === 1 ? '' : 'es') : '';
+    update();
+  }
+
+  /* DOM */
+  function build(p) {
+    built = true;
+    let st = 0;
+    sIn = h('input', { type: 'search', placeholder: 'Search nodes and stats…', 'aria-label': 'Search passive tree', value: query,
+      oninput: e => { clearTimeout(st); st = setTimeout(() => runSearch(e.target.value), 120); },
+      onkeydown: e => { if (e.key === 'Enter' && matches.size) fitTo([...matches].map(id => T.byId.get(id)), 900); } });
+    sCnt = h('span', { class: 'muted', style: 'font-size:12px;white-space:nowrap' });
+    ptsEl = h('span', { class: 'pts' });
+    const bar = h('div', { class: 'tree-bar' }, sIn, sCnt, ptsEl);
+    cv = h('canvas', { 'aria-label': 'Passive skill tree', role: 'img' });
+    ctx = cv.getContext('2d');
+    tip = h('div', { class: 'tip', hidden: true });
+    ascBtn = h('button', { class: 'btn', title: 'Show ascendancy', 'aria-label': 'Show ascendancy', text: 'A', onclick: fitAsc });
+    const zoom = h('div', { class: 'zoom' },
+      h('button', { class: 'btn', title: 'Zoom in', 'aria-label': 'Zoom in', text: '+', onclick: () => zoomAt(W / 2, H / 2, 1.4) }),
+      h('button', { class: 'btn', title: 'Zoom out', 'aria-label': 'Zoom out', text: '−', onclick: () => zoomAt(W / 2, H / 2, 1 / 1.4) }),
+      h('button', { class: 'btn', title: 'Fit allocated nodes', 'aria-label': 'Fit allocated nodes', text: '⌖', onclick: fitBuild }),
+      h('button', { class: 'btn', title: 'Whole tree', 'aria-label': 'Whole tree', text: '⤢', onclick: fitAll }), ascBtn);
+    legend = h('div', { class: 'tree-legend' });
+    wrap = h('div', { class: 'tree-wrap' }, cv, zoom, legend, tip);
+    clear(p).append(bar, wrap);
+    noTree = h('div', { class: 'empty', style: 'position:absolute;inset:30% 10% auto;', text: 'No tree layout available for this build.', hidden: true });
+    wrap.append(noTree);
+    // pointer handling: drag to pan, pinch to zoom, click (no movement) to select
+    const ptrs = new Map(); let ds = null, moved = false, pinch = null;
+    const loc = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const startPinch = () => { const [a, b] = [...ptrs.values()]; const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, m, vs, wx: (m.x - vx) / vs, wy: (m.y - vy) / vs }; };
+    cv.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      touchMode = e.pointerType === 'touch';
+      try { cv.setPointerCapture(e.pointerId); } catch (x) { }
+      ptrs.set(e.pointerId, loc(e));
+      if (ptrs.size === 1) { const l = loc(e); ds = { x: l.x, y: l.y, vx, vy }; moved = false; }
+      else if (ptrs.size === 2) { pinch = startPinch(); moved = true; }
+    });
+    cv.addEventListener('pointermove', e => {
+      const l = loc(e);
+      if (!ptrs.has(e.pointerId)) {
+        if (e.pointerType === 'touch') return;
+        const n = pick(l.x, l.y);
+        if (n !== hover) { hover = n; schedule(); }
+        wrap.classList.toggle('ptr', !!n && n.t !== 'C' && n.t !== 'A');
+        if (n) showTip(n, l.x, l.y); else hideTip();
+        return;
+      }
+      ptrs.set(e.pointerId, l);
+      if (ptrs.size >= 2 && pinch) {
+        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y) || 1; const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        vs = clampS(pinch.vs * d / pinch.d); vx = m.x - pinch.wx * vs; vy = m.y - pinch.wy * vs; hideTip(); schedule();
+      } else if (ds) {
+        const dx = l.x - ds.x, dy = l.y - ds.y;
+        if (!moved && Math.hypot(dx, dy) > 4) { moved = true; wrap.classList.add('drag'); hideTip(); }
+        if (moved) { vx = ds.vx + dx; vy = ds.vy + dy; schedule(); }
+      }
+    });
+    const up = e => {
+      if (!ptrs.has(e.pointerId)) return;
+      const l = loc(e);
+      ptrs.delete(e.pointerId);
+      if (ptrs.size === 0) {
+        if (!moved && e.type === 'pointerup' && ds) {
+          const n = pick(l.x, l.y);
+          if (e.pointerType === 'touch' && n !== hover) { hover = n; if (n) showTip(n, l.x, l.y); else hideTip(); schedule(); }
+          else if (n) { clickNode(n); hover = n; showTip(n, l.x, l.y); }
+          else { hover = null; hideTip(); schedule(); }
+        }
+        ds = null; pinch = null; wrap.classList.remove('drag');
+      } else if (ptrs.size === 1) { const r = [...ptrs.values()][0]; ds = { x: r.x, y: r.y, vx, vy }; pinch = null; }
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointerleave', e => { if (!ptrs.size) { hover = null; hideTip(); schedule(); } });
+    cv.addEventListener('wheel', e => {
+      e.preventDefault();
+      const l = loc(e); const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+      zoomAt(l.x, l.y, Math.exp(-dy * 0.0016)); hideTip();
+    }, { passive: false });
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
+    // test hook: screen position of a node
+    cv.__nodeScreen = id => { const n = T && T.byId.get(id); if (!n) return null; const r = cv.getBoundingClientRect(); return { x: r.left + n.x * vs + vx, y: r.top + n.y * vs + vy }; };
+    palette();
+  }
+  function resize() {
+    if (!wrap) return;
+    const r = wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const pw = W, ph = H;
+    W = r.width; H = r.height; dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    if (!fitted && T) { fitted = true; fitBuild(); }
+    else if (pw && ph) { vx += (W - pw) / 2; vy += (H - ph) / 2; }
+    schedule();
+  }
+  function render(p) {
+    if (!built || !p.contains(cv)) { built = false; build(p); }
+    update();
+  }
+  function onShow() { if (built) { resize(); schedule(); } }
+  if (window.matchMedia) try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => palette()); } catch (e) { }
+  return { setData, render, onShow, palette, update, refit: () => { fitted = false; resize(); } };
+})();
+RENDER.tree = p => Tree.render(p);
+
+/* ---------- shared bits ---------- */
+const emptyBox = (...kids) => h('div', { class: 'empty' }, kids);
+const cmdCode = t => h('code', { text: t });
+const cleanLabel = l => String(l || '').replace(/[:?]\s*$/, '');
+
+/* ---------- skills ---------- */
+const GEM_COLOR = { 1: 'g-red', 2: 'g-green', 3: 'g-blue', 4: 'g-white' };
+function groupCard(g) {
+  const gi = g.index, isMain = !!g.main;
+  const acts = Array.isArray(g.actives) ? g.actives : [];
+  const title = g.label || acts.join(', ') || (g.gems && g.gems[0] && g.gems[0].name) || 'Group ' + gi;
+  const card = h('div', { class: 'grp' + (isMain ? ' main' : '') + (g.enabled === false ? ' off' : '') });
+  const r1 = h('div', { class: 'r1' }, h('span', { class: 'gt', title }, h('span', { class: 'dim', text: '#' + gi + ' ' }), title));
+  if (isMain) r1.append(h('span', { class: 'tag main', text: 'Main' }));
+  else r1.append(h('button', { class: 'btn sm', text: 'Set main', title: 'Make this the main skill', onclick: () => edit('set_main_skill', { group_index: gi, active_index: 1 }, 'Set main skill to group #' + gi + ' (' + title + ')', 'main') }));
+  r1.append(h('button', { class: 'btn sm icon danger', title: 'Remove group', 'aria-label': 'Remove group ' + gi, text: '✕', onclick: () => edit('remove_skill_group', { group_index: gi }, 'Remove socket group #' + gi + ' (' + title + ')', 'grp-rm:' + gi) }));
+  const r2 = h('div', { class: 'r2' }, h('span', { class: 'slotn', text: g.slot ? 'Socketed in ' + g.slot : 'No item slot' }),
+    h('label', { class: 'chk', title: 'Group enabled' }, h('input', { type: 'checkbox', checked: g.enabled !== false, onchange: e => edit('set_group', { group_index: gi, enabled: e.target.checked }, (e.target.checked ? 'Enable' : 'Disable') + ' socket group #' + gi + ' (' + title + ')', 'grp-en:' + gi) }), 'Enabled'),
+    h('label', { class: 'chk', title: 'Include in Full DPS' }, h('input', { type: 'checkbox', checked: !!g.include_full_dps, onchange: e => edit('set_group', { group_index: gi, include_full_dps: e.target.checked }, (e.target.checked ? 'Include' : 'Exclude') + ' group #' + gi + ' (' + title + ') in Full DPS', 'grp-fd:' + gi) }), 'Full DPS'));
+  const hd = h('div', { class: 'grp-h' }, r1, r2);
+  card.append(hd);
+  const tb = h('table', { class: 'gems' }, h('colgroup', null, h('col', { class: 'c-n' }), h('col', { class: 'c-l' }), h('col', { class: 'c-q' }), h('col', { class: 'c-o' })), h('tr', null, h('th', { text: 'Gem' }), h('th', { text: 'Lvl' }), h('th', { text: 'Qual' }), h('th', { text: 'On' })));
+  const mainName = isMain && acts[(g.main_active || 1) - 1];
+  for (const gem of g.gems || []) {
+    const nm = gem.name || '?';
+    const actIdx = gem.support ? 0 : acts.indexOf(nm) + 1;
+    const el = h('div', { class: 'gem ' + (gem.support ? 'sup' : 'act') + (gem.enabled === false ? ' dis' : ''), title: nm + (gem.support ? ' (support)' : '') },
+      h('span', { class: 'gd', style: 'background:var(--' + (GEM_COLOR[gem.color] || 'g-white') + ')' }), h('span', { class: 'gn', text: nm }));
+    if (mainName && nm === mainName) el.append(h('span', { class: 'star', text: '★', title: 'Main skill' }));
+    else if (!gem.support && actIdx > 0 && acts.length > 1 && isMain) el.append(h('button', { class: 'btn sm', text: '☆', title: 'Use as main active skill', style: 'min-height:18px;padding:0 4px', onclick: () => edit('set_main_skill', { group_index: gi, active_index: actIdx }, 'Set main skill to ' + nm, 'main') }));
+    const k = 'gem:' + gi + ':' + gem.index + ':';
+    const num = (field, val, max) => h('input', { type: 'number', min: 0, max, value: isNum(val) ? val : '', 'aria-label': nm + ' ' + field, onchange: e => {
+      const n = Math.max(0, Math.min(max, Math.round(+e.target.value || 0)));
+      edit('set_gem', { group_index: gi, gem_index: gem.index, [field]: n }, nm + ' (group #' + gi + '): ' + field + ' ' + (isNum(val) ? val : '?') + ' → ' + n, k + field);
+    } });
+    tb.append(h('tr', null, h('td', { class: 'n' }, el), h('td', null, num('level', gem.level, 40)), h('td', null, num('quality', gem.quality, 50)),
+      h('td', null, h('input', { type: 'checkbox', checked: gem.enabled !== false, 'aria-label': nm + ' enabled', onchange: e => edit('set_gem', { group_index: gi, gem_index: gem.index, enabled: e.target.checked }, (e.target.checked ? 'Enable ' : 'Disable ') + nm + ' (group #' + gi + ')', k + 'en') }))));
+  }
+  card.append(tb);
+  return card;
+}
+RENDER.skills = p => {
+  clear(p);
+  const v = S.view || {}, groups = Array.isArray(v.skills) ? v.skills : [];
+  p.append(staticNote() || '');
+  p.append(h('h2', { class: 'sec' }, 'Socket groups', h('span', { class: 'r', text: groups.length + (groups.length === 1 ? ' group' : ' groups') })));
+  if (!groups.length) p.append(emptyBox('No skill gems in this build yet. Add a group below.'));
+  else { const grid = h('div', { class: 'groups' }); for (const g of groups) grid.append(groupCard(g)); p.append(grid); }
+  const ta = h('textarea', { rows: 4, placeholder: 'One gem per line, e.g.\nCyclone 20/20\nMelee Physical Damage Support 20/0', 'aria-label': 'Gems for the new group' });
+  const mc = h('input', { type: 'checkbox' });
+  p.append(h('div', { class: 'add-grp' }, h('h3', { class: 'sub', text: 'Add a socket group' }), ta,
+    h('div', { class: 'row', style: 'margin-top:6px' }, h('label', { class: 'chk' }, mc, 'Make it the main skill'), h('span', { class: 'grow' }),
+      h('button', { class: 'btn primary', text: LIVE ? 'Add group' : 'Request group', onclick: async () => {
+        const t = ta.value.trim(); if (!t) { toast('Paste some gem lines first', 'err'); return; }
+        const args = { text: t }; if (mc.checked) args.main = true;
+        const r = await edit('add_skill_group', args, 'Add socket group: ' + t.split(/\n/).map(s => s.trim()).filter(Boolean).join(', ') + (mc.checked ? ' (as main skill)' : ''), 'addgrp:' + t);
+        if (r || !LIVE) ta.value = '';
+      } }))));
+};
+
+/* ---------- items ---------- */
+const SLOT_ORDER = ['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Ring 3', 'Belt', 'Flask 1', 'Flask 2', 'Flask 3', 'Flask 4', 'Flask 5', 'Charm 1', 'Charm 2', 'Charm 3', 'Weapon 1 Swap', 'Weapon 2 Swap'];
+const CORE_SLOTS = ['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt'];
+const HEADER_KEYS = new Set(['Rarity', 'Unique ID', 'Item Level', 'LevelReq', 'Level', 'Implicits', 'Quality', 'Sockets', 'Armour', 'Evasion', 'Energy Shield', 'Ward', 'Limited to', 'Radius', 'Selected Variant', 'Variant', 'Has Alt Variant', 'Has Alt Variant Two', 'Selected Alt Variant', 'Selected Alt Variant Two', 'Catalyst', 'CatalystQuality', 'Talisman Tier', 'Cluster Jewel Skill', 'Cluster Jewel Node Count', 'Prefix', 'Suffix', 'League', 'Source', 'Requires', 'Item Class', 'Charm Slots', 'Spirit', 'Rune', 'Str', 'Dex', 'Int', 'Requires Level', 'Crafted', 'Upgrade']);
+const FLAG_RE = /^(Corrupted|Mirrored|Split|Unidentified|Sanctified|Fractured Item|Synthesised Item|(Shaper|Elder|Crusader|Hunter|Redeemer|Warlord|Searing Exarch|Eater of Worlds) Item)$/;
+const SHOW_PROPS = ['Quality', 'Armour', 'Evasion', 'Energy Shield', 'Ward', 'Sockets', 'Radius', 'Limited to', 'Cluster Jewel Skill', 'Cluster Jewel Node Count', 'Item Level', 'LevelReq'];
+function parseItem(it) {
+  const out = { title: '', base: '', rarity: String(it.rarity || 'NORMAL').toUpperCase(), props: [], flags: [], impl: [], expl: [], parsed: false };
+  const lines = String(it.raw || '').split(/\r?\n/).map(s => s.trim());
+  const fromMods = () => {
+    const nm = String(it.name || '');
+    const c = nm.lastIndexOf(', ');
+    out.title = c > 0 ? nm.slice(0, c) : nm; out.base = c > 0 ? nm.slice(c + 2) : (it.base && it.base !== nm ? it.base : '');
+    for (const m of it.mods || []) (m.kind === 'implicit' ? out.impl : out.expl).push({ line: String(m.line || ''), kind: m.kind === 'implicit' ? '' : '' });
+    return out;
+  };
+  if (!/^Rarity:/i.test(lines[0] || '')) return fromMods();
+  out.rarity = lines[0].replace(/^Rarity:\s*/i, '').toUpperCase() || out.rarity;
+  let i = 1;
+  out.title = lines[i++] || '';
+  const isKV = l => { const m = /^([A-Za-z][A-Za-z ?]*?):\s*(.*)$/.exec(l); return m && (HEADER_KEYS.has(m[1]) || /BasePercentile$/.test(m[1])) ? m : null; };
+  if ((out.rarity === 'RARE' || out.rarity === 'UNIQUE' || out.rarity === 'RELIC') && lines[i] && !isKV(lines[i]) && !FLAG_RE.test(lines[i])) out.base = lines[i++];
+  let nImpl = -1, sel = null;
+  for (; i < lines.length; i++) {
+    const l = lines[i]; if (!l) continue;
+    const m = isKV(l);
+    if (m) {
+      if (m[1] === 'Implicits') { nImpl = parseInt(m[2], 10) || 0; i++; break; }
+      if (m[1] === 'Selected Variant') sel = m[2].trim();
+      if (SHOW_PROPS.indexOf(m[1]) >= 0) out.props.push([m[1], m[2]]);
+      continue;
+    }
+    if (FLAG_RE.test(l)) { out.flags.push(l); continue; }
+    break;
+  }
+  if (nImpl < 0) return fromMods();
+  out.parsed = true;
+  let idx = 0;
+  for (; i < lines.length; i++) {
+    let l = lines[i]; if (!l) continue;
+    if (FLAG_RE.test(l)) { out.flags.push(l); continue; }
+    const isImpl = idx++ < nImpl;
+    let kind = '', skip = false, m;
+    while ((m = /^\{([^}]*)\}/.exec(l))) {
+      const tag = m[1]; l = l.slice(m[0].length);
+      if (/^variant:/i.test(tag)) { if (sel && tag.slice(8).split(',').map(s => s.trim()).indexOf(sel) < 0) skip = true; }
+      else if (/^(crafted|custom)$/i.test(tag)) kind = 'crafted';
+      else if (/^fractured$/i.test(tag)) kind = 'fractured';
+      else if (/^enchant/i.test(tag)) kind = 'enchant';
+    }
+    if (skip || !l) continue;
+    (isImpl ? out.impl : out.expl).push({ line: l, kind });
+  }
+  return out;
+}
+function nodeName(id) {
+  const t = S.tree; if (!t || !Array.isArray(t.nodes)) return null;
+  const n = t.nodes.find(x => x.id === id); return n ? n.n : null;
+}
+function slotLabel(slot) {
+  const m = /^Jewel (\d+)$/.exec(slot);
+  if (m) { const id = +m[1]; if (id >= 65536) return 'Cluster socket'; const n = nodeName(id) || ''; const m2 = /^(Large|Medium|Small)\b/i.exec(n); return (m2 ? m2[1] : 'Jewel') + ' ' + id; }
+  return slot;
+}
+function itemCard(it, slot) {
+  const p = parseItem(it);
+  const rc = 'rar-' + (/^(NORMAL|MAGIC|RARE|UNIQUE|RELIC)$/.test(p.rarity) ? p.rarity : 'NORMAL');
+  const unsup = new Set(((S.audit && S.audit.unsupported_item_lines) || []).filter(u => u && u.slot === slot).map(u => String(u.line)));
+  const card = h('div', { class: 'icard r-' + p.rarity });
+  card.append(h('div', { class: 'ih ' + rc }, h('div', { class: 'in', text: p.title || it.name || it.base || 'Item' }), p.base ? h('div', { class: 'ib', text: p.base }) : null));
+  const body = h('div', { class: 'ibody' });
+  const sub = [it.type, slot].filter(Boolean).join(' · ');
+  if (sub) body.append(h('div', { class: 'dim', style: 'font-size:11px', text: sub }));
+  for (const [k, val] of p.props) {
+    if (k === 'Sockets') {
+      const s = h('span', { class: 'sockets', title: val });
+      String(val).split('').forEach(ch => { if (ch === '-') s.append(h('em')); else if (/[RGBWAS]/.test(ch)) s.append(h('i', { class: ch })); });
+      body.append(h('div', { class: 'prop' }, 'Sockets: ', s));
+    } else body.append(h('div', { class: 'prop' }, k + ': ', h('b', { text: k === 'Quality' ? '+' + val + '%' : val })));
+  }
+  const modEl = m => h('div', { class: 'mod ' + m.kind + (unsup.has(m.line) ? ' unsup' : ''), text: m.line });
+  if (p.impl.length) { body.append(h('div', { class: 'sep' })); p.impl.forEach(m => body.append(modEl(m))); }
+  if (p.expl.length) { body.append(h('div', { class: 'sep' })); p.expl.forEach(m => body.append(modEl(m))); }
+  if (p.flags.length) { body.append(h('div', { class: 'sep' })); p.flags.forEach(f => body.append(h('div', { class: 'flag' + (f === 'Corrupted' ? ' corrupt' : ''), text: f }))); }
+  if (!p.impl.length && !p.expl.length) body.append(h('div', { class: 'dim', style: 'margin-top:6px', text: 'No modifiers' }));
+  card.append(body);
+  card.append(h('div', { class: 'iact' },
+    h('button', { class: 'btn sm', text: 'Copy item text', onclick: () => copyText(String(it.raw || it.name || '')) }),
+    h('button', { class: 'btn sm danger', text: LIVE ? 'Unequip' : 'Request unequip', onclick: () => edit('unequip', { slot }, 'Unequip ' + slot + ' (' + (it.name || '') + ')', 'item:' + slot) })));
+  return card;
+}
+RENDER.items = p => {
+  clear(p);
+  const v = S.view || {}, items = Array.isArray(v.items) ? v.items : [];
+  const bySlot = new Map(); for (const it of items) if (it && it.slot) bySlot.set(it.slot, it);
+  const core = CORE_SLOTS.concat(v.game === 'poe2' ? ['Flask 1', 'Flask 2'] : ['Flask 1', 'Flask 2', 'Flask 3', 'Flask 4', 'Flask 5']);
+  const all = new Set(core);
+  for (const s of bySlot.keys()) all.add(s);
+  const order = s => { const i = SLOT_ORDER.indexOf(s); return i >= 0 ? i : 100; };
+  const slots = [...all].sort((a, b) => order(a) - order(b) || slotLabel(a).localeCompare(slotLabel(b)));
+  if (!S.selSlot || !all.has(S.selSlot)) S.selSlot = slots.find(s => bySlot.has(s)) || slots[0];
+  p.append(staticNote() || '');
+  p.append(h('h2', { class: 'sec' }, 'Items', h('span', { class: 'r', text: items.length + ' equipped' })));
+  const list = h('div', { class: 'slots', role: 'listbox', 'aria-label': 'Item slots' });
+  const sec = s => /^Jewel/.test(s) ? 'Jewels' : /Swap$/.test(s) ? 'Weapon swap' : /^(Flask|Charm)/.test(s) ? 'Flasks' : 'Equipment';
+  let last = null;
+  const narrow = window.matchMedia && matchMedia('(max-width: 860px)').matches;
+  const cur = bySlot.get(S.selSlot);
+  const unsupSlots = new Set(((S.audit && S.audit.unsupported_item_lines) || []).map(u => u && u.slot));
+  for (const s of slots) {
+    const g = sec(s); if (g !== last) { list.append(h('div', { class: 'slot-hd', text: g })); last = g; }
+    const it = bySlot.get(s);
+    const btn = h('button', { class: 'slot', role: 'option', 'aria-selected': String(s === S.selSlot), onclick: () => { S.selSlot = s; renderPanel('items'); } },
+      h('span', { class: 'sl', text: slotLabel(s), title: s }),
+      it ? h('span', { class: 'si rar-' + String(it.rarity || 'NORMAL').toUpperCase(), text: it.name || it.base || '?', title: it.name || '' }) : h('span', { class: 'si empty-s', text: 'Empty' }),
+      it && unsupSlots.has(s) ? h('span', { class: 'wf', text: '⚑', title: 'Has lines PoB does not support' }) : null);
+    list.append(btn);
+    if (narrow && s === S.selSlot) list.append(h('div', { class: 'slot-card' }, cur ? itemCard(cur, s) : emptyBox(slotLabel(s) + ' is empty. Paste an item below to equip it.')));
+  }
+  const right = h('div', { style: 'min-width:0' });
+  if (narrow) { /* card is shown inline under the selected slot */ }
+  else if (cur) right.append(itemCard(cur, S.selSlot));
+  else right.append(emptyBox(slotLabel(S.selSlot) + ' is empty. Paste an item below to equip it.'));
+  // paste to equip
+  const ta = h('textarea', { rows: 6, placeholder: 'Paste item text (Ctrl+C on an item in game, or copied from trade / PoB)', 'aria-label': 'Item text to equip' });
+  const sel = h('select', { 'aria-label': 'Target slot', class: 'free' });
+  sel.append(h('option', { value: '', text: 'Auto slot' }));
+  for (const s of slots) sel.append(h('option', { value: s, text: slotLabel(s), selected: s === S.selSlot }));
+  right.append(h('div', { class: 'paste' }, h('h3', { class: 'sub', text: 'Equip an item' }), ta,
+    h('div', { class: 'row', style: 'margin-top:6px' }, h('label', { class: 'muted', text: 'Slot' }), sel, h('span', { class: 'grow' }),
+      h('button', { class: 'btn primary', text: LIVE ? 'Equip' : 'Request equip', onclick: async () => {
+        const t = ta.value.trim(); if (!t) { toast('Paste the item text first', 'err'); return; }
+        const args = { text: t }; if (sel.value) args.slot = sel.value;
+        const first = t.split(/\n/).filter(l => l && !/^(Item Class|Rarity):/i.test(l)).slice(0, 2).join(', ');
+        const r = await edit('add_item', args, 'Equip item "' + first + '"' + (sel.value ? ' in ' + sel.value : '') + ':\n' + t, 'equip:' + (sel.value || first));
+        if (r || !LIVE) ta.value = '';
+      } }))));
+  p.append(h('div', { class: 'items' }, list, right));
+};
+
+/* ---------- config ---------- */
+function optValue(o) { return o.value !== undefined ? o.value : o.default; }
+function fmtOptVal(o, val) {
+  if (val === null || val === undefined) return 'default';
+  if (o.type === 'check') return val ? 'on' : 'off';
+  if (o.type === 'list' && Array.isArray(o.choices)) { const c = o.choices.find(c => String(c.val) === String(val)); return c ? c.label : String(val); }
+  return String(val);
+}
+function setOpt(o, val) {
+  const l = cleanLabel(o.label);
+  edit('set_config', { values: { [o.var]: val } }, val === null ? 'Reset config "' + l + '" to default' : 'Set config "' + l + '" to ' + fmtOptVal(o, val), 'cfg:' + o.var);
+  if (!LIVE) renderPanel('config');
+}
+function optInput(o) {
+  const val = optValue(o), lab = cleanLabel(o.label);
+  if (o.type === 'check') return h('input', { type: 'checkbox', checked: !!val, 'aria-label': lab, onchange: e => setOpt(o, e.target.checked) });
+  if (o.type === 'list') {
+    const s = h('select', { 'aria-label': lab, onchange: e => { const c = (o.choices || [])[+e.target.value]; if (c) setOpt(o, c.val); } });
+    (o.choices || []).forEach((c, i) => s.append(h('option', { value: i, text: c.label, selected: String(c.val) === String(val) })));
+    return s;
+  }
+  const blankOk = o.type === 'countAllowZero';
+  const shown = o.value !== undefined && o.value !== null ? o.value : (blankOk || !o.default ? '' : o.default);
+  return h('input', { type: 'number', step: o.type === 'float' ? 'any' : 1, value: shown, placeholder: o.default != null && o.default !== 0 ? String(o.default) : '', 'aria-label': lab,
+    onchange: e => { const t = e.target.value.trim(); if (t === '') setOpt(o, null); else { const n = +t; if (isFinite(n)) setOpt(o, o.type === 'float' ? n : Math.round(n)); } } });
+}
+RENDER.config = p => {
+  clear(p);
+  const full = Array.isArray(S.config);
+  const opts = full ? S.config : ((S.view && S.view.config) || []).map(o => Object.assign({ set: true }, o));
+  const rows = [];
+  const cnt = h('span', { class: 'muted', style: 'font-size:12px' });
+  const filter = () => {
+    const q = S.cfgQ.trim().toLowerCase(); let shown = 0;
+    for (const r of rows) { const on = (!q || r.lc.indexOf(q) >= 0) && (!S.cfgChanged || r.set); r.el.hidden = !on; if (on) shown++; }
+    for (const s of secs) s.el.hidden = !s.rows.some(r => !r.el.hidden);
+    cnt.textContent = shown + ' of ' + rows.length + ' options' + (setN ? ' · ' + setN + ' set' : '');
+  };
+  const search = h('input', { type: 'search', class: 'free', placeholder: 'Search options…', value: S.cfgQ, 'aria-label': 'Search config options', oninput: e => { S.cfgQ = e.target.value; filter(); } });
+  const chg = h('input', { type: 'checkbox', class: 'free', checked: S.cfgChanged, onchange: e => { S.cfgChanged = e.target.checked; filter(); } });
+  p.append(staticNote() || '');
+  p.append(h('div', { class: 'cfg-bar' }, search, h('label', { class: 'chk' }, chg, 'Changed only'), cnt));
+  if (!full) p.append(h('div', { class: 'muted', style: 'margin-bottom:8px', text: 'Only the options set in this build are available (the full option list was not included).' }));
+  if (!opts.length) { p.append(emptyBox('No configuration options set.')); return; }
+  const secs = [], byName = new Map(); let setN = 0;
+  const cols = h('div', { class: 'cfg-cols' });
+  for (const o of opts) {
+    if (!o || !o.var) continue;
+    const sn = o.section || 'Other';
+    let s = byName.get(sn);
+    if (!s) { s = { el: h('div', { class: 'cfg-sec' }, h('h4', { text: sn })), rows: [] }; byName.set(sn, s); secs.push(s); cols.append(s.el); }
+    const isSet = !!o.set; if (isSet) setN++;
+    const req = !LIVE && hasRequest('cfg:' + o.var);
+    const lab = h('span', { class: 'ol', text: cleanLabel(o.label) || o.var });
+    if (o.tooltip) lab.append(h('span', { class: 'q', text: '?', title: String(o.tooltip) }));
+    if (req) lab.append(h('span', { class: 'tag', style: 'margin-left:6px;color:var(--t-queue);border-color:var(--t-queue)', text: 'requested', title: req.text }));
+    const el = h('div', { class: 'opt' + (isSet ? ' set' : ''), title: o.var }, lab,
+      h('span', { class: 'oi' }, optInput(o), h('button', { class: 'btn sm icon rs', title: 'Reset to default (' + fmtOptVal(o, o.default) + ')', 'aria-label': 'Reset ' + cleanLabel(o.label), text: '↺', onclick: () => setOpt(o, null) })));
+    const r = { el, set: isSet, lc: (String(o.label) + ' ' + o.var + ' ' + sn + ' ' + (o.tooltip || '')).toLowerCase() };
+    rows.push(r); s.rows.push(r); s.el.append(el);
+  }
+  p.append(cols);
+  filter();
+};
+
+/* ---------- reality check ---------- */
+const SEV_ORDER = { high: 0, medium: 1, low: 2, info: 3 };
+async function loadAudit() {
+  if (!LIVE) return;
+  S.auditState = 'loading'; S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality');
+  try { S.audit = await api('/api/audit'); S.auditState = 'done'; }
+  catch (e) { S.auditState = 'error'; S.auditErr = e.message; }
+  S.dirty.add('reality'); S.dirty.add('items');
+  if (S.tab === 'reality' || S.tab === 'items') renderPanel(S.tab);
+}
+function bar(cls, pct, maxAbs, txt) {
+  const w = maxAbs > 0 ? Math.min(100, Math.abs(pct) / maxAbs * 100) : 0;
+  return h('div', { class: 'bar ' + cls + (pct ? '' : ' zero') }, h('i', { style: 'width:' + w.toFixed(1) + '%' }), h('span', { text: txt }));
+}
+function renderFindings(p, f) {
+  p.append(h('h2', { class: 'sec' }, 'Agent review'));
+  if (!f || typeof f !== 'object') {
+    p.append(emptyBox('No review posted yet. The agent posts one with ', cmdCode('poe-agent pob findings set <file.json>'), '.'));
+    return;
+  }
+  const vb = h('div', { class: 'verdict' }, h('div', { class: 'vt', text: f.verdict || 'Review' }));
+  if (f.confidence) vb.append(h('div', { class: 'muted', style: 'font-size:12px;margin-top:2px', text: 'Confidence: ' + f.confidence }));
+  if (f.summary) vb.append(h('div', { class: 'vs', text: f.summary }));
+  p.append(vb);
+  const list = (Array.isArray(f.findings) ? f.findings : []).filter(Boolean).slice().sort((a, b) => (SEV_ORDER[a.severity] ?? 9) - (SEV_ORDER[b.severity] ?? 9));
+  if (list.length) {
+    const fl = h('div', { class: 'flist' });
+    for (const x of list) {
+      const sev = SEV_ORDER[x.severity] != null ? x.severity : 'info';
+      const row = h('div', { class: 'find' }, h('span', { class: 'sev ' + sev, text: sev }), h('div', { class: 'ft', text: x.title || '' }));
+      if (x.detail) row.append(h('div', { class: 'fx', text: x.detail }));
+      if (x.fix) row.append(h('div', { class: 'fx' }, h('b', { text: 'Fix: ' }), x.fix));
+      if (x.evidence) row.append(h('div', { class: 'fe', text: x.evidence }));
+      fl.append(row);
+    }
+    p.append(fl);
+  }
+  const ups = (Array.isArray(f.upgrades) ? f.upgrades : []).filter(Boolean);
+  if (ups.length) {
+    p.append(h('h3', { class: 'sub', text: 'Upgrade plan' }));
+    const t = h('table', { class: 'tbl' }, h('tr', null, h('th', { text: '#' }), h('th', { text: 'Change' }), h('th', { text: 'Slot' }), h('th', { class: 'r', text: 'Cost' }), h('th', { class: 'r', text: 'Gain' })));
+    ups.slice().sort((a, b) => (a.step || 0) - (b.step || 0)).forEach((u, i) => t.append(h('tr', null, h('td', { class: 'dim', text: u.step != null ? u.step : i + 1 }), h('td', { text: u.change || '' }), h('td', { class: 'muted', text: u.slot || '' }), h('td', { class: 'r', text: u.cost || '' }), h('td', { class: 'r', style: 'color:var(--good)', text: u.gain || '' }))));
+    p.append(h('div', { style: 'overflow-x:auto' }, t));
+  }
+  const re = f.realistic;
+  if (re && re.stats && typeof re.stats === 'object') {
+    p.append(h('h3', { class: 'sub', text: re.label || 'Realistic profile' }));
+    const st = (S.view && S.view.stats) || {};
+    const t = h('table', { class: 'tbl' }, h('tr', null, h('th', { text: 'Stat' }), h('th', { class: 'r', text: 'PoB (as configured)' }), h('th', { class: 'r', text: 'Realistic' }), h('th', { class: 'r', text: 'Δ' })));
+    for (const k in re.stats) {
+      const a = st[k], b = re.stats[k];
+      const di = isNum(a) && isNum(b) && a !== 0 ? { txt: signed((b - a) / Math.abs(a) * 100, 1) + '%', cls: (LOWER_BETTER.has(k) ? b < a : b > a) ? 'up' : 'down' } : null;
+      t.append(h('tr', null, h('td', { text: statLabel(k) }), h('td', { class: 'r', text: fmtStat(k, a, st) }), h('td', { class: 'r', text: fmtStat(k, b, st) }), h('td', { class: 'r' }, di ? h('span', { class: 'd ' + di.cls, text: di.txt }) : '')));
+    }
+    p.append(h('div', { style: 'overflow-x:auto' }, t));
+  }
+}
+function renderAudit(p, a) {
+  const as = (Array.isArray(a.assumptions) ? a.assumptions : []).filter(Boolean).map(x => {
+    const e = x.effect_when_reset || {};
+    const pick = ks => { for (const k of ks) if (e[k] && isNum(e[k].pct)) return e[k].pct; return 0; };
+    const dps = pick(['FullDPS', 'CombinedDPS', 'TotalDPS', 'TotalDotDPS']);
+    const ehp = pick(['TotalEHP']);
+    let label = x.label || x.var || x.kind;
+    if (x.kind === 'flasks') label = 'Flasks active' + (Array.isArray(x.slots) ? ' (' + x.slots.length + ')' : '');
+    const val = x.kind === 'config' ? fmtOptVal({ type: typeof x.value === 'boolean' ? 'check' : '' }, x.value) : '';
+    return { label: cleanLabel(label), val, dps, ehp, x };
+  });
+  as.sort((p1, p2) => Math.max(Math.abs(p2.dps), Math.abs(p2.ehp)) - Math.max(Math.abs(p1.dps), Math.abs(p1.ehp)));
+  const eff = as.filter(r => r.dps || r.ehp), none = as.filter(r => !r.dps && !r.ehp);
+  p.append(h('h3', { class: 'sub', text: 'Config assumptions: effect if reset to default' }));
+  if (eff.length) {
+    const max = Math.max(1, ...eff.map(r => Math.max(Math.abs(r.dps), Math.abs(r.ehp))));
+    const g = h('div', { class: 'bars' }, h('div', { class: 'bh', text: 'Assumption' }), h('div', { class: 'bh', text: 'DPS' }), h('div', { class: 'bh', text: 'eHP' }));
+    for (const r of eff) g.append(h('div', { class: 'bl' }, r.label, r.val ? h('small', { text: r.val }) : null),
+      h('div', null, bar('dps', r.dps, max, r.dps ? signed(r.dps, 1) + '%' : '0')), h('div', null, bar('ehp', r.ehp, max, r.ehp ? signed(r.ehp, 1) + '%' : '0')));
+    p.append(g);
+  } else p.append(emptyBox('No config assumption changes DPS or eHP.'));
+  if (none.length) p.append(h('details', { class: 'more' }, h('summary', { text: 'No measurable effect (' + none.length + ')' }), h('div', { class: 'muted', text: none.map(r => r.label + (r.val ? ' = ' + r.val : '')).join(' · ') })));
+  const bp = (Array.isArray(a.boss_presets) ? a.boss_presets : []).filter(Boolean);
+  if (bp.length) {
+    p.append(h('h3', { class: 'sub', text: 'Enemy presets' }));
+    const useFull = bp.some(b => b.FullDPS > 0); const k = useFull ? 'FullDPS' : 'CombinedDPS';
+    const max = Math.max(1, ...bp.map(b => b[k] || 0));
+    const cfg = (Array.isArray(S.config) ? S.config : (S.view && S.view.config) || []).find(o => o && o.var === 'enemyIsBoss');
+    const cur = cfg ? optValue(cfg) : null;
+    const g = h('div', { class: 'bossbars' });
+    for (const b of bp) {
+      const isCur = cur != null && String(b.value) === String(cur);
+      g.append(h('div', { style: isCur ? 'color:var(--accent2);font-weight:600' : '' }, b.label || b.value, isCur ? h('span', { class: 'dim', style: 'font-weight:400', text: ' (current)' }) : null),
+        bar('boss', b[k] || 0, max, fmtBig(b[k]) + ' ' + (useFull ? 'Full DPS' : 'DPS')));
+    }
+    p.append(g);
+  }
+  const un = (Array.isArray(a.unsupported_item_lines) ? a.unsupported_item_lines : []).filter(Boolean);
+  if (un.length) {
+    p.append(h('h3', { class: 'sub', text: 'Item lines PoB ignores (' + un.length + ')' }));
+    const t = h('table', { class: 'tbl' }, h('tr', null, h('th', { text: 'Slot' }), h('th', { text: 'Item' }), h('th', { text: 'Line' })));
+    for (const u of un) t.append(h('tr', null, h('td', { class: 'muted', text: u.slot || '' }), h('td', { text: u.item || '' }), h('td', { text: u.line || '' })));
+    p.append(h('div', { style: 'overflow-x:auto' }, t));
+  }
+  const fd = Array.isArray(a.full_dps_skills) ? a.full_dps_skills : [];
+  if (fd.length) {
+    p.append(h('h3', { class: 'sub', text: 'Full DPS skills' }));
+    const t = h('table', { class: 'tbl' });
+    for (const x of fd) {
+      if (x && typeof x === 'object') t.append(h('tr', null, h('td', { text: x.name || x.skill || x.label || '' }), h('td', { class: 'r', text: isNum(x.dps) ? fmtBig(x.dps) : isNum(x.DPS) ? fmtBig(x.DPS) : (x.count != null ? '×' + x.count : '') })));
+      else t.append(h('tr', null, h('td', { text: String(x) })));
+    }
+    p.append(t);
+  }
+  const w = Array.isArray(a.pob_warnings) ? a.pob_warnings : [];
+  if (w.length) p.append(h('h3', { class: 'sub', text: 'PoB warnings' }), h('div', { class: 'warns', style: 'margin:0' }, w.map(x => h('div', { text: '⚠ ' + (typeof x === 'string' ? x : JSON.stringify(x)) }))));
+}
+RENDER.reality = p => {
+  clear(p);
+  renderFindings(p, S.findings);
+  const hd = h('h2', { class: 'sec', style: 'margin-top:18px' }, 'PoB audit');
+  if (LIVE) hd.append(h('span', { class: 'r' }, h('button', { class: 'btn sm', text: S.audit ? 'Re-run audit' : 'Run audit', disabled: S.auditState === 'loading', onclick: loadAudit })));
+  p.append(hd);
+  if (S.auditState === 'loading') p.append(emptyBox(h('span', { class: 'spin', style: 'visibility:visible;display:inline-block;vertical-align:-2px;margin-right:8px' }), 'Running the audit (toggles each config assumption in PoB; a few seconds)…'));
+  else if (S.auditState === 'error') p.append(emptyBox('Audit failed: ' + (S.auditErr || 'unknown error')));
+  else if (!S.audit) p.append(emptyBox(LIVE ? 'Run the audit to see how much each config assumption is worth.' : 'No audit in this report. Create it with ', LIVE ? null : cmdCode('poe-agent pob report'), LIVE ? null : ' after the agent runs the audit.'));
+  else renderAudit(p, S.audit);
+};
+
+/* ---------- changes ---------- */
+function chips(delta) {
+  const c = h('div', { class: 'chips' });
+  for (const k in delta || {}) {
+    const d = delta[k]; if (!Array.isArray(d)) continue;
+    const di = deltaInfo(k, d[0], d[1]);
+    c.append(h('span', { class: 'chip ' + (di ? di.cls : '') }, statLabel(k) + ' ' + fmtStat(k, d[0], {}) + ' → ' + fmtStat(k, d[1], {}), di ? h('span', { class: 'd ' + di.cls, text: di.txt }) : null));
+  }
+  return c.firstChild ? c : null;
+}
+RENDER.changes = p => {
+  clear(p);
+  const ta = h('textarea', { rows: 3, placeholder: 'e.g. "want more ES", "can\'t afford this ring", "keep the Cyclone setup"', 'aria-label': 'Note for the agent', class: 'free' });
+  p.append(h('div', { class: 'notebox' }, h('h2', { class: 'sec' }, 'Note for the agent'), ta,
+    h('div', { class: 'row', style: 'margin-top:6px' }, h('span', { class: 'muted grow', style: 'font-size:12px', text: LIVE ? 'The agent sees it in the change log (poe-agent pob changes).' : 'Added to the requested changes in Export.' }),
+      h('button', { class: 'btn primary', text: LIVE ? 'Send note' : 'Add note', onclick: async () => {
+        const t = ta.value.trim(); if (!t) { toast('Write a note first', 'err'); return; }
+        if (LIVE) { const r = await liveAction('/api/note', { text: t }, 'Note'); if (r) { ta.value = ''; toast('Note sent', 'ok'); } }
+        else { request('note:' + Date.now(), 'Note: ' + t, null, null); ta.value = ''; toast('Note added to requested changes'); }
+      } }))));
+  const hd = h('h2', { class: 'sec' }, 'Change log');
+  if (LIVE) hd.append(h('span', { class: 'r' }, h('button', { class: 'btn sm', text: '↶ Undo last edit', disabled: !S.changes.some(c => c.kind === 'cmd' || c.kind === 'load'), onclick: () => liveAction('/api/undo', {}, 'Undo') })));
+  p.append(hd);
+  const list = S.changes.slice().sort((a, b) => (b.seq || 0) - (a.seq || 0));
+  if (!list.length) { p.append(emptyBox(LIVE ? 'No changes yet. Edits from this page and from the agent show up here.' : 'No change log in this report.')); return; }
+  const box = h('div', { class: 'chg-list' });
+  for (const c of list) {
+    const src = /^(ui|cli|agent)$/.test(c.source) ? c.source : 'cli';
+    const el = h('div', { class: 'chg' }, h('div', { class: 'ch' }, h('span', { class: 'num', text: '#' + (c.seq != null ? c.seq : '') }), h('span', { text: fmtTime(c.ts), title: c.ts || '' }), h('span', { class: 'src ' + src, text: c.source || '' }), h('span', { text: c.kind || '' }), c.cmd ? h('code', { class: 'k', text: c.cmd }) : null));
+    if (c.summary) el.append(h('div', { class: 'cs', text: c.summary }));
+    if (c.text) el.append(h('div', { class: 'ct', text: c.text }));
+    const ch = chips(c.delta); if (ch) el.append(ch);
+    box.append(el);
+  }
+  p.append(box);
+};
+
+/* ---------- export ---------- */
+function requestsText() {
+  const v = S.view || {};
+  const who = [GAME_LABEL[v.game] || v.game, [v.class, v.ascendancy].filter(Boolean).join(' / '), v.level ? 'L' + v.level : ''].filter(Boolean).join(', ');
+  let t = 'Requested changes from the build page (' + who + (BOOT && BOOT.generated ? '; report ' + BOOT.generated : '') + '):\n';
+  S.requests.forEach((r, i) => { t += (i + 1) + '. ' + r.text + '\n'; });
+  const cmds = S.requests.filter(r => r.cmd);
+  if (cmds.length) t += '\nAs poe-agent bridge commands:\n' + cmds.map(r => JSON.stringify({ cmd: r.cmd, args: r.args })).join('\n') + '\n';
+  return t;
+}
+async function loadExport() {
+  try { const r = await api('/api/export'); S.code = r.code || ''; S.xml = r.xml || null; }
+  catch (e) { S.code = ''; toast('Export: ' + e.message, 'err'); }
+  S.dirty.add('export'); if (S.tab === 'export') renderPanel('export');
+}
+RENDER.export = p => {
+  clear(p);
+  if (!LIVE) {
+    const hd = h('h2', { class: 'sec' }, 'Requested changes', h('span', { class: 'r' }));
+    p.append(hd);
+    if (!S.requests.length) p.append(emptyBox('Nothing requested yet. Click tree nodes, edit gems, items or config, or add a note; the requests collect here for you to copy back to the agent.'));
+    else {
+      const ta = h('textarea', { readOnly: true, value: requestsText(), style: 'position:absolute;left:-9999px;height:10px', 'aria-hidden': 'true', tabIndex: -1 });
+      hd.lastChild.append(h('button', { class: 'btn primary sm', text: 'Copy requests', onclick: () => copyText(requestsText(), ta) }), h('button', { class: 'btn sm danger', text: 'Clear', onclick: () => { S.requests = []; renderTabs(); renderPanel('export'); Tree.update(); } }));
+      const ul = h('ol', { class: 'reqs' });
+      S.requests.forEach((r, i) => ul.append(h('li', null, h('span', { text: r.text.length > 400 ? r.text.slice(0, 400) + '…' : r.text, style: 'white-space:pre-wrap' }),
+        h('button', { class: 'btn sm icon danger', title: 'Remove', 'aria-label': 'Remove request ' + (i + 1), text: '✕', onclick: () => { S.requests.splice(i, 1); renderTabs(); renderPanel('export'); Tree.update(); } }))));
+      p.append(ul, ta, h('div', { class: 'muted', style: 'margin:6px 0 0;font-size:12px', text: 'Paste this into the chat with the agent; it will apply them in PoB and show you the result.' }));
+    }
+  }
+  p.append(h('h2', { class: 'sec', style: LIVE ? '' : 'margin-top:18px' }, 'Path of Building code'));
+  const box = h('div', { class: 'codebox' });
+  if (LIVE && S.code == null) { box.append(emptyBox('Loading export…')); loadExport(); }
+  else if (!S.code) box.append(emptyBox('No PoB code available.'));
+  else {
+    const ta = h('textarea', { readOnly: true, value: S.code, class: 'free', 'aria-label': 'PoB import code', onclick: e => e.target.select() });
+    const row = h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn primary', text: 'Copy PoB code', onclick: () => copyText(S.code, ta) }));
+    if (LIVE && S.xml) row.append(h('button', { class: 'btn', text: 'Download .xml', onclick: () => {
+      try { const u = URL.createObjectURL(new Blob([S.xml], { type: 'application/xml' })); const a = h('a', { href: u, download: ((S.view && (S.view.ascendancy || S.view.class)) || 'build') + '.xml' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
+      catch (e) { toast('Download blocked: ' + e.message, 'err'); }
+    } }));
+    row.append(h('span', { class: 'muted', style: 'font-size:12px', text: 'Import in Path of Building: Import/Export Build → paste.' }));
+    box.append(ta, row);
+  }
+  p.append(box);
+  if (LIVE) {
+    const ta = h('textarea', { rows: 3, class: 'free', placeholder: 'PoB code, pobb.in / pastebin link, or XML', 'aria-label': 'Build to load' });
+    const nm = h('input', { type: 'text', class: 'free', placeholder: 'Name (optional)', 'aria-label': 'Build name', style: 'width:160px' });
+    p.append(h('h2', { class: 'sec', style: 'margin-top:18px' }, 'Load another build'), h('div', { class: 'codebox' }, ta,
+      h('div', { class: 'row', style: 'margin-top:6px' }, nm, h('span', { class: 'muted grow', style: 'font-size:12px', text: 'Replaces the build in this session (undo restores it).' }),
+        h('button', { class: 'btn', text: 'Load build', onclick: async () => {
+          const t = ta.value.trim(); if (!t) { toast('Paste a code or link first', 'err'); return; }
+          const body = { input: t }; if (nm.value.trim()) body.name = nm.value.trim();
+          const r = await liveAction('/api/load', body, 'Load'); if (r) { ta.value = ''; nm.value = ''; toast('Build loaded', 'ok'); }
+        } }))));
+  }
+};
+
+/* ---------- boot ---------- */
+async function bootLive() {
+  busy(1);
+  try {
+    const [v, t, c, ch, f] = await Promise.all([api('/api/view'), api('/api/tree').catch(e => { toast('Tree: ' + e.message, 'err'); return null; }), api('/api/config').catch(() => null), api('/api/changes?since=0').catch(() => null), api('/api/findings').catch(() => null)]);
+    S.view = v; S.tree = t; S.config = Array.isArray(c) ? c : null; S.findings = f || null;
+    if (ch) { S.changes = Array.isArray(ch.changes) ? ch.changes : []; S.seq = S.viewSeq = isNum(ch.seq) ? ch.seq : 0; }
+    syncConfigFromView(); Tree.setData(S.tree); markAll(); renderAll();
+    api('/api/sessions').then(list => { if (Array.isArray(list)) { S.sessionInfo = list.map(x => typeof x === 'string' ? { name: x } : x).filter(x => x && x.name); renderHeader(); } }).catch(() => { });
+    startPoll();
+  } catch (e) {
+    banner('Could not load the build from the daemon: ' + e.message);
+    renderAll();
+  } finally { busy(-1); document.documentElement.dataset.ready = '1'; }
+}
+async function switchSession(name) {
+  if (!name || name === S.session) return;
+  S.session = name;
+  try { const u = new URL(location.href); u.searchParams.set('session', name); history.replaceState(null, '', u); } catch (e) { }
+  Object.assign(S, { view: null, tree: null, config: null, audit: null, auditState: 'idle', findings: null, changes: [], seq: 0, viewSeq: 0, code: null, xml: null, delta: {}, selSlot: null });
+  await bootLive();
+}
+function bootRaw() {
+  $('#top').hidden = true;
+  const l = clear($('#layout'));
+  l.style.display = 'block'; l.style.overflow = 'auto';
+  l.append(h('div', { class: 'boot-msg' },
+    h('h1', { text: 'PoE build page' }),
+    h('p', { text: 'This page shows a Path of Exile build from the poe-agent engine, but it was opened without build data. Start it from the engine instead:' }),
+    h('ul', null,
+      h('li', null, cmdCode('poe-agent ui'), ' opens a live, editable view of your current session (served on 127.0.0.1).'),
+      h('li', null, cmdCode('poe-agent pob report --out build.html'), ' writes a self-contained report you can open or share.')),
+    h('p', { class: 'muted', text: 'Or ask the agent: "show me the build".' })));
+}
+function boot() {
+  applyTheme(store('theme') || 'auto');
+  if (!MODE) { bootRaw(); document.documentElement.dataset.ready = '1'; return; }
+  if (MODE === 'static') {
+    S.view = BOOT.view || null; S.tree = BOOT.tree || null; S.config = Array.isArray(BOOT.config) ? BOOT.config : null;
+    S.audit = BOOT.audit || null; S.auditState = S.audit ? 'done' : 'none'; S.findings = BOOT.findings || null;
+    S.changes = Array.isArray(BOOT.changes) ? BOOT.changes : []; S.code = BOOT.code || '';
+    syncConfigFromView(); Tree.setData(S.tree); markAll(); renderAll();
+    if (!S.view) banner('This report contains no build data.');
+    document.documentElement.dataset.ready = '1';
+  } else {
+    renderAll();
+    bootLive();
+  }
+}
+try { boot(); } catch (e) { console.error(e); banner('The page failed to start: ' + (e && e.message || e)); }
+
+
+
+}</script>
+</body>
+</html>
