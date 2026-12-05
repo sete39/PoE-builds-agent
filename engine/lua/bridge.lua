@@ -460,7 +460,10 @@ end
 
 function commands.add_item(args)
 	requireBuild()
-	local item = new("Item", assert(args.text, "args.text (item text as copied in game) required"))
+	local text = assert(args.text, "args.text (item text as copied in game) required")
+	-- PoB >= 2.69 constructs items with new("Item"):Item(raw); older versions take raw in new().
+	local item = new("Item")
+	if item.Item then item:Item(text) else item = new("Item", text) end
 	if not item.base then error("PoB could not parse the item base") end
 	item:NormaliseQuality()
 	local slot = args.slot and build.itemsTab.slots[args.slot]
