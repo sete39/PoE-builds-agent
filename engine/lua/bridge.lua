@@ -297,6 +297,11 @@ function commands.stats(args)
 	local out = build.calcsTab.mainOutput
 	local fields = args.all and {} or (args.fields or KEY_STATS)
 	local res = numericOutput(out, fields)
+	-- PoB has no "ResistMax" output; the cap is the resist plus what's missing to reach it.
+	for _, el in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
+		local r, miss = out[el .. "Resist"], out["Missing" .. el .. "Resist"]
+		if type(r) == "number" and type(miss) == "number" then res[el .. "ResistMax"] = r + miss end
+	end
 	if out.Minion and args.minion ~= false then
 		res.Minion = numericOutput(out.Minion, (not args.all) and { "TotalDPS", "CombinedDPS", "Life", "Speed" } or {})
 	end
@@ -661,7 +666,8 @@ function commands.validate()
 	local issues = {}
 	local function add(sev, msg) issues[#issues + 1] = { severity = sev, message = msg } end
 	for _, el in ipairs({ "Fire", "Cold", "Lightning" }) do
-		local r, max = o[el .. "Resist"], o[el .. "ResistMax"] or 75
+		local r = o[el .. "Resist"]
+		local max = (r and o["Missing" .. el .. "Resist"]) and (r + o["Missing" .. el .. "Resist"]) or 75
 		if r and r < max then add("high", string.format("%s resistance %d%% below its max %d%%", el, r, max)) end
 	end
 	if o.ChaosResist and o.ChaosResist < 0 then add("medium", string.format("Chaos resistance is negative (%d%%)", o.ChaosResist)) end
@@ -786,6 +792,9 @@ function commands.view(args)
 	for id in pairs(spec.allocNodes or {}) do alloc[#alloc + 1] = id end
 	table.sort(alloc)
 	local used, ascUsed = spec:CountAllocNodes()
+	-- PoB's own maximum (Build.lua EstimatePlayerProgress) is for level 100; one point per level below.
+	local extra = build.calcsTab.mainOutput.ExtraPoints or 0
+	local maxAt100 = 99 + (build.maxWeaponSets or 23) + extra
 	local items = {}
 	for slotName, slot in pairs(build.itemsTab.slots or {}) do
 		local id = slot.selItemId
@@ -797,10 +806,13 @@ function commands.view(args)
 	for i, sg in ipairs(build.skillsTab.socketGroupList or {}) do
 		local gems = {}
 		for gi, g in ipairs(sg.gemList or {}) do
-			local ge = g.grantedEffect or (g.gemData and g.gemData.grantedEffect)
+			local gd = g.gemData
+			local ge = g.grantedEffect or (gd and (gd.grantedEffect or (gd.grantedEffectList and gd.grantedEffectList[1])))
 			gems[#gems + 1] = { index = gi, name = g.nameSpec or (ge and ge.name), level = g.level, quality = g.quality,
-				enabled = g.enabled ~= false, support = ge and ge.support or false,
-				color = g.gemData and g.gemData.grantedEffect and g.gemData.grantedEffect.color or nil }
+				enabled = g.enabled ~= false, support = (ge and ge.support) or (gd and gd.tags and gd.tags.support) or false,
+				-- PoB couldn't match the gem (removed or renamed since the build was made): it does nothing
+				unknown = (not gd and not g.grantedEffect) or nil,
+				color = (ge and ge.color) or (gd and gd.grantedEffect and gd.grantedEffect.color) or nil }
 		end
 		local actives = {}
 		for _, a in ipairs(sg.displaySkillList or {}) do
@@ -815,6 +827,8 @@ function commands.view(args)
 		class = spec.curClassName, ascendancy = spec.curAscendClassName, level = build.characterLevel,
 		tree_version = spec.treeVersion, pob_latest_tree = latestTreeVersion,
 		allocated = alloc, points_used = used, ascendancy_points_used = ascUsed,
+		points_max = maxAt100 - (100 - (build.characterLevel or 100)), points_max_at_100 = maxAt100,
+		ascendancy_points_max = 8, unsupported_item_lines = unsupportedLines(),
 		main_skill = mainSkillInfo(), stats = commands.stats({}), skills = skills, items = items,
 		config = configList(), warnings = commands.warnings(),
 	}
