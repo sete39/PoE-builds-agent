@@ -101,8 +101,16 @@ pub fn summarize(xml: &str) -> Result<Value> {
             let text = by_id.get(id).copied().unwrap_or("");
             let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
             let rarity = lines.iter().find_map(|l| l.strip_prefix("Rarity: ")).map(str::to_string);
-            let title: Vec<&str> = lines.iter().skip_while(|l| !l.starts_with("Rarity:")).skip(1).take(2).copied().collect();
-            items.push(json!({ "slot": name, "rarity": rarity, "name": title.first(), "base": title.get(1),
+            let title: Vec<&str> = lines
+                .iter()
+                .skip_while(|l| !l.starts_with("Rarity:"))
+                .skip(1)
+                .take_while(|l| !l.contains(": ") && !l.starts_with("--"))
+                .take(2)
+                .copied()
+                .collect();
+            let base = if title.len() > 1 { title.get(1) } else { title.first() };
+            items.push(json!({ "slot": name, "rarity": rarity, "name": title.first(), "base": base,
                                "active": slot.attribute("active") }));
         }
     }
