@@ -1143,6 +1143,7 @@ const Tree = (() => {
   function clickNode(n) {
     if (n.t === 'C' || n.t === 'A') { toast('Start nodes follow the class / ascendancy (change them in the sidebar).'); return; }
     if (n.dim) return;
+    if (n.t === 'M' && !alloc.has(n.id)) { toast('Masteries need an effect choice, which the engine cannot set yet. Pick it in Path of Building, or ask the agent.'); return; }
     const on = alloc.has(n.id), nm = n.n || 'node ' + n.id;
     if (LIVE) { runCmd(on ? 'dealloc_nodes' : 'alloc_nodes', { nodes: [n.id] }, (on ? 'Deallocate ' : 'Allocate ') + nm); return; }
     const k = 'node:' + n.id;
@@ -1169,7 +1170,7 @@ const Tree = (() => {
     let st = 0;
     sIn = h('input', { type: 'search', placeholder: 'Search nodes and stats…', 'aria-label': 'Search passive tree', value: query,
       oninput: e => { clearTimeout(st); st = setTimeout(() => runSearch(e.target.value), 120); },
-      onkeydown: e => { if (e.key === 'Enter' && matches.size) fitTo([...matches].map(id => T.byId.get(id)), 900); } });
+      onkeydown: e => { if (e.key !== 'Enter') return; clearTimeout(st); runSearch(e.target.value); if (matches.size) fitTo([...matches].map(id => T.byId.get(id)), 900); } });
     sCnt = h('span', { class: 'muted', style: 'font-size:12px;white-space:nowrap' });
     ptsEl = h('span', { class: 'pts' });
     const bar = h('div', { class: 'tree-bar' }, sIn, sCnt, ptsEl);

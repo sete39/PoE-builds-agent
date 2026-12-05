@@ -205,6 +205,23 @@ local function configVarList()
 	return package.loaded["Modules.ConfigOptions"] or require("Modules.ConfigOptions")
 end
 
+-- The value PoB itself uses when an option is at its default. Lists keep a concrete default
+-- (e.g. enemyIsBoss = "Pinnacle": unset would mean "No" in the calc); other types are unset.
+local function configResetValue(var)
+	for _, opt in ipairs(configVarList()) do
+		if opt.var == var then
+			if opt.type == "list" and opt.list then
+				local d = build.configTab:GetDefaultState(var, type(opt.list[1] and opt.list[1].val))
+				if d ~= nil then return d end
+				local item = opt.list[opt.defaultIndex or 1]
+				return item and item.val
+			end
+			return nil
+		end
+	end
+	return nil
+end
+
 local function configList()
 	local cfg = build.configTab
 	local res, section, seen = {}, nil, {}
@@ -319,7 +336,7 @@ function commands.set_config(args)
 		build.configTab.input[var] = v
 	end
 	-- JSON nulls never reach args.values (dkjson decodes them to nil), so resets come as a list.
-	for _, var in ipairs(args.reset or {}) do build.configTab.input[var] = nil end
+	for _, var in ipairs(args.reset or {}) do build.configTab.input[var] = configResetValue(var) end
 	build.configTab:BuildModList()
 	recalc()
 	return { applied = true }
@@ -412,7 +429,10 @@ function commands.alloc_nodes(args)
 			build.spec:BuildAllDependsAndPaths()
 			done[#done + 1] = { id = node.id, name = node.dn }
 		else
-			failed[#failed + 1] = { ref = ref, reason = node and "no path from allocated tree" or "not found" }
+			local reason = not node and "not found"
+				or node.type == "Mastery" and "masteries need an effect choice (not supported yet)"
+				or "no path from allocated tree"
+			failed[#failed + 1] = { ref = ref, reason = reason }
 		end
 	end
 	build.spec:AddUndoState()
@@ -581,9 +601,7 @@ function commands.audit(args)
 	local cfg = build.configTab
 	-- 1. Every non-default config option: reset it alone and measure.
 	for _, c in ipairs(configList()) do
-		-- nil, not c.default: PoB treats an unset option as its own default, which for some
-		-- count options differs from GetDefaultState's value.
-		cfg.input[c.var] = nil
+		cfg.input[c.var] = configResetValue(c.var)
 		cfg:BuildModList(); recalc()
 		entries[#entries + 1] = { kind = "config", var = c.var, label = c.label, value = c.value,
 			effect_when_reset = delta(base, snap()) }

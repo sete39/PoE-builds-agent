@@ -67,6 +67,15 @@ later without changing the skill.
 - The model never invents DPS or EHP numbers. When the engine isn't available, it says
   so and reasons qualitatively, or asks the user for PoB output.
 
+### Build UI
+
+`engine/ui/app.html` is a PoB-like page embedded in the binary. `poe-agent ui` serves it from the
+daemon (same port, Host and token checks) so the person edits the same session the agent uses;
+every edit lands in a per-session change log the agent reads (`pob changes`), and the agent
+posts its findings into the page (`pob findings set`). `pob report` writes the same page as a
+self-contained static file (it can be published as a Claude artifact, which can't reach the
+engine, so edits there become a copyable list of requested changes). Contract: `docs/ui.md`.
+
 ## Knowledge model, and handling updates
 
 PoE knowledge rots at different speeds, so it is stored in layers:

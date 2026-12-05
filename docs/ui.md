@@ -46,7 +46,10 @@ Security: bind 127.0.0.1 only; reject requests whose `Host` is not `127.0.0.1:<p
 (token from the boot object; the page itself is only served at `/ui?t=<token>`); no CORS headers.
 The token is 128 bits from the OS RNG.
 
-All responses: `{ "ok": true, "result": ... }` or `{ "ok": false, "error": "..." }`.
+All responses: `{ "ok": true, "result": ... }` or `{ "ok": false, "error": "..." }`. Command-level
+failures (bridge errors, bad args, a command not on the whitelist, a missing session) are HTTP 200
+with `ok: false`; only protocol and security failures use 4xx (also with an `ok: false` body).
+Clients must check `ok`. Sessions whose names start with `_` are internal: not logged, not listed.
 `?session=S` selects the session (default `default`).
 
 | Method, path | Result |
@@ -62,9 +65,9 @@ All responses: `{ "ok": true, "result": ... }` or `{ "ok": false, "error": "..."
 | `GET /api/changes?since=N` | `{ "seq": <latest>, "changes": [Change] }` |
 | `GET /api/findings` | findings object or `null` |
 | `POST /api/cmd` body `{ "cmd", "args" }` | `{ "result", "seq", "delta", "view" }` |
-| `POST /api/undo` | `{ "seq", "view" }` restores the XML from before the last edit |
+| `POST /api/undo` | `{ "seq", "view", "delta" }` restores the XML from before the last edit |
 | `POST /api/note` body `{ "text" }` | `{ "seq" }` adds a note-for-the-agent to the change log |
-| `POST /api/load` body `{ "input" }` (code, pobb.in/pastebin link or XML) | `{ "seq", "view" }` |
+| `POST /api/load` body `{ "input", "name"? }` (code, pobb.in/pastebin link or XML; never a local file) | `{ "seq", "view" }` |
 
 `POST /api/cmd` accepts only these bridge commands (anything else → error):
 
@@ -90,12 +93,15 @@ movement speed).
 
 Kept per session by the daemon, in memory and appended to `<home>/sessions/<session>.changes.jsonl`.
 Recorded for every mutating command from **any** source (UI, CLI, undo, load, note), so the agent
-and the person see the same history.
+and the person see the same history. After every logged edit the build is autosaved to
+`<home>/sessions/<session>.xml`; if the daemon restarts (idle exit, `daemon stop`), the next call
+for that session restores it and logs a `restore` entry (undo history is lost). `pob close`
+deletes the autosave.
 
 ```jsonc
 // Change
-{ "seq": 12, "ts": "2026-12-05T13:51:02Z", "source": "ui" | "cli" | "agent",
-  "kind": "cmd" | "undo" | "load" | "note",
+{ "seq": 12, "ts": "2026-12-05T13:51:02Z", "source": "ui" | "cli" | "agent" | "engine",
+  "kind": "cmd" | "undo" | "load" | "note" | "restore",
   "cmd": "set_gem", "args": { ... }, "summary": "Perforate: level 20 → 21",
   "delta": { "CombinedDPS": [1.2e6, 1.31e6] }, "text": "for notes" }
 ```
@@ -141,7 +147,10 @@ Reality check, Changes, Export**.
 - Changes: the change log (source, summary, delta), "note for the agent" box, Undo.
 - Export: Copy PoB code (clipboard on click, with a select-all textarea fallback), download `.xml`
   where downloads work (live mode), and in static mode the requested-changes list to copy.
-- Works at 400 px wide and beside a chat (~700 px); light and dark themes; no external requests
-  in static mode except optional Google Fonts with fallbacks.
+- Works at 400 px wide and beside a chat (~700 px). Dark theme by default; Light and Auto
+  (follow the system) are opt-in from the header and remembered. No external requests in static
+  mode except optional Google Fonts with fallbacks.
+- Static mode keeps the controls but queues each edit as a requested change (Export tab, Copy).
+- Mastery nodes can't be allocated yet (the engine can't choose an effect); the page says so.
 - All build text (item names, mods, labels, notes) is treated as untrusted: set via `textContent`
   or escaped.

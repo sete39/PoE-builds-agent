@@ -23,8 +23,11 @@ someone who asked a quick question.
    write a findings JSON (shape below) and run `poe-agent pob findings set f.json -s mine`.
 3. Before answering each new message while the UI is open, run
    `poe-agent pob changes -s mine --since <last seq you saw>`. Each change has `source`
-   (`ui` = the person, `cli` = you), a summary and the stat delta. `kind: "note"` entries are
-   the person's notes to you, written from the UI; treat them like a chat message from them.
+   (`ui` = the person, `cli` = you, `engine` = automatic), a summary and the stat delta.
+   `kind: "note"` entries are the person's notes to you, written from the UI; treat them like
+   a chat message from them. Only act on entries after the latest `kind: "load"`: older ones
+   belong to a previous build. `kind: "restore"` means the engine restarted and reloaded the
+   last saved build; nothing was lost except undo history.
 4. Respond to what they changed: explain the delta, warn if an edit broke something
    (`pob validate`), suggest the next step. Never silently undo their edits. If you change
    the build yourself, say what you changed; it appears in their change log and the page

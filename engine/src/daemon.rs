@@ -94,6 +94,11 @@ fn sessions_dir() -> PathBuf {
     home().join("sessions")
 }
 
+/// The session's build as of its last logged edit; restored when the daemon restarts.
+fn autosave_path(name: &str) -> PathBuf {
+    sessions_dir().join(format!("{name}.xml"))
+}
+
 /// 128 random bits from the OS RNG, hex-encoded.
 fn make_token() -> Result<String> {
     let mut buf = [0u8; 16];
@@ -215,6 +220,7 @@ fn dispatch(req: &Value, daemon: &Daemon) -> Result<Value> {
         }
         "close" => {
             st.sessions.remove(&name);
+            let _ = std::fs::remove_file(autosave_path(&name));
             return Ok(json!({ "closed": name }));
         }
         "shutdown" => {
@@ -256,6 +262,22 @@ impl State {
             (Some(s), Some(g)) => s.game != g,
             (Some(_), None) => false,
         };
+        if needs_new && game.is_none() && !self.sessions.contains_key(name) {
+            // The daemon restarted (idle exit, `daemon stop`): bring back the autosaved build so
+            // the change log and the build stay in step.
+            if let Some(xml) = (!is_internal(name)).then(|| std::fs::read_to_string(autosave_path(name)).ok()).flatten() {
+                let g = crate::pobcode::detect_game(&xml);
+                let mut bridge = Bridge::spawn(g)?;
+                bridge.call("load_xml", json!({ "xml": xml }))?;
+                self.sessions.insert(name.to_string(), Session { game: g, bridge, label: None });
+                if let Some(log) = self.logs.get_mut(name) {
+                    log.undo.clear();
+                }
+                self.record(name, json!({ "source": "engine", "kind": "restore", "cmd": "restore", "args": {},
+                    "summary": "Engine restarted: restored the last saved build (undo history was reset)", "delta": null }));
+                return Ok(true);
+            }
+        }
         if needs_new {
             let g = game.ok_or_else(|| anyhow!("session '{name}' does not exist; load a build first (poe-agent pob load <build> --session {name})"))?;
             self.sessions.remove(name);
@@ -299,6 +321,23 @@ impl State {
                 .filter(Value::is_object);
         }
         log
+    }
+
+    /// Save the session's current build so a daemon restart can restore it.
+    fn autosave(&mut self, name: &str) {
+        if is_internal(name) {
+            return;
+        }
+        let Ok(s) = self.bridge(name) else { return };
+        let res = s.bridge.call("save_xml", json!({})).and_then(|v| {
+            let xml = v["xml"].as_str().ok_or_else(|| anyhow!("save_xml returned no xml"))?.to_string();
+            std::fs::create_dir_all(sessions_dir())?;
+            std::fs::write(autosave_path(name), xml)?;
+            Ok(())
+        });
+        if let Err(e) = res {
+            eprintln!("could not autosave '{name}': {e:#}");
+        }
     }
 
     /// Append a change (assigning seq and ts) in memory and to the session's jsonl file.
@@ -422,6 +461,7 @@ impl State {
             json!({ "source": source, "kind": changelog::kind_for(cmd), "cmd": cmd,
                     "args": changelog::logged_args(cmd, &args), "summary": summary, "delta": delta }),
         );
+        self.autosave(name);
         if let Some(xml) = snapshot {
             let undo = &mut self.log(name).undo;
             undo.push_back(Snapshot { xml, label: label_before, seq, summary });
@@ -453,6 +493,7 @@ impl State {
             json!({ "source": source, "kind": "undo", "cmd": "undo", "args": { "undid": snap.seq },
                     "summary": format!("Undo #{}: {}", snap.seq, snap.summary), "delta": delta }),
         );
+        self.autosave(name);
         Ok((seq, delta))
     }
 
