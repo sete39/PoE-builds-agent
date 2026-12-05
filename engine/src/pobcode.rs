@@ -68,18 +68,25 @@ pub fn resolve(input: &str) -> Result<String> {
         std::io::stdin().read_to_string(&mut buf)?;
         return resolve(&buf);
     }
+    let path = std::path::Path::new(s);
+    if !s.starts_with('<') && !s.starts_with("http://") && !s.starts_with("https://") && s.len() < 4096 && path.exists() {
+        let content = std::fs::read_to_string(path)?;
+        return resolve(&content);
+    }
+    resolve_text(s)
+}
+
+/// Like `resolve` but never touches local files or stdin: raw XML, a share URL, or a
+/// PoB code. Used for input arriving over the daemon's HTTP API.
+pub fn resolve_text(input: &str) -> Result<String> {
+    let s = input.trim();
     if s.starts_with('<') {
         return Ok(s.to_string());
     }
     if s.starts_with("http://") || s.starts_with("https://") {
         let raw = raw_url(s).ok_or_else(|| anyhow!("unsupported share link (pobb.in, pastebin, poe.ninja/pob supported): {s}"))?;
         let body = http_get(&raw)?;
-        return resolve(body.trim());
-    }
-    let path = std::path::Path::new(s);
-    if s.len() < 4096 && path.exists() {
-        let content = std::fs::read_to_string(path)?;
-        return resolve(&content);
+        return resolve_text(body.trim());
     }
     decode(s).map_err(|e| {
         if s.len() < 200 {
@@ -88,6 +95,12 @@ pub fn resolve(input: &str) -> Result<String> {
             e
         }
     })
+}
+
+/// PoE2 builds use a `<PathOfBuilding2>` root; everything else is PoE1.
+pub fn detect_game(xml: &str) -> crate::pob::Game {
+    let head: String = xml.chars().take(400).collect();
+    if head.contains("<PathOfBuilding2") { crate::pob::Game::Poe2 } else { crate::pob::Game::Poe1 }
 }
 
 pub fn check_xml(xml: &str) -> Result<()> {

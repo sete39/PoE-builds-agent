@@ -12,6 +12,24 @@ echo "== poe1 load/audit"
 "$A" pob -s smoke1 validate | j 'assert any("Chaos" in i["message"] for i in d["issues"])'
 SAVED=$("$A" pob -s smoke1 save --code); [[ ${#SAVED} -gt 100 ]]
 
+echo "== poe1 change log / findings / static report"
+SEQ=$("$A" pob -s smoke1 changes | j 'print(d["seq"])')
+"$A" pob -s smoke1 set-gem --group 3 --gem 7 --level 21 >/dev/null
+"$A" pob -s smoke1 changes --since "$SEQ" | j 'c=d["changes"]; assert len(c)==1 and c[0]["source"]=="cli" and c[0]["cmd"]=="set_gem" and "Perforate" in c[0]["summary"], d'
+echo '{"verdict":"smoke </script>","findings":[]}' | "$A" pob -s smoke1 findings set - >/dev/null
+"$A" pob -s smoke1 findings show | j 'assert d["verdict"].startswith("smoke")'
+REPORT="$(mktemp -d)/report.html"
+"$A" pob -s smoke1 report --out "$REPORT" --no-audit | j 'assert d["findings"] and d["changes"]>=2'
+python3 - "$REPORT" <<'EOF'
+import json, sys
+html = open(sys.argv[1]).read()
+# The boot object replaces app.html's placeholder: `const BOOT = /*POE_UI_BOOT*/null;`
+marker = "const BOOT = "
+boot, _ = json.JSONDecoder().raw_decode(html, html.index(marker) + len(marker))
+assert boot["mode"] == "static" and boot["view"]["class"] == "Marauder" and len(boot["tree"]["nodes"]) > 1000, boot.keys()
+assert "smoke <\\/script>" in html and boot["code"]
+EOF
+
 echo "== poe2 new/edit"
 "$A" pob -s smoke2 new --game poe2 --class Ranger | j 'assert d["class"]=="Ranger"'
 "$A" pob -s smoke2 class --ascendancy Deadeye | j 'assert d["ascendancy"]=="Deadeye"'

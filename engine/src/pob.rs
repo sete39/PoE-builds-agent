@@ -13,7 +13,7 @@ use crate::luafix;
 pub const BRIDGE_LUA: &str = include_str!("../lua/bridge.lua");
 const PINS_JSON: &str = include_str!("../pob-versions.json");
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "lowercase")]
 pub enum Game {
     Poe1,

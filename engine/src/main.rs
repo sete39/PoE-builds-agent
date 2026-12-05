@@ -1,11 +1,13 @@
 //! poe-agent: engine CLI for the PoE build assistant skill. All output is JSON on stdout.
 
 mod buildxml;
+mod changelog;
 mod daemon;
 mod luafix;
 mod market;
 mod pob;
 mod pobcode;
+mod webui;
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::{Parser, Subcommand};
@@ -68,6 +70,14 @@ enum Cmd {
     },
     /// Print where poe-agent keeps data (PoB checkouts, cache, notes)
     Paths,
+    /// Open the live build UI for a session in the browser (prints {url})
+    Ui {
+        #[arg(long, short, default_value = "default")]
+        session: String,
+        /// Only print the URL
+        #[arg(long)]
+        no_open: bool,
+    },
     /// Background daemon that keeps PoB loaded between calls
     Daemon {
         #[command(subcommand)]
@@ -310,10 +320,40 @@ enum PobCmd {
         #[arg(long)]
         full_dps: Option<bool>,
     },
+    /// Change log of the session (edits from the UI and the CLI, notes from the person)
+    Changes {
+        /// Only changes with seq greater than this
+        #[arg(long, default_value_t = 0)]
+        since: u64,
+    },
+    /// The agent's review shown in the build UI (verdict, findings, upgrades)
+    Findings {
+        #[command(subcommand)]
+        cmd: FindingsCmd,
+    },
+    /// Write a self-contained static build page (the UI with embedded data)
+    Report {
+        #[arg(long)]
+        out: String,
+        /// Findings JSON file to embed (default: the findings stored for the session)
+        #[arg(long)]
+        findings: Option<String>,
+        /// Skip the (slow) reality-check audit
+        #[arg(long)]
+        no_audit: bool,
+    },
     /// List daemon sessions
     Sessions,
     /// Close the session
     Close,
+}
+
+#[derive(Subcommand)]
+enum FindingsCmd {
+    /// Store findings from a JSON file (or - for stdin)
+    Set { file: String },
+    /// Print the stored findings (null if none)
+    Show,
 }
 
 fn main() {
@@ -340,10 +380,7 @@ fn read_input(file: &str) -> Result<String> {
     }
 }
 
-fn detect_game(xml: &str) -> Game {
-    let head: String = xml.chars().take(400).collect();
-    if head.contains("<PathOfBuilding2") { Game::Poe2 } else { Game::Poe1 }
-}
+use pobcode::detect_game;
 
 fn parse_value(s: &str) -> Value {
     match s {
@@ -411,7 +448,58 @@ fn run(cli: Cli) -> Result<Value> {
         Cmd::Notes { cmd } => notes_cmd(cmd),
         Cmd::Market { cmd } => market_cmd(cmd),
         Cmd::Pob { session, cmd } => pob_cmd(&session, cmd),
+        Cmd::Ui { session, no_open } => ui_cmd(&session, no_open),
     }
+}
+
+/// Make sure the daemon runs and has the session, then print (and open) the UI URL.
+fn ui_cmd(session: &str, no_open: bool) -> Result<Value> {
+    let sessions = daemon::call(session, None, "sessions", json!({}))?;
+    let names: Vec<&str> = sessions.as_array().map(|a| a.iter().filter_map(|s| s["session"].as_str()).filter(|s| !s.starts_with('_')).collect()).unwrap_or_default();
+    if !names.contains(&session) {
+        let open = if names.is_empty() { "none".to_string() } else { names.join(", ") };
+        bail!("session '{session}' has no build loaded (open sessions: {open}). Load one first: poe-agent pob load <code|link|file> --session {session}");
+    }
+    let info = daemon::read_info().ok_or_else(|| anyhow!("daemon info missing"))?;
+    let url = format!("http://127.0.0.1:{}/ui?t={}&session={}", info["port"], info["token"].as_str().unwrap_or(""), urlencoding::encode(session));
+    let opened = !no_open && open_browser(&url);
+    Ok(json!({ "url": url, "session": session, "opened": opened }))
+}
+
+/// Best effort: hand the URL to the desktop's opener. Never fails the command.
+fn open_browser(url: &str) -> bool {
+    use std::process::{Command, Stdio};
+    let mut cmd = if cfg!(target_os = "macos") {
+        let mut c = Command::new("open");
+        c.arg(url);
+        c
+    } else if cfg!(windows) {
+        let mut c = Command::new("cmd");
+        c.args(["/C", "start", ""]).arg(url);
+        c
+    } else {
+        let mut c = Command::new("xdg-open");
+        c.arg(url);
+        c
+    };
+    cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().is_ok()
+}
+
+fn read_findings(file: &str) -> Result<Value> {
+    let v: Value = serde_json::from_str(&read_input(file)?).context("findings must be valid JSON")?;
+    if !v.is_object() {
+        bail!("findings must be a JSON object (verdict, confidence, summary, findings, upgrades, realistic)");
+    }
+    Ok(v)
+}
+
+/// Drop the daemon's `_session`/`_game` bookkeeping keys from a result.
+fn strip_meta(mut v: Value) -> Value {
+    if let Value::Object(o) = &mut v {
+        o.remove("_session");
+        o.remove("_game");
+    }
+    v
 }
 
 fn market_cmd(cmd: MarketCmd) -> Result<Value> {
@@ -549,6 +637,37 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
             "set_group",
             json!({ "group_index": group, "enabled": enabled, "include_full_dps": full_dps }),
         ),
+        PobCmd::Changes { since } => call("changes", json!({ "since": since })),
+        PobCmd::Findings { cmd } => match cmd {
+            FindingsCmd::Set { file } => call("findings_set", json!({ "findings": read_findings(&file)? })),
+            FindingsCmd::Show => call("findings_get", json!({})),
+        },
+        PobCmd::Report { out, findings, no_audit } => {
+            let view = strip_meta(call("view", json!({}))?);
+            let tree = strip_meta(call("tree_layout", json!({}))?);
+            let config = call("config_options", json!({}))?;
+            let mut boot = json!({ "mode": "static", "generated": changelog::now_iso(), "view": view, "tree": tree, "config": config });
+            if !no_audit {
+                match call("audit", json!({})) {
+                    Ok(a) => boot["audit"] = strip_meta(a),
+                    Err(e) => eprintln!("audit failed, report has no reality check: {e:#}"),
+                }
+            }
+            let findings = match findings {
+                Some(f) => read_findings(&f)?,
+                None => call("findings_get", json!({}))?,
+            };
+            if !findings.is_null() {
+                boot["findings"] = findings;
+            }
+            let xml = call("save_xml", json!({}))?["xml"].as_str().unwrap_or("").to_string();
+            boot["code"] = json!(pobcode::encode(&xml)?);
+            boot["changes"] = call("changes", json!({}))?["changes"].clone();
+            let html = webui::inject_boot(webui::APP_HTML, &boot)?;
+            std::fs::write(&out, &html).with_context(|| format!("writing {out}"))?;
+            Ok(json!({ "written": out, "bytes": html.len(), "audit": boot.get("audit").is_some(), "findings": boot.get("findings").is_some(),
+                "changes": boot["changes"].as_array().map(|a| a.len()).unwrap_or(0) }))
+        }
         PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }

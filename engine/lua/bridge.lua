@@ -307,11 +307,14 @@ function commands.config_list() requireBuild(); return configList() end
 
 function commands.set_config(args)
 	requireBuild()
-	assert(type(args.values) == "table", "args.values (object) required")
+	assert(type(args.values) == "table" or type(args.reset) == "table", "args.values (object) or args.reset (list) required")
+	args.values = args.values or {}
 	for var, v in pairs(args.values) do
 		if v == json.null then v = nil end
 		build.configTab.input[var] = v
 	end
+	-- JSON nulls never reach args.values (dkjson decodes them to nil), so resets come as a list.
+	for _, var in ipairs(args.reset or {}) do build.configTab.input[var] = nil end
 	build.configTab:BuildModList()
 	recalc()
 	return { applied = true }
@@ -435,10 +438,10 @@ function commands.add_item(args)
 	local item = new("Item", assert(args.text, "args.text (item text as copied in game) required"))
 	if not item.base then error("PoB could not parse the item base") end
 	item:NormaliseQuality()
+	local slot = args.slot and build.itemsTab.slots[args.slot]
+	if args.slot and not slot then error("unknown slot: " .. tostring(args.slot)) end
 	build.itemsTab:AddItem(item, args.slot ~= nil)
-	if args.slot then
-		local slot = build.itemsTab.slots[args.slot]
-		if not slot then error("unknown slot: " .. tostring(args.slot)) end
+	if slot then
 		slot:SetSelItemId(item.id)
 	end
 	build.itemsTab:PopulateSlots()
@@ -573,7 +576,9 @@ function commands.audit(args)
 	local cfg = build.configTab
 	-- 1. Every non-default config option: reset it alone and measure.
 	for _, c in ipairs(configList()) do
-		cfg.input[c.var] = c.default
+		-- nil, not c.default: PoB treats an unset option as its own default, which for some
+		-- count options differs from GetDefaultState's value.
+		cfg.input[c.var] = nil
 		cfg:BuildModList(); recalc()
 		entries[#entries + 1] = { kind = "config", var = c.var, label = c.label, value = c.value,
 			effect_when_reset = delta(base, snap()) }
