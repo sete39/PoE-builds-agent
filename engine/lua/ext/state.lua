@@ -337,11 +337,14 @@ function C.use_set(args)
 	ctx.requireBuild()
 	local b, k = B(), kindOf(args)
 	local i = indexArg(b, k, args)
-	local from = titleOf(b, k, k.active(b))
-	k.use(b, i)
-	settle(b)
+	local prev = k.active(b)
+	local from = titleOf(b, k, prev)
+	if i ~= prev then
+		k.use(b, i)
+		settle(b)
+	end
 	return { kind = args.kind, active = k.active(b), sets = listOf(b, k),
-		_summary = ("%s: %s → %s"):format(k.label, from, titleOf(b, k, i)) }
+		_summary = i == prev and ("%s: %s (unchanged)"):format(k.label, from) or ("%s: %s → %s"):format(k.label, from, titleOf(b, k, i)) }
 end
 
 function C.new_set(args)

@@ -1,0 +1,11 @@
+Item Class: Foci
+Rarity: Rare
+Grim Ward
+Hallowed Focus
+--------
+Item Level: 80
+--------
++10% to Fire Resistance (rune)
++120 to maximum Energy Shield
++80 to maximum Life
++30% to Cold Resistance (desecrated)

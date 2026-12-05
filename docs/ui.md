@@ -84,10 +84,86 @@ Clients must check `ok`. Sessions whose names start with `_` are internal: not l
 | `remove_skill_group` | `{ "group_index" }` |
 | `set_level` | `{ "level" }` |
 | `set_class` | `{ "class"?, "ascendancy"? }` |
+| `alloc_nodes` (extra args) | `"effect": id` (the one mastery in `nodes`), `"mastery_effects": { "<node>": id }`, `"weapon_set": 1 \| 2` (PoE2) |
+| `set_mastery` | `{ "node", "effect" }` allocates the mastery with that effect, or changes the effect |
+| `use_set` | `{ "kind", "index" }` switch the active set; `kind` is `spec`, `item_set`, `skill_set` or `config_set`; `index` is the 1-based list position |
+| `new_set` | `{ "kind", "title"?, "activate"? }` copies the active set (default title "<title> (Copy)") and switches to it unless `activate: false` |
+| `rename_set` | `{ "kind", "index", "title" }` |
+| `delete_set` | `{ "kind", "index" }` (refused for the last one; deleting the active one activates the previous) |
+| `set_weapon_set` | `{ "set": 1 \| 2 }` active weapon set (PoE2; in PoE1 it is the weapon swap). Moves the main skill like PoB's buttons |
+| `set_group_slot` | `{ "group_index", "slot" }` binds a skill group to an item slot (`""` clears). PoE2: `Weapon 1 Swap`/`Weapon 2 Swap` = weapon set 2 skills |
+
+Each of these returns `_summary` (the change-log line). `alloc_nodes` without an effect for a mastery
+does not allocate it: the entry in `failed` has a `reason` listing the choices (`28676 = 100% increased
+Evasion Rating from Equipped Body Armour; ...`).
 
 `delta` is `{ "<stat>": [before, after] }` for key stats that changed (FullDPS, CombinedDPS,
 TotalEHP, Life, EnergyShield, Mana, Spirit, resists, max hits, Armour, Evasion, block, suppression,
 movement speed).
+
+## Data shapes added by `ext/state.lua`
+
+`pob view` (and every `view` the API returns) carries these fields besides the original ones:
+
+```jsonc
+{
+  "build_rev": 14,            // increases on every build-changing edit (any source, undo, load, restore);
+                              // not on notes. Survives daemon restarts. Tag an audit with it: stale if it differs.
+  "points_used": 102,         // PoE2: normal passives = PoB's count − min(weapon set 1, weapon set 2)
+  "points_max": 115,          // PoB's budget for the character level (inverse of Build.lua EstimatePlayerProgress,
+                              // using PoB's act/quest-point table: level − 1 + quest points + extra/bandit)
+  "points_max_at_100": 123, "points_source": "Build.lua acts",   // PoE2: "Build.acts"
+  "ascendancy_points_max": 8, // PoB's constant
+  "ascendancy_points_expected": 8,   // PoE1 only: labs by level from PoB's lab hints (33/55/68/75 → 2/4/6/8); PoE2 null
+  "masteries": [ { "id": 50757, "name": "Evasion Mastery", "effect": 28676,
+                   "stats": ["100% increased Evasion Rating from Equipped Body Armour"] } ],
+  // Cluster jewels: generated nodes (ids >= 65536 or medium-socket ids) are NOT in tree-layout.
+  // view.allocated contains their ids. Draw them like tree nodes: same keys as tree-layout nodes,
+  // `g` is the subgraph id (centre in cluster_groups), `o` an orbit index into tree-layout orbit_radii.
+  "cluster_nodes": [ { "id": 65898, "x": 5055, "y": -7869, "n": "Repeater", "t": "N",
+                       "sd": ["30% increased Projectile Damage", "8% increased Attack and Cast Speed"],
+                       "g": 65888, "o": 3, "socket": 21984, "alloc": true, "path_cost": 2 },   // path_cost when unallocated
+                     { "id": 13170, "t": "J", "jewel": true, "n": "Medium Jewel Socket", "...": "..." },
+                     { "id": 65900, "t": "M", "n": "Nothingness", "o": 0, "...": "..." } ],   // decorative centre
+  "cluster_edges": [ [64583, 65890, 1], [21984, 65888, 0] ],   // [a, b, arc]; arc 1 = same group and orbit
+                                                                // (draw an arc round the group centre)
+  "cluster_groups": { "65888": { "x": 4888, "y": -8159, "socket": 21984, "slot": "Jewel 21984",
+                                 "jewel": "Storm Spiral, Large Cluster Jewel" } },
+  // A cluster_nodes entry with the id of a tree-layout node (medium sockets inside a large cluster)
+  // replaces it. Tree-layout nodes with `proxy: true` are hidden by PoB; draw them only via cluster_nodes.
+  "tree_specs":  { "active": 1, "list": [ { "index": 1, "id": 1, "title": "Default", "class": "Ranger",
+                   "ascendancy": "Deadeye", "points_used": 108, "ascendancy_points_used": 8, "tree_version": "3_30" } ] },
+  "item_sets":   { "active": 2, "list": [ { "index": 1, "id": 1, "title": "Default", "weapon_set": 1 }, { "index": 2, "id": 2, "title": "Swap", "weapon_set": 1 } ] },
+  "skill_sets":  { "active": 1, "list": [ { "index": 1, "id": 1, "title": "Default", "groups": 3 } ] },
+  "config_sets": { "active": 1, "list": [ { "index": 1, "id": 1, "title": "Default" } ] },
+  // `active` and `index` are list positions (use them with use_set/rename_set/delete_set); `id` is PoB's.
+  "weapon_sets": { "active": 1, "passives": true,          // PoE1: { "active": 1|2, "passives": false }
+                   "nodes": { "1": [60230], "2": [15408, 26682, 29432] },   // passives allocated to each set
+                   "points_used": [1, 3], "points_max": 24, "alloc_mode": 0 },
+  "items": [ { "slot": "Weapon 1 Swap", "weapon_set": 2, "active": true, "corrupted": true,   // weapon_set/active on weapon slots
+               "mods": [ { "line": "+10% to Fire Resistance", "kind": "rune", "flags": ["enchant", "implicit", "rune"] },
+                         { "line": "Allocates Hollow Palm Technique", "kind": "enchant", "anoint": true, "crafted": true, "flags": ["crafted", "enchant", "implicit"] },
+                         { "line": "+30% to Cold Resistance", "kind": "desecrated", "flags": ["desecrated"] } ],
+               "...": "..." } ],
+  "skills": [ { "index": 1, "slot": "Weapon 1 Swap", "weapon_set": 2, "slot_enabled": false, "...": "..." } ]
+}
+```
+
+Mod `kind` comes from the line table PoB parsed the line into, refined by PoB's line flags:
+`enchant` (includes anoints, `anoint: true`, and PoE1 `{crafted}` lines inside the implicit count),
+`rune` (PoE2 runes/soul cores), `scourge`, `crucible`, `implicit` / `synthesised` / `eater` / `exarch` /
+`crafted-implicit`, `explicit` / `fractured` / `desecrated` / `mutated` (foulborn) / `crafted` / `custom`.
+`flags` lists every PoB flag on the line; `crafted` and `unsupported` stay as before; `inactive: true`
+marks lines of another unique variant (PoB hides them). PoB has no per-line "corrupted implicit": an
+item-level `corrupted: true` is all it knows.
+
+`pob tree-layout` additions (still static per tree version, cached): mastery nodes carry
+`me: [{ "id", "sd" }]` (their effect choices; an effect is unavailable when another allocated mastery in
+`view.masteries` has it); PoE2 class starts carry `cls: [classIndex, ...]` (one start serves two classes;
+PoE1 keeps a number); `classes[].start_node` for both games; `proxy: true` on cluster proxy nodes.
+
+Read-only CLI equivalents: `pob mastery <node>` (choices with `taken_by`), `pob clusters`, `pob specs`,
+`pob item-sets`, `pob skill-sets`, `pob config-sets`, `pob weapon-set`.
 
 ## Change log
 
@@ -151,6 +227,7 @@ Reality check, Changes, Export**.
   (follow the system) are opt-in from the header and remembered. No external requests in static
   mode except optional Google Fonts with fallbacks.
 - Static mode keeps the controls but queues each edit as a requested change (Export tab, Copy).
-- Mastery nodes can't be allocated yet (the engine can't choose an effect); the page says so.
+- Mastery nodes: clicking one offers its effects (`tree.nodes[].me`, minus effects taken in
+  `view.masteries`) and sends `set_mastery` (or `alloc_nodes` with `effect`).
 - All build text (item names, mods, labels, notes) is treated as untrusted: set via `textContent`
   or escaped.

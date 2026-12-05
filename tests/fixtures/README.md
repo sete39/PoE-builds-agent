@@ -17,5 +17,15 @@ legacy items, Sanctum runner, ...), used as regression evals for the review work
   computes, not a tuned build.
 - `poe2/infernalist-fireball-0.5.xml`: Infernalist level 80 on tree 0_5 (PoB-PoE2 0.23.1),
   Fireball (main), Flame Wall, Raise Zombie, 76 passives, rare gear, capped elemental resists.
-- Not yet covered (feature acceptance tests will add them): a cluster jewel, a mastery choice,
-  PoE2 weapon set 2, multiple tree specs / item sets.
+- `poe1/deadeye-la-cluster-3.30.xml`: the Deadeye above plus Evasion Mastery (50757) with
+  "100% increased Evasion Rating from Equipped Body Armour" (effect 28676), the outer Large Jewel
+  Socket 21984 holding a Large Cluster Jewel (bow damage; Eye to Eye, Repeater, Streamlined; two
+  medium sockets), with Repeater (65898) and the small node before it allocated. Authored with
+  `pob alloc --effect`, `pob add-item --slot "Jewel 21984"` and `pob alloc 65898`.
+- `poe2/infernalist-weaponsets-0.5.xml`: the Infernalist above plus weapon set 2 gear (a Critical
+  Wand in Weapon 1 Swap, a Hallowed Focus with a rune line and a desecrated line in Weapon 2 Swap)
+  and passives per weapon set: 60230 on set 1; 26682, 29432, 15408 on set 2. Saved with set 1
+  active.
+- `poe1/items/large-cluster-bow.txt`, `poe2/items/ws2-*.txt`: the item texts used for the two
+  fixtures above (in-game copy format).
+- Not yet covered: multiple tree specs / item sets saved in a fixture (the smoke test creates them).

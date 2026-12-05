@@ -1,0 +1,10 @@
+Item Class: Wands
+Rarity: Rare
+Ember Twig
+Critical Wand
+--------
+Item Level: 80
+--------
++1 to Level of all Fire Spell Skills
+40% increased Spell Damage
+10% increased Cast Speed
