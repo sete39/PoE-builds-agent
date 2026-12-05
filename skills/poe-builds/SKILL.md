@@ -41,6 +41,7 @@ kills characters, what feels good to play, and what a budget actually buys.
 | Prices, trade searches, meta, popular builds | `workflows/market-and-meta.md` |
 | A question your knowledge may not cover, or may be outdated | `workflows/research.md` |
 | A new patch/league, or knowledge/PoB looks stale | `workflows/patch-sync.md` |
+| To see or tweak the build in a UI, a shareable report, or export to PoB | `workflows/build-ui.md` |
 
 Knowledge (read what the task needs, not everything):
 
@@ -73,7 +74,13 @@ poe-agent pob add-item <file|-> [--slot "Body Armour"]   # in-game item text
 poe-agent pob main-skill <group> | level <n> | class --ascendancy X | unequip <slot>
 poe-agent pob data "<query>" --kind gem|unique|base [--game g] [--full]
 poe-agent pob compare <buildA> <buildB>
-poe-agent pob save [--code] [--out file]
+poe-agent pob save [--code] [--out file]    # export: PoB import code or XML
+poe-agent pob set-gem --group G --gem N [--level L --quality Q --enabled B] | set-group --group G [--enabled B --full-dps B]
+poe-agent pob view | tree-layout | config-options   # full build / tree / config data as JSON
+poe-agent ui [-s name]                       # live PoB-like page on 127.0.0.1 (same session as yours)
+poe-agent pob changes [--since N]            # what the person changed in the UI, and their notes to you
+poe-agent pob findings set <file|->          # show your verdict/findings/upgrades in the UI
+poe-agent pob report --out build.html [--findings f.json]   # self-contained report page
 poe-agent market price "<name>" --game poe1|poe2 [--league L]
 poe-agent market trade-url --game g --name "<unique>" [--max-price N --currency divine]
 poe-agent market leagues --game g
@@ -90,4 +97,6 @@ If a command fails because PoB isn't installed: `poe-agent pob setup --game poe1
 - For changes, give concrete actions: which node, gem, item or craft, expected effect
   (from PoB), cost (from poe.ninja or a trade link), and priority.
 - Say how confident you are and what would change your mind.
-- End anything that produced a build with a PoB code (`pob save --code`) the user can import.
+- End anything that produced a build with a PoB code (`pob save --code`) the user can import,
+  and offer the live UI or a report page (`workflows/build-ui.md`).
+- While the person has the UI open, check `pob changes` before each reply.

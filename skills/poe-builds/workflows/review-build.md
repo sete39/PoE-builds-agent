@@ -81,3 +81,7 @@ Strengths: what is genuinely good.
 Fixes: concrete, prioritised (link to improve-build for budget planning).
 Confidence: high/medium/low, and why (PoB validity, unparsed mods, unknowns).
 ```
+
+Then post the same review as findings JSON for the UI or report (`workflows/build-ui.md`):
+the verdict, confidence, each weak point and inflated assumption as a finding with its
+evidence, and the fixes as `upgrades`.

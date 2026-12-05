@@ -91,3 +91,4 @@ Most players need a path, not just an endgame snapshot:
 - Gem links, tree priorities, gear targets with costs, levelling notes.
 - `poe-agent pob save --code -s draft`: the PoB code to import.
 - Confidence and anything unverified (new patch, unsupported mechanics).
+- Offer the live UI or a report page with your findings posted (`workflows/build-ui.md`).

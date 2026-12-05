@@ -69,4 +69,5 @@ links/corruption, low-listing/low-confidence prices, thin markets.
 ## 5. Deliver
 
 Top 3 actions first. Then the staged plan, the target-diff (if any), and a PoB code with
-the recommended next stage applied (`pob save --code -s trial`).
+the recommended next stage applied (`pob save --code -s trial`). If the person has the UI open,
+post the plan as findings `upgrades` so they can try each step there (`workflows/build-ui.md`).
