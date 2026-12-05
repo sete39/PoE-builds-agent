@@ -402,7 +402,7 @@ function commands.data_supports_for(args)
 	local list = {}
 	for _, g in pairs(D().gems) do
 		local ge = g.grantedEffect
-		if ge and ge.support and not ge.hideFromGemList and not inGroup[g]
+		if ge and ge.support and not ge.hideFromGemList and not inGroup[g] and (args.legacy or not ge.legacy)
 			and calcLib.canGrantedEffectSupportActiveSkill(ge, active) then
 			list[#list + 1] = g
 		end

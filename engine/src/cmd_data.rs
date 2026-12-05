@@ -41,6 +41,9 @@ pub enum Cmd {
         /// Match on the gem's own skill types, ignoring the build's socket group
         #[arg(long = "static")]
         static_match: bool,
+        /// Include legacy (Standard-only) supports
+        #[arg(long)]
+        legacy: bool,
         #[arg(long, value_enum)]
         game: Option<Game>,
     },
@@ -118,11 +121,11 @@ pub fn run(cmd: Cmd, session: &str) -> Result<Value> {
             let levels = levels.as_deref().map(parse_levels).transpose()?;
             call(session, game, "data_gem", json!({ "name": name, "level": level, "quality": quality, "levels": levels, "no_tooltip": no_tooltip }))
         }
-        Cmd::SupportsFor { skill, top, no_rank, static_match, game } => call(
+        Cmd::SupportsFor { skill, top, no_rank, static_match, legacy, game } => call(
             session,
             game,
             "data_supports_for",
-            json!({ "skill": skill, "top": top, "no_rank": no_rank, "static": static_match }),
+            json!({ "skill": skill, "top": top, "no_rank": no_rank, "static": static_match, "legacy": legacy }),
         ),
         Cmd::Unique { name, game } => {
             let mut v = call(session, game, "data_unique", json!({ "name": name }))?;
