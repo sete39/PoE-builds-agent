@@ -149,6 +149,13 @@ local function levelFields(ge, level)
 		end
 	end
 	if #res > 0 then f.cost = res end
+	local reservation = {}
+	for _, r in ipairs({ { "manaReservationFlat", "%g Mana" }, { "manaReservationPercent", "%g%% Mana" },
+		{ "lifeReservationFlat", "%g Life" }, { "lifeReservationPercent", "%g%% Life" },
+		{ "spiritReservationFlat", "%g Spirit" }, { "spiritReservationPercent", "%g%% Spirit" } }) do
+		if lv[r[1]] then reservation[#reservation + 1] = r[2]:format(lv[r[1]]) end
+	end
+	if #reservation > 0 then f[ge.support and "reservation_override" or "reservation"] = table.concat(reservation, ", ") end
 	if lv.attackSpeedMultiplier then f.attack_speed_pct_of_base = lv.attackSpeedMultiplier + 100; f.attackSpeedMultiplier = nil end
 	if lv.baseMultiplier then f.attack_damage_pct_of_base = lv.baseMultiplier * 100; f.baseMultiplier = nil end
 	if lv.manaMultiplier then f.cost_and_reservation_multiplier_pct = lv.manaMultiplier + 100; f.manaMultiplier = nil end
@@ -292,7 +299,7 @@ local function gemVariants(gem)
 	for id, g in pairs(D().gems) do
 		if g ~= gem then
 			local kind
-			if gem.gameId and g.gameId == gem.gameId then kind = "transfigured"
+			if gem.gameId and g.gameId == gem.gameId then kind = (id == gem.gameId) and "base" or "transfigured"
 			elseif g.secondaryGrantedEffectId and g.secondaryGrantedEffectId == gem.grantedEffectId then kind = "vaal"
 			elseif gem.secondaryGrantedEffectId and gem.secondaryGrantedEffectId == g.grantedEffectId and gem.vaalGem then kind = "base"
 			elseif g.grantedEffect and g.grantedEffect.plusVersionOf == gem.grantedEffectId then kind = "awakened"
@@ -328,8 +335,7 @@ function commands.data_gem(args)
 		name = gem.name, id = gem.variantId or gem.grantedEffectId, game = ctx.gameName(),
 		support = ge.support and true or false, gem_type = gem.gemType,
 		tags = sortedKeys(gem.tags), tag_string = gem.tagString, attribute = attr, colour = colour,
-		tier = gem.Tier, legacy = ge.legacy or nil, transfigured = (gem.gameId and gem.variantId and gem.baseTypeName
-			and gem.name ~= gem.baseTypeName:gsub(" Support$", "") and gem.gameId:match(gem.variantId .. "$") == nil) or nil,
+		tier = gem.Tier, legacy = ge.legacy or nil, transfigured = (gem.gameId and gem.id ~= gem.gameId and D().gems[gem.gameId] ~= nil) or nil,
 		natural_max_level = gem.naturalMaxLevel, max_level_in_data = maxLevel(ge),
 		level = level, quality = quality, requirements = gemRequirements(gem, ge, level),
 		weapon_requirements = gem.weaponRequirements,
@@ -643,7 +649,8 @@ function commands.data_mods(args)
 	for _, key in ipairs({ "Explicit", "Delve", "Synthesis", "Scourge", "Eldritch", "Mercenary", "Corrupted", "ItemExclusive" }) do
 		for id in pairs(im[key] or {}) do sourceOf[id] = sourceOf[id] or key end
 	end
-	local filterSource = im.Explicit ~= nil and not args.all_sources
+	-- Only the merged `Item` table mixes sources; jewels, flasks etc. have their own tables.
+	local filterSource = im.Explicit ~= nil and item.affixes == im.Item and not args.all_sources
 	local want = lower(args.type or "all")
 	local search = args.search and lower(args.search)
 	local eligible = {}
