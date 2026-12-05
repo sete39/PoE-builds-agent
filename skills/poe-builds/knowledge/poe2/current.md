@@ -6,7 +6,8 @@ pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release; likely partial f
 last_verified: 2026-12-05
 expires: 2026-12-11
 sources:
-  - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2)
+  - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05 to confirm the 0.5 bullets)
+  - PoB-PoE2 0.23.1 data (CHANGELOG.md release date; TreeData/0_5 ascendancies; Mageblood unique exists) and poe-agent version-check 2026-12-05 (v0.23.1 is the latest tag)
   - https://www.notebookcheck.net/Path-of-Exile-2-Return-of-the-Ancients-brings-forth-complete-endgame-overhaul-and-the-iconic-Mageblood-belt.1291769.0.html (tier 3/4)
   - https://vulkk.com/2026/06/12/path-of-exile-2-update-0-5-2-changes-overview/ (tier 3/4)
   - https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-1-0-whats-new (2026-12-01; tier 4)
@@ -22,14 +23,20 @@ sources:
 
 ## 0.5 "Return of the Ancients" (patch, 2026-05-29), league "Runes of Aldur"
 
-- New defence **Runic Ward**; **Deflect** formula changed; item armour/evasion values up.
-- Broad **ES recharge nerf**.
-- **Leech** limited to one instance per resource with a 40,000 per-hit cap.
-- Weapon **+skill-level** mods reduced.
+[unverified: the patch name and date come from tier 3/4 sources; the notes mirror confirms
+the league name and the bullets below]
+
+- New defence **Runic Ward**; **Deflect** formula changed (150 × (1 − A / (A + 0.12 × D)),
+  cap 95%); armour/evasion from items and modifiers increased at higher levels.
+- Broad **ES recharge nerf** (e.g. small faster-start passives 6%, previously 15%).
+- **Leech** limited to one instance per resource; hits over 40,000 damage count as 40,000.
+- Weapon **+skill-level** mods reduced (e.g. two-hander +melee levels +5 at tier 1, previously +7).
 - New ascendancies: **Martial Artist** (Monk), **Spirit Walker** (Huntress).
 - Atlas rework. **Mageblood added to PoE2**.
 
 ## 0.5.x
+
+[unverified: 0.5.x items are from tier 3/4 sources; not re-checked against official notes]
 
 - 0.5.2 (2026-06-12): reduced monster lethality and boss one-shots; Delirium nerfed.
 - 0.5.4: reportedly no skill or ascendancy balance changes.

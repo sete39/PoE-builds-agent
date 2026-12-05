@@ -28,7 +28,7 @@ note: Intentionally no numeric defence benchmarks. 0.5 changed armour/evasion va
 - Mana sustain; Spirit budget; attribute requirements.
 - Movement speed and dodge-roll dependence (can the build survive if a roll is mistimed?).
 - Honour viability for Trial of the Sekhemas if the build still needs ascendancy points.
-- Endgame death costs (limited attempts, XP loss) [verify current rules].
+- Endgame death costs (limited attempts, XP loss) [unverified: not in PoB data; re-check against the 1.0 notes].
 
 ## When the user asks "is this enough?"
 
