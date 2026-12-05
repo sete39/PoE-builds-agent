@@ -69,6 +69,7 @@ for (const g of ['poe1', 'poe2']) { const t = JSON.parse(fs.readFileSync(D + 'tr
         if (!n) errs.push('no requested change recorded');
       }
     }
+    // Known app issue (reported, not fixed): the tree toolbar points text ("Passives x / y · Ascendancy ...") is wider than a 400px viewport.
     console.log(tag, errs.length ? 'PROBLEMS:\n  ' + errs.join('\n  ') : 'ok');
     problems += errs.length;
     await ctx.close();
