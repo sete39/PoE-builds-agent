@@ -1,0 +1,83 @@
+# Review a build (reality check)
+
+Use for "rate my build", "is this good", "why do I die", "why is my DPS low in game",
+"explain these poe.ninja numbers", or as the last step of create/improve.
+
+Read first: `knowledge/principles/build-evaluation.md` and
+`knowledge/<game>/pob-pitfalls.md`. For deaths: `knowledge/principles/defence-layers.md`.
+
+## 1. Load and check calc validity
+
+```
+poe-agent pob load <code|link|file> -s review
+```
+
+Read `calc_validity`. If the build's tree is older than PoB's latest, or PoB targets an
+older game version than the live one, or items have unparsed lines, **say so up front**:
+those numbers are approximate. For PoE2 right after a major patch, PoB may be wrong for
+whole mechanics. Fall back to qualitative analysis and state your confidence.
+
+## 2. Audit the assumptions
+
+```
+poe-agent pob audit -s review
+```
+
+The audit gives:
+
+- `assumptions`: every non-default config option, each reset alone, with the % change in
+  DPS/EHP/max hits. **Sort by impact.** For each big one decide: realistic for this build
+  and content? (Charges with a generator: yes. Enemy shocked at 50% with no shock source:
+  no. Overlap counts: depends on skill and target size.) See `pob-pitfalls.md`.
+- `flasks`: DPS/defence with all flasks/charms/tinctures off. Report both. Flask uptime on
+  bosses is partial unless the build sustains it (Mageblood, flask-sustain ascendancy).
+- `boss_presets`: DPS against each enemy preset. **Quote Pinnacle (and Uber if relevant)**
+  as the bossing number, not "None".
+- `full_dps_groups` / `full_dps_skills`: check for double counting (same skill twice,
+  weapon swap, Vaal + non-Vaal, skills that can't run together, `count` > reality).
+- `custom_mods`: any text here is unverified power; it must be justified or removed.
+- `unsupported_item_lines`: mods PoB ignores. Decide whether each matters.
+- `pob_warnings`: PoB's own warnings (requirements, points, reservation).
+
+Then build a **realistic profile**: switch off the assumptions you judged unrealistic
+(`poe-agent pob config var=false|0|null ...`), set `enemyIsBoss` to the content target,
+and record `pob stats`. Restore or reload afterwards if you need the original.
+
+## 3. Defences
+
+```
+poe-agent pob stats --fields Life,EnergyShield,Mana,TotalEHP,PhysicalMaximumHitTaken,FireMaximumHitTaken,ColdMaximumHitTaken,LightningMaximumHitTaken,ChaosMaximumHitTaken,FireResist,ColdResist,LightningResist,ChaosResist,BlockChance,SpellBlockChance,SpellSuppressionChance,Armour,Evasion
+poe-agent pob validate
+```
+
+Compare **max hit by damage type with temporary buffs off** against
+`knowledge/<game>/benchmarks.md` for the user's content and SC/HC. Walk the
+single-point-of-failure checklist in `knowledge/principles/defence-layers.md`: ailments,
+stun, chaos, recovery that works on bosses, mana sustain, what map mods brick the build.
+EHP is an average; max hit and layer coverage matter more.
+
+## 4. Playability and cost
+
+Use `knowledge/principles/playability-qol.md`: button count, movement, clear vs single
+target, positioning demands, map mods it can't run, mana/flask babysitting, ramp time.
+Note the expensive or legacy items (`market price`, `knowledge/principles/ladder-data.md`).
+
+## 5. Death diagnosis (if they're dying)
+
+Ask what killed them (PoE2 1.0+ has a death recap; PoE1: what were they fighting, what
+did it look like). Map it to a missing layer: big physical hit → phys max hit/armour;
+DoT/degens → chaos res/recovery; frozen/stunned → ailment/stun avoidance; dying slowly in
+juiced maps → recovery and sustain; random one-shots → max hit and conversion layers.
+
+## 6. Report
+
+```
+Verdict (1–2 lines): what this build is, whether it's good for the user's goal.
+Realistic numbers: bossing DPS (Pinnacle preset, realistic config) and clear notes;
+  max hits and key defences, next to as-authored numbers.
+Inflated assumptions: the top items with their % effect and why they're unrealistic.
+Weak points: ordered by how likely they are to kill you or stall progress.
+Strengths: what is genuinely good.
+Fixes: concrete, prioritised (link to improve-build for budget planning).
+Confidence: high/medium/low, and why (PoB validity, unparsed mods, unknowns).
+```
