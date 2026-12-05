@@ -3,6 +3,7 @@
 mod buildxml;
 mod changelog;
 mod cmd_core;
+mod cmd_data;
 mod daemon;
 mod lua_ext;
 mod luafix;
@@ -349,6 +350,8 @@ enum PobCmd {
     // ---- Feature modules (src/cmd_*.rs): one flatten line each ----
     #[command(flatten)]
     Core(cmd_core::Cmd),
+    #[command(flatten)]
+    GameData(cmd_data::Cmd),
     /// Close the session
     Close,
 }
@@ -676,6 +679,7 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
         PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
         // ---- Feature modules: one arm each ----
         PobCmd::Core(c) => cmd_core::run(c, session),
+        PobCmd::GameData(c) => cmd_data::run(c, session),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }
 }
