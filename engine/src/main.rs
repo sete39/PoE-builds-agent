@@ -1,0 +1,483 @@
+//! poe-agent: engine CLI for the PoE build assistant skill. All output is JSON on stdout.
+
+mod buildxml;
+mod daemon;
+mod luafix;
+mod market;
+mod pob;
+mod pobcode;
+
+use anyhow::{Context, Result, anyhow, bail};
+use clap::{Parser, Subcommand};
+use serde_json::{Map, Value, json};
+
+use pob::Game;
+
+pub const USER_AGENT: &str = concat!("poe-builds-agent/", env!("CARGO_PKG_VERSION"), " (open-source build assistant)");
+
+#[derive(Parser)]
+#[command(name = "poe-agent", version, about = "Path of Exile 1/2 build engine: headless Path of Building, prices, trade links")]
+struct Cli {
+    #[command(subcommand)]
+    cmd: Cmd,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Decode/encode PoB build codes
+    Code {
+        #[command(subcommand)]
+        cmd: CodeCmd,
+    },
+    /// Offline build summary from a PoB code, link, file or XML (no engine needed)
+    Summary { build: String },
+    /// Headless Path of Building
+    Pob {
+        /// Named session (one loaded build per session)
+        #[arg(long, short, global = true, default_value = "default")]
+        session: String,
+        #[command(subcommand)]
+        cmd: PobCmd,
+    },
+    /// Prices (poe.ninja) and trade-site links
+    Market {
+        #[command(subcommand)]
+        cmd: MarketCmd,
+    },
+    /// Compare pinned PoB versions and leagues with what's current
+    VersionCheck,
+    /// Transpile a PoB-dialect Lua file to standard Lua (debugging)
+    Luafix { file: String },
+    /// Background daemon that keeps PoB loaded between calls
+    Daemon {
+        #[command(subcommand)]
+        cmd: DaemonCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum CodeCmd {
+    /// Code, share link or file → XML
+    Decode { build: String },
+    /// XML file (or - for stdin) → code
+    Encode { file: String },
+}
+
+#[derive(Subcommand)]
+enum DaemonCmd {
+    Run {
+        #[arg(long, default_value_t = 1800)]
+        idle_secs: u64,
+    },
+    Status,
+    Stop,
+}
+
+#[derive(Subcommand)]
+enum MarketCmd {
+    /// Leagues known to poe.ninja (current challenge league first)
+    Leagues {
+        #[arg(long, value_enum, default_value = "poe1")]
+        game: Game,
+    },
+    /// Search poe.ninja prices by name
+    Price {
+        query: String,
+        #[arg(long, value_enum, default_value = "poe1")]
+        game: Game,
+        #[arg(long)]
+        league: Option<String>,
+        #[arg(long, default_value_t = 15)]
+        limit: usize,
+    },
+    /// Fetch a documented poe.ninja economy path, e.g. poe1/api/economy/stash/current/item/overview?league=Covens&type=UniqueJewel
+    Raw { path: String },
+    /// Build a trade-site search URL for the user to open
+    TradeUrl {
+        #[arg(long, value_enum, default_value = "poe1")]
+        game: Game,
+        #[arg(long)]
+        league: Option<String>,
+        /// Unique name
+        #[arg(long)]
+        name: Option<String>,
+        /// Base type
+        #[arg(long)]
+        base: Option<String>,
+        #[arg(long)]
+        max_price: Option<f64>,
+        #[arg(long, default_value = "divine")]
+        currency: String,
+        /// Full trade query JSON (overrides the simple flags)
+        #[arg(long)]
+        query: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum PobCmd {
+    /// Clone the pinned Path of Building version and prepare it for headless use
+    Setup {
+        #[arg(long, value_enum)]
+        game: Game,
+        /// Git tag/branch to use instead of the pin
+        #[arg(long = "ref")]
+        git_ref: Option<String>,
+        #[arg(long)]
+        force: bool,
+    },
+    /// Installation status for both games
+    Status,
+    /// Load a build (code, link, file, XML) into the session
+    Load {
+        build: String,
+        /// Defaults to auto-detect from the XML root
+        #[arg(long, value_enum)]
+        game: Option<Game>,
+        #[arg(long)]
+        name: Option<String>,
+    },
+    /// Start an empty build (optionally with class/ascendancy)
+    New {
+        #[arg(long, value_enum)]
+        game: Game,
+        #[arg(long)]
+        class: Option<String>,
+        #[arg(long)]
+        ascendancy: Option<String>,
+    },
+    /// Build overview: class, skills, items, non-default config, calc validity
+    Info,
+    /// Calculated stats (key stats by default)
+    Stats {
+        /// Comma-separated stat names
+        #[arg(long)]
+        fields: Option<String>,
+        #[arg(long)]
+        all: bool,
+    },
+    /// List non-default config, or set values: key=value (true/false/number/string; key=null resets)
+    Config { set: Vec<String> },
+    /// Reality check: per-assumption DPS/EHP effects, flasks, boss presets, Full DPS makeup, unsupported lines
+    Audit,
+    /// Validity check: resists, attributes, reservation, mana sustain, PoB warnings, unsupported lines
+    Validate,
+    /// Choose the main skill group (1-based)
+    MainSkill {
+        group: usize,
+        #[arg(long)]
+        active: Option<usize>,
+    },
+    /// Search passive nodes by name or stat text
+    FindNodes {
+        query: String,
+        #[arg(long, default_value_t = 25)]
+        limit: usize,
+    },
+    /// Allocate nodes (ids or exact names), pathing through the shortest route
+    Alloc { nodes: Vec<String> },
+    /// Deallocate nodes (ids or exact names)
+    Dealloc { nodes: Vec<String> },
+    /// Add an item from in-game item text (file or - for stdin)
+    AddItem {
+        file: String,
+        #[arg(long)]
+        slot: Option<String>,
+    },
+    /// Empty an item slot
+    Unequip { slot: String },
+    /// Add a skill group from text: one "Gem Name 20/20 1" per line (file or -)
+    AddSkill {
+        file: String,
+        #[arg(long)]
+        main: bool,
+    },
+    /// Remove a skill group (1-based)
+    RemoveSkill { group: usize },
+    /// Set class and/or ascendancy
+    Class {
+        #[arg(long)]
+        class: Option<String>,
+        #[arg(long)]
+        ascendancy: Option<String>,
+    },
+    /// Set character level
+    Level { level: u32 },
+    /// Search game data bundled with PoB: uniques, gems, bases
+    Data {
+        query: String,
+        #[arg(long, default_value = "any")]
+        kind: String,
+        #[arg(long, value_enum)]
+        game: Option<Game>,
+        #[arg(long)]
+        full: bool,
+    },
+    /// Export the current build
+    Save {
+        /// Output a PoB code instead of XML
+        #[arg(long)]
+        code: bool,
+        #[arg(long)]
+        out: Option<String>,
+    },
+    /// Compare two builds' key stats (uses temporary sessions)
+    Compare {
+        a: String,
+        b: String,
+        #[arg(long)]
+        fields: Option<String>,
+    },
+    /// Run a Lua snippet inside PoB with `build` in scope (advanced)
+    Lua { code: String },
+    /// List daemon sessions
+    Sessions,
+    /// Close the session
+    Close,
+}
+
+fn main() {
+    let cli = Cli::parse();
+    match run(cli) {
+        Ok(v) => match v {
+            Value::String(s) => println!("{s}"),
+            other => println!("{}", serde_json::to_string_pretty(&other).unwrap()),
+        },
+        Err(e) => {
+            println!("{}", serde_json::to_string_pretty(&json!({ "error": format!("{e:#}") })).unwrap());
+            std::process::exit(1);
+        }
+    }
+}
+
+fn read_input(file: &str) -> Result<String> {
+    if file == "-" {
+        let mut s = String::new();
+        std::io::Read::read_to_string(&mut std::io::stdin(), &mut s)?;
+        Ok(s)
+    } else {
+        std::fs::read_to_string(file).with_context(|| format!("reading {file}"))
+    }
+}
+
+fn detect_game(xml: &str) -> Game {
+    let head: String = xml.chars().take(400).collect();
+    if head.contains("<PathOfBuilding2") { Game::Poe2 } else { Game::Poe1 }
+}
+
+fn parse_value(s: &str) -> Value {
+    match s {
+        "true" => json!(true),
+        "false" => json!(false),
+        "null" => Value::Null,
+        _ => s.parse::<f64>().map(|f| json!(f)).unwrap_or_else(|_| json!(s)),
+    }
+}
+
+fn fields_arg(f: &Option<String>) -> Value {
+    match f {
+        Some(s) => json!({ "fields": s.split(',').map(str::trim).collect::<Vec<_>>() }),
+        None => json!({}),
+    }
+}
+
+/// Note whether PoB's numbers can be trusted for the loaded build.
+fn calc_validity(game: Game, info: &Value) -> Value {
+    let pin = pob::pin(game).ok();
+    let build_tree = info["tree_version"].as_str().unwrap_or("");
+    let latest = info["pob_latest_tree"].as_str().unwrap_or("");
+    let mut notes = Vec::new();
+    if !build_tree.is_empty() && !latest.is_empty() && build_tree != latest {
+        notes.push(format!("build uses tree {build_tree}, PoB's latest is {latest}: an old tree version, numbers may not reflect the current patch"));
+    }
+    let unsupported: usize = info["items"].as_array().map(|a| a.iter().filter_map(|i| i["ignored_lines"].as_u64()).sum::<u64>() as usize).unwrap_or(0);
+    if unsupported > 0 {
+        notes.push(format!("{unsupported} item mod line(s) not understood by PoB; run `pob audit`"));
+    }
+    if let Some(p) = &pin {
+        if let Some(n) = &p.notes {
+            notes.push(format!("pinned PoB targets game version {}: {n}", p.game_version));
+        }
+    }
+    json!({ "pob_targets_game_version": pin.map(|p| p.game_version), "build_tree": build_tree, "pob_latest_tree": latest, "notes": notes,
+        "reminder": "Run `poe-agent version-check` to confirm the live game version matches." })
+}
+
+fn run(cli: Cli) -> Result<Value> {
+    match cli.cmd {
+        Cmd::Code { cmd } => match cmd {
+            CodeCmd::Decode { build } => Ok(Value::String(pobcode::resolve(&build)?)),
+            CodeCmd::Encode { file } => Ok(Value::String(pobcode::encode(&read_input(&file)?)?)),
+        },
+        Cmd::Summary { build } => {
+            let xml = pobcode::resolve(&build)?;
+            pobcode::check_xml(&xml)?;
+            let mut v = buildxml::summarize(&xml)?;
+            v["game"] = json!(detect_game(&xml).as_str());
+            Ok(v)
+        }
+        Cmd::Luafix { file } => Ok(Value::String(luafix::transpile(&read_input(&file)?))),
+        Cmd::Daemon { cmd } => match cmd {
+            DaemonCmd::Run { idle_secs } => {
+                daemon::run(idle_secs)?;
+                Ok(Value::Null)
+            }
+            DaemonCmd::Status => Ok(daemon::status()),
+            DaemonCmd::Stop => daemon::stop(),
+        },
+        Cmd::VersionCheck => version_check(),
+        Cmd::Market { cmd } => market_cmd(cmd),
+        Cmd::Pob { session, cmd } => pob_cmd(&session, cmd),
+    }
+}
+
+fn market_cmd(cmd: MarketCmd) -> Result<Value> {
+    match cmd {
+        MarketCmd::Leagues { game } => market::leagues(game),
+        MarketCmd::Price { query, game, league, limit } => market::price(game, league.as_deref(), &query, limit),
+        MarketCmd::Raw { path } => market::raw(&path),
+        MarketCmd::TradeUrl { game, league, name, base, max_price, currency, query } => {
+            let league = market::resolve_league(game, league.as_deref())?;
+            let q = match query {
+                Some(q) => serde_json::from_str(&q).context("--query must be JSON")?,
+                None => {
+                    if name.is_none() && base.is_none() {
+                        bail!("give --name, --base or --query");
+                    }
+                    market::simple_query(game, name.as_deref(), base.as_deref(), max_price, &currency)
+                }
+            };
+            let url = market::trade_url(game, &league, q.clone())?;
+            Ok(json!({ "url": url, "league": league, "query": q,
+                "note": "Open in a browser. poe-agent does not query the trade API itself." }))
+        }
+    }
+}
+
+fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
+    let call = |cmd: &str, args: Value| daemon::call(session, None, cmd, args);
+    match cmd {
+        PobCmd::Setup { game, git_ref, force } => pob::setup(game, git_ref, force),
+        PobCmd::Status => Ok(json!({ "poe1": pob::status(Game::Poe1), "poe2": pob::status(Game::Poe2), "daemon": daemon::status() })),
+        PobCmd::Load { build, game, name } => {
+            let xml = pobcode::resolve(&build)?;
+            pobcode::check_xml(&xml)?;
+            let game = game.unwrap_or_else(|| detect_game(&xml));
+            let loaded = daemon::call(session, Some(game), "load_xml", json!({ "xml": xml, "name": name }))?;
+            let info = call("info", json!({}))?;
+            Ok(json!({ "loaded": loaded, "game": game.as_str(), "calc_validity": calc_validity(game, &info), "info": info }))
+        }
+        PobCmd::New { game, class, ascendancy } => {
+            daemon::call(session, Some(game), "new_build", json!({ "class": class, "ascendancy": ascendancy }))
+        }
+        PobCmd::Info => {
+            let info = call("info", json!({}))?;
+            let game = info["_game"].as_str().map(Game::parse).transpose()?.unwrap_or(Game::Poe1);
+            Ok(json!({ "calc_validity": calc_validity(game, &info), "info": info }))
+        }
+        PobCmd::Stats { fields, all } => {
+            let mut args = fields_arg(&fields);
+            if all {
+                args["all"] = json!(true);
+            }
+            call("stats", args)
+        }
+        PobCmd::Config { set } => {
+            if set.is_empty() {
+                return call("config_list", json!({}));
+            }
+            let mut values = Map::new();
+            for kv in set {
+                let (k, v) = kv.split_once('=').ok_or_else(|| anyhow!("expected key=value, got {kv}"))?;
+                values.insert(k.to_string(), parse_value(v));
+            }
+            call("set_config", json!({ "values": values }))?;
+            call("stats", json!({}))
+        }
+        PobCmd::Audit => call("audit", json!({})),
+        PobCmd::Validate => call("validate", json!({})),
+        PobCmd::MainSkill { group, active } => call("set_main_skill", json!({ "group_index": group, "active_index": active })),
+        PobCmd::FindNodes { query, limit } => call("find_nodes", json!({ "query": query, "limit": limit })),
+        PobCmd::Alloc { nodes } => call("alloc_nodes", json!({ "nodes": nodes })),
+        PobCmd::Dealloc { nodes } => call("dealloc_nodes", json!({ "nodes": nodes })),
+        PobCmd::AddItem { file, slot } => call("add_item", json!({ "text": read_input(&file)?, "slot": slot })),
+        PobCmd::Unequip { slot } => call("unequip", json!({ "slot": slot })),
+        PobCmd::AddSkill { file, main } => call("add_skill_group", json!({ "text": read_input(&file)?, "main": main })),
+        PobCmd::RemoveSkill { group } => call("remove_skill_group", json!({ "group_index": group })),
+        PobCmd::Class { class, ascendancy } => call("set_class", json!({ "class": class, "ascendancy": ascendancy })),
+        PobCmd::Level { level } => call("set_level", json!({ "level": level })),
+        PobCmd::Data { query, kind, game, full } => {
+            // Data search works without a loaded build; spin up a session for the game if needed.
+            let args = json!({ "query": query, "kind": kind, "full": full });
+            match game {
+                Some(g) => daemon::call(&format!("_data_{}", g.as_str()), Some(g), "search_data", args),
+                None => call("search_data", args),
+            }
+        }
+        PobCmd::Save { code, out } => {
+            let xml = call("save_xml", json!({}))?["xml"].as_str().unwrap_or("").to_string();
+            let text = if code { pobcode::encode(&xml)? } else { xml };
+            match out {
+                Some(path) => {
+                    std::fs::write(&path, &text)?;
+                    Ok(json!({ "written": path, "bytes": text.len() }))
+                }
+                None => Ok(Value::String(text)),
+            }
+        }
+        PobCmd::Compare { a, b, fields } => {
+            let mut res = Map::new();
+            let mut stats = Vec::new();
+            for (label, input) in [("a", &a), ("b", &b)] {
+                let xml = pobcode::resolve(input)?;
+                let game = detect_game(&xml);
+                let s = format!("_cmp_{label}");
+                daemon::call(&s, Some(game), "load_xml", json!({ "xml": xml }))?;
+                stats.push(daemon::call(&s, None, "stats", fields_arg(&fields))?);
+                res.insert(label.into(), buildxml::summarize(&xml).map(|v| json!({ "class": v["className"], "ascendancy": v["ascendClassName"], "level": v["level"] })).unwrap_or(Value::Null));
+            }
+            let mut diff = Map::new();
+            if let (Value::Object(sa), Value::Object(sb)) = (&stats[0], &stats[1]) {
+                for (k, va) in sa {
+                    if k.starts_with('_') {
+                        continue;
+                    }
+                    let vb = sb.get(k).cloned().unwrap_or(Value::Null);
+                    if let (Some(x), Some(y)) = (va.as_f64(), vb.as_f64()) {
+                        if (x - y).abs() > 1e-9 {
+                            let pct = if x.abs() > 1e-9 { ((y - x) / x.abs() * 1000.0).round() / 10.0 } else { 0.0 };
+                            diff.insert(k.clone(), json!({ "a": x, "b": y, "pct": pct }));
+                        }
+                    }
+                }
+            }
+            res.insert("stat_diff".into(), Value::Object(diff));
+            Ok(Value::Object(res))
+        }
+        PobCmd::Lua { code } => call("lua", json!({ "code": code })),
+        PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
+        PobCmd::Close => daemon::call(session, None, "close", json!({})),
+    }
+}
+
+fn version_check() -> Result<Value> {
+    let mut out = Map::new();
+    for game in [Game::Poe1, Game::Poe2] {
+        let pin = pob::pin(game)?;
+        let repo = pin.repo.trim_end_matches(".git").replace("https://github.com/", "");
+        let latest = market::get_json(&format!("https://api.github.com/repos/{repo}/releases/latest"), 3600)
+            .map(|v| json!({ "tag": v["tag_name"], "published": v["published_at"], "url": v["html_url"] }))
+            .unwrap_or_else(|e| json!({ "error": format!("{e:#}") }));
+        let leagues = market::leagues(game).unwrap_or_else(|e| json!({ "error": format!("{e:#}") }));
+        let installed = pob::status(game);
+        let stale = latest["tag"].as_str().is_some_and(|t| t != pin.git_ref);
+        out.insert(
+            game.as_str().into(),
+            json!({ "pinned": { "ref": pin.git_ref, "game_version": pin.game_version, "notes": pin.notes },
+                    "installed": installed["meta"], "latest_release": latest, "pin_is_behind_latest": stale,
+                    "leagues_poe_ninja": leagues }),
+        );
+    }
+    out.insert("advice".into(), json!("If a newer PoB release exists, follow workflows/patch-sync.md. If the game patched but PoB did not, treat PoB numbers as approximate and say so."));
+    Ok(Value::Object(out))
+}

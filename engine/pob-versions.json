@@ -1,0 +1,14 @@
+{
+  "poe1": {
+    "repo": "https://github.com/PathOfBuildingCommunity/PathOfBuilding.git",
+    "ref": "v2.69.0",
+    "game_version": "3.30",
+    "notes": "Covens of Umbra support landed in 2.68.0 (2026-11-17)."
+  },
+  "poe2": {
+    "repo": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git",
+    "ref": "v0.23.1",
+    "game_version": "0.5",
+    "notes": "Last release 2026-07-28. Likely incomplete for 0.5.5; will not support 1.0 (2026-12-11) until a new release."
+  }
+}

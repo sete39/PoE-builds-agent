@@ -26,60 +26,40 @@ end
 package.path = "../runtime/lua/?.lua;../runtime/lua/?/init.lua;" .. package.path
 
 ---------------------------------------------------------------------------
--- Source rewriting: PoB ships a patched LuaJIT that accepts a few syntax
--- extensions. Stock LuaJIT does not, so rewrite the known patterns on load.
+-- Overlay loading: PoB ships a patched LuaJIT with syntax extensions (+=, continue, ?.).
+-- `poe-agent pob setup` transpiles affected files to standard Lua into an overlay
+-- directory (POE_AGENT_OVERLAY, mirroring the PoB checkout root). Load those first.
 ---------------------------------------------------------------------------
-local function rewrite(src)
-	-- `(expr)?.:method()` / `(expr)?:method()`  ->  `(expr):method()`
-	src = src:gsub("%)%?%.:", "):"):gsub("%)%?:", "):")
-	-- Compound assignment on a simple lvalue at statement start:  a.b[c] += x  ->  a.b[c] = a.b[c] + x
-	src = src:gsub("\n(%s*)([%w_%.%[%]\"']+)%s*([%+%-%*/])=%s*([^\n]+)", function(ind, lv, op, rhs)
-		return "\n" .. ind .. lv .. " = " .. lv .. " " .. op .. " (" .. rhs .. ")"
-	end)
-	src = src:gsub("\n(%s*)([%w_%.%[%]\"']+)%s*%.%.=%s*([^\n]+)", function(ind, lv, rhs)
-		return "\n" .. ind .. lv .. " = " .. lv .. " .. (" .. rhs .. ")"
-	end)
-	return src
-end
+local overlay = os.getenv("POE_AGENT_OVERLAY")
 
-local function readFile(path)
-	local f = io.open(path, "rb")
-	if not f then return nil end
-	local s = f:read("*a"); f:close()
-	return s
-end
-
-local function loadPatched(path, mode)
-	local src = readFile(path)
-	if not src then return nil, "cannot open " .. path end
-	if src:sub(1, 3) == "\239\187\191" then src = src:sub(4) end -- BOM
-	if src:sub(1, 1) == "#" then src = "--" .. src end           -- shebang-ish first line
-	local fn, err = loadstring(src, "@" .. path)
-	if not fn then
-		fn, err = loadstring(rewrite(src), "@" .. path)
-	end
-	return fn, err
+local function overlayPath(path)
+	if not overlay or not path then return nil end
+	local rel = path:gsub("^%./", "")
+	if rel:sub(1, 1) == "/" or rel:match("^%a:[/\\]") then return nil end
+	if rel:sub(1, 3) == "../" then rel = rel:sub(4) else rel = "src/" .. rel end
+	local full = overlay .. "/" .. rel
+	local f = io.open(full, "rb")
+	if f then f:close(); return full end
+	return nil
 end
 
 local l_loadfile = loadfile
 loadfile = function(path, ...)
-	if path and path:match("%.lua$") then return loadPatched(path) end
-	return l_loadfile(path, ...)
+	return l_loadfile(overlayPath(path) or path, ...)
 end
 dofile = function(path)
 	local fn, err = loadfile(path)
 	if not fn then error(err, 2) end
 	return fn()
 end
--- Lua-file searcher that uses the patched loader (placed before the default one).
+-- Searcher that prefers overlay copies of modules found on package.path.
 table.insert(package.loaders, 2, function(name)
 	local fname = name:gsub("%.", "/")
 	for pattern in package.path:gmatch("[^;]+") do
 		local path = pattern:gsub("%?", fname)
-		local f = io.open(path, "rb")
-		if f then
-			f:close()
-			local fn, err = loadPatched(path)
+		local ov = overlayPath(path)
+		if ov then
+			local fn, err = l_loadfile(ov)
 			if not fn then error(err) end
 			return fn
 		end
@@ -248,10 +228,43 @@ function commands.load_xml(args)
 	return { loaded = true, main_skill = mainSkillInfo() }
 end
 
+function commands.new_build(args)
+	newBuild()
+	frame()
+	if args and args.class then commands.set_class(args) end
+	return { created = true, class = build.spec.curClassName, ascendancy = build.spec.curAscendClassName,
+		tree_version = build.spec.treeVersion }
+end
+
+function commands.set_class(args)
+	requireBuild()
+	local tree = build.spec.tree
+	local classId = args.class and tree.classNameMap[args.class]
+	if args.class and not classId then
+		local names = {}
+		for name in pairs(tree.classNameMap) do names[#names + 1] = name end
+		error("unknown class '" .. tostring(args.class) .. "'; valid: " .. table.concat(names, ", "))
+	end
+	if classId then build.spec:SelectClass(classId) end
+	if args.ascendancy then
+		local entry = tree.ascendNameMap[args.ascendancy]
+		if not entry or entry.classId ~= build.spec.curClassId then
+			local names = {}
+			for _, a in pairs(build.spec.curClass.classes or {}) do names[#names + 1] = a.name end
+			error("ascendancy '" .. tostring(args.ascendancy) .. "' not valid for " .. tostring(build.spec.curClassName) .. "; valid: " .. table.concat(names, ", "))
+		end
+		build.spec:SelectAscendClass(entry.ascendClassId)
+	end
+	build.spec:BuildAllDependsAndPaths()
+	recalc()
+	return { class = build.spec.curClassName, ascendancy = build.spec.curAscendClassName }
+end
+
 function commands.info()
 	requireBuild()
 	local spec = build.spec
 	return {
+		pob_latest_tree = latestTreeVersion,
 		class = spec and spec.curClassName, ascendancy = spec and spec.curAscendClassName,
 		level = build.characterLevel, target_version = build.targetVersion,
 		tree_version = spec and spec.treeVersion,
@@ -315,6 +328,336 @@ function commands.lua(args)
 		return tostring(r)
 	end
 	return r
+end
+
+---------------------------------------------------------------------------
+-- Build editing primitives (used by create/improve workflows)
+---------------------------------------------------------------------------
+local function findNodes(query, limit)
+	local res, q = {}, query:lower()
+	for id, node in pairs(build.spec.nodes) do
+		local name = node.dn or node.name
+		local hit = name and name:lower():find(q, 1, true)
+		if not hit and node.sd then
+			for _, line in ipairs(node.sd) do
+				if line:lower():find(q, 1, true) then hit = true; break end
+			end
+		end
+		if hit and not node.isProxy then
+			res[#res + 1] = { id = id, name = name, type = node.type, allocated = node.alloc and true or false,
+				path_cost = node.pathDist, ascendancy = node.ascendancyName, stats = node.sd }
+		end
+	end
+	table.sort(res, function(a, b)
+		local ta = (a.type == "Keystone" and 0) or (a.type == "Notable" and 1) or 2
+		local tb = (b.type == "Keystone" and 0) or (b.type == "Notable" and 1) or 2
+		if ta ~= tb then return ta < tb end
+		return (a.path_cost or 999) < (b.path_cost or 999)
+	end)
+	while #res > (limit or 25) do table.remove(res) end
+	return res
+end
+
+local function resolveNode(ref)
+	local id = tonumber(ref)
+	if id and build.spec.nodes[id] then return build.spec.nodes[id] end
+	local q = tostring(ref):lower()
+	local best
+	for _, node in pairs(build.spec.nodes) do
+		local name = (node.dn or node.name or ""):lower()
+		if name == q and not node.isProxy then
+			if not best or (node.pathDist or 999) < (best.pathDist or 999) then best = node end
+		end
+	end
+	return best
+end
+
+function commands.find_nodes(args)
+	requireBuild()
+	return findNodes(assert(args.query, "args.query required"), args.limit)
+end
+
+function commands.alloc_nodes(args)
+	requireBuild()
+	local done, failed = {}, {}
+	for _, ref in ipairs(args.nodes or {}) do
+		local node = resolveNode(ref)
+		if node and node.path then
+			build.spec:AllocNode(node)
+			build.spec:BuildAllDependsAndPaths()
+			done[#done + 1] = { id = node.id, name = node.dn }
+		else
+			failed[#failed + 1] = { ref = ref, reason = node and "no path from allocated tree" or "not found" }
+		end
+	end
+	build.spec:AddUndoState()
+	recalc()
+	local used = build.spec:CountAllocNodes()
+	return { allocated = done, failed = failed, points_used = used }
+end
+
+function commands.dealloc_nodes(args)
+	requireBuild()
+	local done, failed = {}, {}
+	for _, ref in ipairs(args.nodes or {}) do
+		local node = resolveNode(ref)
+		if node and node.alloc then
+			build.spec:DeallocNode(node)
+			build.spec:BuildAllDependsAndPaths()
+			done[#done + 1] = { id = node.id, name = node.dn }
+		else
+			failed[#failed + 1] = { ref = ref, reason = node and "not allocated" or "not found" }
+		end
+	end
+	recalc()
+	return { deallocated = done, failed = failed, points_used = (build.spec:CountAllocNodes()) }
+end
+
+function commands.add_item(args)
+	requireBuild()
+	local item = new("Item", assert(args.text, "args.text (item text as copied in game) required"))
+	if not item.base then error("PoB could not parse the item base") end
+	item:NormaliseQuality()
+	build.itemsTab:AddItem(item, args.slot ~= nil)
+	if args.slot then
+		local slot = build.itemsTab.slots[args.slot]
+		if not slot then error("unknown slot: " .. tostring(args.slot)) end
+		slot:SetSelItemId(item.id)
+	end
+	build.itemsTab:PopulateSlots()
+	build.itemsTab:AddUndoState()
+	recalc()
+	local unsupported = {}
+	for k, v in pairs(item) do
+		if type(k) == "string" and k:match("ModLines$") and type(v) == "table" then
+			for _, l in ipairs(v) do if l.extra then unsupported[#unsupported + 1] = l.line end end
+		end
+	end
+	return { id = item.id, name = item.name, slot = args.slot, unsupported_lines = unsupported }
+end
+
+function commands.unequip(args)
+	requireBuild()
+	local slot = build.itemsTab.slots[assert(args.slot, "args.slot required")]
+	if not slot then error("unknown slot: " .. tostring(args.slot)) end
+	slot:SetSelItemId(0)
+	build.itemsTab:PopulateSlots()
+	recalc()
+	return { unequipped = args.slot }
+end
+
+function commands.add_skill_group(args)
+	requireBuild()
+	-- text format, one gem per line: "Gem Name 20/20 1" (level/quality count); optional "Slot: X", "Label: Y"
+	local before = #build.skillsTab.socketGroupList
+	build.skillsTab:PasteSocketGroup(assert(args.text, "args.text required"))
+	if #build.skillsTab.socketGroupList == before then error("no gems parsed; format is 'Gem Name 20/20 1' per line") end
+	local idx = #build.skillsTab.socketGroupList
+	build.skillsTab:ProcessSocketGroup(build.skillsTab.socketGroupList[idx])
+	if args.main then build.mainSocketGroup = idx end
+	recalc()
+	return { group_index = idx, groups = socketGroups() }
+end
+
+function commands.remove_skill_group(args)
+	requireBuild()
+	local idx = tonumber(args.group_index)
+	assert(idx and build.skillsTab.socketGroupList[idx], "valid group_index required")
+	table.remove(build.skillsTab.socketGroupList, idx)
+	if build.mainSocketGroup >= idx then build.mainSocketGroup = math.max(1, build.mainSocketGroup - 1) end
+	recalc()
+	return { groups = socketGroups() }
+end
+
+function commands.set_level(args)
+	requireBuild()
+	build.characterLevel = assert(tonumber(args.level), "args.level required")
+	build.characterLevelAutoMode = false
+	build.configTab:BuildModList()
+	recalc()
+	return { level = build.characterLevel }
+end
+
+function commands.search_data(args)
+	local q = assert(args.query, "args.query required"):lower()
+	local kind = args.kind or "any"
+	local res, limit = {}, args.limit or 20
+	local function add(entry) if #res < limit then res[#res + 1] = entry end end
+	if kind == "any" or kind == "unique" then
+		for name, item in pairs(main.uniqueDB.list) do
+			if name:lower():find(q, 1, true) then
+				add({ kind = "unique", name = name, base = item.baseName, raw = args.full and item.raw or nil })
+			end
+		end
+	end
+	if kind == "any" or kind == "gem" then
+		for _, gem in pairs(((build and build.data) or data).gems or {}) do
+			if gem.name and gem.name:lower():find(q, 1, true) then
+				add({ kind = "gem", name = gem.name, tags = gem.tagString, req_level = gem.reqLevel,
+					description = args.full and gem.grantedEffect and gem.grantedEffect.description or nil })
+			end
+		end
+	end
+	if kind == "any" or kind == "base" then
+		for name, base in pairs(((build and build.data) or data).itemBases or {}) do
+			if name:lower():find(q, 1, true) then add({ kind = "base", name = name, type = base.type, req = base.req }) end
+		end
+	end
+	return res
+end
+
+---------------------------------------------------------------------------
+-- Reality check: audit, validate
+---------------------------------------------------------------------------
+local AUDIT_KEYS = { "FullDPS", "CombinedDPS", "TotalDPS", "TotalDotDPS", "TotalEHP", "Life", "EnergyShield",
+	"PhysicalMaximumHitTaken", "FireMaximumHitTaken", "ColdMaximumHitTaken", "LightningMaximumHitTaken",
+	"ChaosMaximumHitTaken" }
+
+local function snap()
+	local out, res = build.calcsTab.mainOutput, {}
+	for _, k in ipairs(AUDIT_KEYS) do
+		local v = out[k]
+		if type(v) == "number" and v == v and v ~= math.huge then res[k] = v end
+	end
+	if out.Minion then res.MinionDPS = out.Minion.CombinedDPS or out.Minion.TotalDPS end
+	return res
+end
+
+local function delta(base, now)
+	local d = {}
+	for k, v in pairs(base) do
+		local n = now[k]
+		if n and v ~= 0 and math.abs(n - v) / math.abs(v) > 0.005 then
+			d[k] = { from = v, to = n, pct = math.floor((n - v) / math.abs(v) * 1000 + 0.5) / 10 }
+		end
+	end
+	return d
+end
+
+local function unsupportedLines()
+	local res = {}
+	for _, it in ipairs(equippedItems()) do
+		local item = build.itemsTab.items[it.id]
+		for k, v in pairs(item) do
+			if type(k) == "string" and k:match("ModLines$") and type(v) == "table" then
+				for _, l in ipairs(v) do
+					if l.extra then res[#res + 1] = { slot = it.slot, item = it.name, line = l.line } end
+				end
+			end
+		end
+	end
+	return res
+end
+
+function commands.audit(args)
+	requireBuild()
+	local base = snap()
+	local entries = {}
+	local cfg = build.configTab
+	-- 1. Every non-default config option: reset it alone and measure.
+	for _, c in ipairs(configList()) do
+		cfg.input[c.var] = c.default
+		cfg:BuildModList(); recalc()
+		entries[#entries + 1] = { kind = "config", var = c.var, label = c.label, value = c.value,
+			effect_when_reset = delta(base, snap()) }
+		cfg.input[c.var] = c.value
+	end
+	cfg:BuildModList(); recalc()
+	-- 2. Active flasks (and tinctures / charms where present).
+	local flaskSlots = {}
+	for name, slot in pairs(build.itemsTab.slots) do
+		if (name:match("^Flask") or name:match("^Charm") or name:match("^Tincture")) and slot.active and slot.selItemId ~= 0 then
+			flaskSlots[#flaskSlots + 1] = name
+		end
+	end
+	table.sort(flaskSlots)
+	if #flaskSlots > 0 then
+		local function setActive(state)
+			for _, name in ipairs(flaskSlots) do
+				local slot = build.itemsTab.slots[name]
+				slot.active = state
+				if build.itemsTab.activeItemSet[name] then build.itemsTab.activeItemSet[name].active = state end
+			end
+		end
+		setActive(false); recalc()
+		entries[#entries + 1] = { kind = "flasks", slots = flaskSlots, effect_when_reset = delta(base, snap()) }
+		setActive(true); recalc()
+	end
+	-- 3. Boss presets (realistic targets).
+	local bossOpt
+	for _, opt in ipairs(cfg.varList or {}) do if opt.var == "enemyIsBoss" then bossOpt = opt end end
+	local bosses = {}
+	if bossOpt and bossOpt.list then
+		local orig = cfg.input.enemyIsBoss
+		for _, item in ipairs(bossOpt.list) do
+			cfg.input.enemyIsBoss = item.val
+			cfg:BuildModList(); recalc()
+			local s = snap()
+			bosses[#bosses + 1] = { value = item.val, label = cleanText(item.label),
+				FullDPS = s.FullDPS, CombinedDPS = s.CombinedDPS, TotalDPS = s.TotalDPS }
+		end
+		cfg.input.enemyIsBoss = orig
+		cfg:BuildModList(); recalc()
+	end
+	-- 4. Full DPS composition.
+	local fullDps = {}
+	for i, sg in ipairs(build.skillsTab.socketGroupList or {}) do
+		if sg.includeInFullDPS then
+			local count = 1
+			for _, g in ipairs(sg.gemList or {}) do if (g.count or 1) > count then count = g.count end end
+			fullDps[#fullDps + 1] = { index = i, label = sg.label, slot = sg.slot, count = count }
+		end
+	end
+	local out = build.calcsTab.mainOutput
+	local fullDpsSkills = {}
+	for _, sk in ipairs(out.SkillDPS or {}) do
+		fullDpsSkills[#fullDpsSkills + 1] = { name = sk.name, dps = sk.dps, count = sk.count, source = sk.source }
+	end
+	return {
+		baseline = base,
+		assumptions = entries,
+		boss_presets = bosses,
+		full_dps_groups = fullDps,
+		full_dps_skills = fullDpsSkills,
+		custom_mods = cfg.input.customMods,
+		unsupported_item_lines = unsupportedLines(),
+		pob_warnings = commands.warnings(),
+	}
+end
+
+function commands.warnings()
+	requireBuild()
+	local res = {}
+	local w = build.controls and build.controls.warnings and build.controls.warnings.lines
+	for _, l in ipairs(w or {}) do res[#res + 1] = cleanText(l) end
+	return res
+end
+
+function commands.validate()
+	requireBuild()
+	local o = build.calcsTab.mainOutput
+	local issues = {}
+	local function add(sev, msg) issues[#issues + 1] = { severity = sev, message = msg } end
+	for _, el in ipairs({ "Fire", "Cold", "Lightning" }) do
+		local r, max = o[el .. "Resist"], o[el .. "ResistMax"] or 75
+		if r and r < max then add("high", string.format("%s resistance %d%% below its max %d%%", el, r, max)) end
+	end
+	if o.ChaosResist and o.ChaosResist < 0 then add("medium", string.format("Chaos resistance is negative (%d%%)", o.ChaosResist)) end
+	for _, a in ipairs({ "Str", "Dex", "Int" }) do
+		if o["Req" .. a] and o[a] and o[a] < o["Req" .. a] then
+			add("high", string.format("%s %d below requirement %d", a, o[a], o["Req" .. a]))
+		end
+	end
+	if o.ManaUnreserved and o.ManaUnreserved < 0 then add("high", "Mana reservation exceeds mana") end
+	if o.LifeUnreserved and o.LifeUnreserved < 1 then add("high", "Life fully reserved") end
+	if o.SpiritUnreserved and o.SpiritUnreserved < 0 then add("high", "Spirit reservation exceeds Spirit") end
+	if o.NetManaRegen and o.ManaPerSecondCost and o.ManaPerSecondCost > 0 and o.NetManaRegen < 0 then
+		add("medium", string.format("Mana not sustained while using main skill (net %.1f/s)", o.NetManaRegen))
+	end
+	local used, ascUsed = build.spec:CountAllocNodes()
+	for _, w in ipairs(commands.warnings()) do add("pob", w) end
+	for _, u in ipairs(unsupportedLines()) do add("unsupported", u.slot .. ": " .. u.line) end
+	return { issues = issues, points_used = used, ascendancy_points_used = ascUsed, level = build.characterLevel }
 end
 
 ---------------------------------------------------------------------------
