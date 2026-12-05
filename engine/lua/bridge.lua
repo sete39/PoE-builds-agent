@@ -190,17 +190,23 @@ local function equippedItems()
 end
 
 -- Config options that are set to something other than their default, with labels.
+local function configVarList()
+	return package.loaded["Modules.ConfigOptions"] or require("Modules.ConfigOptions")
+end
+
 local function configList()
 	local cfg = build.configTab
-	local res = {}
-	for _, opt in ipairs(cfg.varList or {}) do
+	local res, section, seen = {}, nil, {}
+	for _, opt in ipairs(configVarList()) do
+		if opt.section then section = opt.section end
 		local var = opt.var
-		if var and cfg.input[var] ~= nil then
+		if var and not seen[var] and cfg.input[var] ~= nil then
+			seen[var] = true
 			local v = cfg.input[var]
 			local default = cfg:GetDefaultState(var, type(v))
 			if v ~= default then
 				res[#res + 1] = { var = var, value = v, default = default, label = cleanText(opt.label),
-					section = opt.section, type = opt.type }
+					section = section, type = opt.type }
 			end
 		end
 	end
@@ -524,7 +530,7 @@ local function snap()
 end
 
 local function delta(base, now)
-	local d = {}
+	local d = setmetatable({}, { __jsontype = "object" })
 	for k, v in pairs(base) do
 		local n = now[k]
 		if n and v ~= 0 and math.abs(n - v) / math.abs(v) > 0.005 then
@@ -585,7 +591,7 @@ function commands.audit(args)
 	end
 	-- 3. Boss presets (realistic targets).
 	local bossOpt
-	for _, opt in ipairs(cfg.varList or {}) do if opt.var == "enemyIsBoss" then bossOpt = opt end end
+	for _, opt in ipairs(configVarList()) do if opt.var == "enemyIsBoss" then bossOpt = opt end end
 	local bosses = {}
 	if bossOpt and bossOpt.list then
 		local orig = cfg.input.enemyIsBoss
