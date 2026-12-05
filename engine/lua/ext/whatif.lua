@@ -76,9 +76,27 @@ local function restoredProof(run, base, xmlBefore)
 	}
 end
 
+-- MAIN-mode output has a few extra fields (FullDPS = 0 without Full DPS groups, flask/spec
+-- bookkeeping); every stat both passes produce must be identical.
+local function commonEqual(a, b)
+	for k, v in pairs(a) do if b[k] ~= nil and b[k] ~= v then return false end end
+	return true
+end
+
+local function slotOrError(itemsTab, name)
+	local slot = itemsTab.slots[name]
+	if slot then return slot end
+	local names = {}
+	for n, sl in pairs(itemsTab.slots) do
+		if not n:find("Abyssal") and (not sl.nodeId or sl.selItemId ~= 0) then names[#names + 1] = n end
+	end
+	table.sort(names)
+	error("unknown slot '" .. tostring(name) .. "'; valid: " .. table.concat(names, ", "), 0)
+end
+
 local function result(run, base, out, extra)
 	local r = { before = pick(base), after = pick(out), full_dps_used = finite(base.FullDPS) and base.FullDPS > 0 or false,
-		base_matches_main = sameStats(pick(base), pick(B().calcsTab.mainOutput)) }
+		base_matches_main = commonEqual(pick(base), pick(B().calcsTab.mainOutput)) }
 	for k, v in pairs(extra or {}) do r[k] = v end
 	return r
 end
@@ -92,7 +110,10 @@ end
 
 -- PoB-PoE2's AllocNode switches attribute nodes on the path to spec.attributeIndex (Strength
 -- by default). Evaluate the same choice with a switched copy instead of touching spec.hashOverrides.
+local attrCache = setmetatable({}, { __mode = "k" })
 local function asAllocated(spec, node)
+	local cached = attrCache[node]
+	if cached and cached.spec == spec and cached.index == (spec.attributeIndex or 1) then return cached.copy end
 	if not node.isAttribute or not spec.SwitchAttributeNode or type(copyTableSafe) ~= "function" then return node end
 	if spec.hashOverrides and spec.hashOverrides[node.id] then return node end
 	local treeNode = spec.tree.nodes[node.id]
@@ -102,6 +123,7 @@ local function asAllocated(spec, node)
 	if not opt then return node end
 	spec:ReplaceNode(copy, opt)
 	spec.tree:ProcessStats(copy)
+	attrCache[node] = { spec = spec, index = spec.attributeIndex or 1, copy = copy }
 	return copy
 end
 
@@ -230,7 +252,7 @@ function C.whatif_item(args)
 	item:NormaliseQuality()
 	local slotName = args.slot
 	if slotName then
-		if not itemsTab.slots[slotName] then error("unknown slot: " .. tostring(slotName)) end
+		slotOrError(itemsTab, slotName)
 	else
 		for _, name in ipairs(SLOT_ORDER) do
 			if itemsTab.slots[name] and itemsTab:IsItemValidForSlot(item, name) then slotName = name; break end
@@ -412,8 +434,7 @@ function C.whatif_trade_weights(args)
 	local run, base = calculator()
 	local build = B()
 	local itemsTab = build.itemsTab
-	local slot = itemsTab.slots[assert(args.slot, "args.slot required")]
-	if not slot then error("unknown slot: " .. tostring(args.slot)) end
+	local slot = slotOrError(itemsTab, assert(args.slot, "args.slot required"))
 	-- PoB only downloads trade stats when Data/QueryMods.lua is missing; refuse instead.
 	local f = io.open("Data/QueryMods.lua", "r")
 	if not f then error("PoB's bundled Data/QueryMods.lua is missing; refusing to fetch trade stats from the network") end

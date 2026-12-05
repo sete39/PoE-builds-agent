@@ -168,6 +168,11 @@ pub fn run(cmd: Cmd, session: &str) -> Result<Value> {
                 w.truncate(show);
                 res["weights_total"] = json!(total);
             }
+            let inner = res["query"].get("query").unwrap_or(&res["query"]).clone();
+            let in_url: Vec<String> = inner["stats"][0]["filters"].as_array().into_iter().flatten()
+                .filter_map(|f| f["id"].as_str().map(String::from)).collect();
+            res["url_weight_filters"] = json!(in_url.len());
+            res["url_min_weight"] = inner["stats"][0]["value"]["min"].clone();
             res["url"] = json!(url);
             res["league"] = json!(league);
             res["network"] = json!("none: the URL is built locally from PoB's bundled data; the trade site was not contacted");
@@ -199,7 +204,7 @@ fn strip_meta(v: &mut Value) {
 /// Run a read-only bridge command and prove the session's stats did not change.
 fn guarded(session: &str, cmd: &str, args: Value) -> Result<Value> {
     let before = all_stats(session)?;
-    let mut res = daemon::call(session, None, cmd, args)?;
+    let mut res = daemon::call(session, None, cmd, args).map_err(|e| anyhow!(clean_error(&format!("{e:#}"))))?;
     strip_meta(&mut res);
     let after = all_stats(session)?;
     let unchanged = before == after;
@@ -247,6 +252,11 @@ fn what_if(session: &str, cmd: WhatIfCmd) -> Result<Value> {
     res["delta"] = stat_delta(&res["before"], &res["after"]);
     if verify {
         res["verification"] = match real_cmd {
+            // equip in the slot the what-if picked (add_item without a slot only adds to the list)
+            Some(("add_item", mut args)) => {
+                args["slot"] = res["slot"].clone();
+                verify_real(session, "add_item", args, &res["before"], &res["after"])?
+            }
             Some((cmd, args)) => verify_real(session, cmd, args, &res["before"], &res["after"])?,
             None => json!({ "skipped": "no real command to compare with (set_gem cannot swap gems)" }),
         };
@@ -441,6 +451,15 @@ pub fn rank(base: &Value, cands: &[Value], metric: Metric, sort: Sort, full: boo
 // Pure helpers (unit-tested)
 // ---------------------------------------------------------------------------
 
+/// Bridge errors carry a Lua traceback and a `file:line:` prefix; keep the message.
+pub fn clean_error(e: &str) -> String {
+    let msg = e.split("\nstack traceback:").next().unwrap_or(e);
+    match msg.find("whatif.lua:") {
+        Some(i) => msg[i..].splitn(3, ':').nth(2).unwrap_or(msg).trim().to_string(),
+        None => msg.trim().to_string(),
+    }
+}
+
 /// `{ stat: { before, after, change, pct } }` for every stat that changed (float noise ignored).
 pub fn stat_delta(before: &Value, after: &Value) -> Value {
     let mut out = Map::new();
@@ -572,6 +591,13 @@ mod tests {
         assert_eq!(ok["match"], json!(true));
         let bad = compare_deltas(&pb, &json!({ "Life": 150.0 }), &json!({ "Life": 100.0 }), &json!({ "Life": 140.0 }));
         assert_eq!(bad["match"], json!(false));
+    }
+
+    #[test]
+    fn errors_lose_traceback() {
+        let e = "...home/ext/whatif.lua:217: nothing to deallocate\nstack traceback:\n\t[C]: in function 'error'";
+        assert_eq!(clean_error(e), "nothing to deallocate");
+        assert_eq!(clean_error("no build loaded"), "no build loaded");
     }
 
     #[test]
