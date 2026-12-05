@@ -2,6 +2,8 @@
 scope: both games
 lifetime: durable (principles); prices are always live data
 last_verified: 2026-12-05
+sources:
+  - PoB 2.69.0 data (pantheon config options) and poe.ninja economy API via poe-agent market price (Mageblood flask-count and Foulborn variants, 2026-12-05); game-specific lines only
 ---
 
 # Budget and progression
