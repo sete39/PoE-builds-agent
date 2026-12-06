@@ -2,7 +2,7 @@
 game: poe2
 game_version: "0.5"
 last_verified: 2026-12-05
-sections_checked_2026-12-06: "Skill gems bullet, Damage multi-hit bullet, Numbers as PoB-PoE2 0.23.1 calculates them"
+sections_checked_2026-12-06: "Skill gems bullet, Damage multi-hit bullet, Mechanics confirmed on poe2db, Numbers as PoB-PoE2 0.23.1 calculates them"
 expires: 2026-12-11 (1.0 reworks the tree, supports, several ascendancies and defences); needs a full 1.0 pass
 sources:
   - Expert knowledge of PoE2 design (stable concepts)
@@ -10,6 +10,7 @@ sources:
   - PoB-PoE2 0.23.1 data (TreeData/0_5 classes and ascendancies; Modules/ConfigOptions.lua resistance penalty; Modules/CalcSetup.lua; Modules/CalcDefence.lua hit/deflect/armour functions; Modules/Data.lua data.misc; Data/Misc.lua constants), re-checked 2026-12-06
   - https://www.pathofexile.com/forum/view-thread/3826682 (official 0.3.0 notes; support gem copy rule removed; quotes re-fetched 2026-12-06; no later reversal found in the sources read)
   - https://www.pathofexile.com/forum/view-thread/3932540 (official 0.5.0 notes thread; Runic Ward text re-fetched 2026-12-06; deflect and leech figures from the poe2db 0.5.0 mirror and PoB code)
+  - poe2db.tw /us/Monster_Power, /us/Cast_on_Critical, /us/Fully_Broken_Armour, /us/Crushing_Blows (tier 2), re-fetched 2026-12-06
   - poe2db.tw /us/Projectile, /us/Chain, /us/Fork, /us/Ignite, /us/Bleeding, /us/Poison, /us/Exposure, /us/Accuracy, /us/Deflect, /us/Runic_Ward (tier 2), quotes re-fetched and checked 2026-12-06
 ---
 
@@ -70,6 +71,25 @@ After 1.0 launches, verify each section against the 1.0 notes before relying on 
 - Multi-hit: "only one Projectile in the group can hit each target unless otherwise
   specified" (poe2db, 0.5). See `knowledge/principles/hit-counts.md` for the exceptions and
   the skills whose hit limits PoB-PoE2 does not calculate.
+
+## Mechanics confirmed on poe2db (0.5; quotes re-fetched 2026-12-06)
+
+- **Monster Power** drives many effects: "Normal: 1", "Magic: 2", "Rare: 5", "Unique monsters
+  always have 20 Power." Glory: "actions taken against enemies will generate Glory equal to the
+  monster's Power". Flask and charm charges and warcries also scale with Power. So on-hit/on-kill
+  engines behave very differently against a single boss (20) than against packs.
+- **Meta gems and Energy**: Cast on Critical "Gains 1 Energy per Power of enemies you Critically
+  Hit with Skills", "modified by the percentage of the enemy's Ailment Threshold the Critical Hit
+  will deal", and "Triggers all Socketed Spells and loses all Energy on reaching maximum Energy".
+  Trigger rate therefore depends on enemy Power and on hit size relative to the enemy's ailment
+  threshold, which PoB's trigger-rate maths may not reflect; check the trigger rate PoB assumes.
+- **Fully Broken Armour**: "Debuff negates all Armour, and causes increased Physical damage taken
+  from Hits except on players." **Crushing Blows**: "Crushing Blows cause a Heavy Stun on enemies
+  that are Primed for Stun."
+- **Charges** are mostly a resource spent by skills, not a passive bonus (forum explanation,
+  tier 4: "They all just get used as a resource to spend on skills"; poe2db Spell Totem:
+  "Consume any combination of 3 Power and/or Endurance Charges to raise a Totem"). A build that
+  "uses" charges needs a generator and a consumer; check both.
 
 ## Numbers as PoB-PoE2 0.23.1 calculates them (0.5)
 
