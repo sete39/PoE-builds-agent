@@ -29,6 +29,10 @@ kills characters, what feels good to play, and what a budget actually buys.
 6. **Respect the data rules** (`knowledge/principles/data-access.md`): poe.ninja
    economy API only; poe.ninja build pages and the trade site at human pace via a browser
    only when needed; generate trade links instead of querying the trade API.
+7. **A build you make is complete and compared before you deliver it**
+   (`workflows/create-build.md`): a reference build (or "no reference found"), every gear slot
+   filled at the budget, realistic numbers compared with `benchmarks.md`, no setup that only
+   works in PoB, and every unverified claim labelled.
 
 ## Route the request
 
