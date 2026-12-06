@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
+Status as of 2026-12-06. Items marked (A) came from the expert advisor review.
 
 ## Done
 
@@ -21,7 +21,19 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
   recalculation, a change log the agent reads (`pob changes`), notes for the agent, undo, agent
   findings in the page (`pob findings set`), and a self-contained static report. Export to
   PoB verified lossless on the fixtures (stats, gems, items, tree, gem/group edits).
-- Gem editing (`pob set-gem`, `pob set-group`).
+- Gem editing (`pob set-gem`, `pob set-group`; `set-gem --name` swaps a gem).
+- Quality checks: `pob validate` flags trigger links that can't fire (Cast when Damage Taken
+  level limit, unsupported skill types such as warcries) and mana/life cost above regen + leech;
+  `pob underbuilt` (also in `audit`) flags empty slots and jewel sockets, no flasks, no anoint,
+  and reports weapon DPS/APS/crit.
+- Node power and what-if: `pob power` (gain per point for unallocated nodes), `pob what-if
+  item|alloc|dealloc|gem|config` (read-only deltas), `pob trade-query` (PoB-weighted trade URL,
+  built locally).
+- Game data: `pob gem`, `pob supports-for`, `pob unique`, `pob mods`, `pob ascendancy`.
+- Build state: PoE1 masteries, cluster jewels, tree/item/skill/config sets, PoE2 weapon sets.
+- Skill: create-build requires a reference (or says none was found), complete gear
+  (`knowledge/<game>/gear.md`), validation without PoB-only effects, a benchmark gate and staged
+  delivery; item-text format guide.
 - Skill: router, 8 workflows, shared principles, per-game knowledge with version headers;
   PoE2 benchmarks intentionally structural until 1.0 (A).
 
@@ -31,13 +43,14 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
    (custom-mod DPS, 50% shock ticked, Full DPS double count, zero chaos res, magic-find swap,
    Sanctum runner, legacy item, boss-swap gear). A script runs the review workflow and
    checks the findings. Rerun on every PoB pin bump and knowledge change.
+   Add create-build replays (e.g. "Spectral Throw level 90, SC trade, mid budget") that check
+   the delivery against the benchmark gate, and user example builds to ground `benchmarks.md`.
 2. **Named config profiles (A)**: `pob profile mapping|pinnacle|uber|burst` that apply
    realistic settings per game in one call, with the as-authored vs profile diff.
 3. **`pob defence` (A)**: max hit per type with flasks/guard/charges off, recovery per second
    by source, ailment and stun coverage summary.
-4. **Node power / suggestions**: expose PoB's node-power calculation to rank tree nodes by
-   DPS/EHP per point; tree optimisation (wahid/pob-mcp's integer-programming approach is a
-   good reference).
+4. **Tree optimisation**: node power is done (`pob power`); a whole-tree optimiser is next
+   (wahid/pob-mcp's integer-programming approach is a good reference).
 5. **PoE2 1.0**: when PoB-PoE2 ships 1.0 support, bump the pin, run patch-sync, write
    real PoE2 benchmarks from HC medians.
 6. **UI gaps**: the engine now provides cluster-jewel subgraphs, mastery choices, per-line item

@@ -7,7 +7,9 @@ calculation code, so numbers come from PoB rather than from model arithmetic.
 
 What it is meant to do:
 
-- **Create builds** from an idea, archetype, skill, item or ascendancy, for either game.
+- **Create builds** from an idea, archetype, skill, item or ascendancy, for either game,
+  compared against a reference build and benchmarks, with every gear slot filled for the
+  budget and numbers per stage (end of campaign, early maps, target level).
 - **Review builds** honestly: separate what's real from what's PoB or poe.ninja inflation,
   such as config toggles, buffs you can't keep up, deleted defences, mirror-tier fantasy
   items, legacy gear or QoL that has been stripped out.
@@ -57,7 +59,10 @@ from `.agents/skills/` (both are symlinks to `skills/poe-builds`).
 ```bash
 poe-agent pob load https://pobb.in/<id>        # or a PoB code / file; game auto-detected
 poe-agent pob audit                            # which assumptions inflate the numbers, and by how much
-poe-agent pob validate
+poe-agent pob validate                         # also flags trigger links that can't fire and unsustained mana
+poe-agent pob underbuilt                       # empty slots/jewel sockets, no flasks/anoint, weapon DPS
+poe-agent pob power --metric both              # best unallocated passives per point
+poe-agent pob what-if item ring.txt --slot "Ring 1"   # delta without changing the build
 poe-agent market price "Mageblood" --game poe1
 poe-agent version-check
 ```
