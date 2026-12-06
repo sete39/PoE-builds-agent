@@ -96,8 +96,13 @@ Item Level: 80
   (prints `+25% to Global Critical Strike Multiplier`).
 - Base damage, attack speed, crit and armour/evasion/ES come from the base name, so the base
   line must match PoB's base name exactly (`pob data "<base>" --kind base`).
-- A magic flask needs only its full name, e.g. `Seething Divine Life Flask of Staunching`;
-  PoB finds the base inside the name.
+- Magic items (flasks too): PoB finds the base inside the name line
+  (`Experimenter's Quicksilver Flask of the Rainbow` → Quicksilver Flask), but the affix
+  names give **no mods**. Write each mod as its own line under the name, e.g.
+  `38% increased Duration` and `19% additional Elemental Resistances during Effect`.
+- Flasks added this way are **not active** in PoB, so they add nothing to DPS or defences and
+  the audit shows no flask assumption. Your numbers are the flasks-off floor; say so, and
+  tell the person to tick the flasks they keep up in PoB.
 
 ## Uniques
 
