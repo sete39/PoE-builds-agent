@@ -44,6 +44,9 @@ pub enum Cmd {
         /// Include legacy (Standard-only) supports
         #[arg(long)]
         legacy: bool,
+        /// Include imbued-only supports (PoE1)
+        #[arg(long)]
+        imbued: bool,
         #[arg(long, value_enum)]
         game: Option<Game>,
     },
@@ -121,11 +124,11 @@ pub fn run(cmd: Cmd, session: &str) -> Result<Value> {
             let levels = levels.as_deref().map(parse_levels).transpose()?;
             call(session, game, "data_gem", json!({ "name": name, "level": level, "quality": quality, "levels": levels, "no_tooltip": no_tooltip }))
         }
-        Cmd::SupportsFor { skill, top, no_rank, static_match, legacy, game } => call(
+        Cmd::SupportsFor { skill, top, no_rank, static_match, legacy, imbued, game } => call(
             session,
             game,
             "data_supports_for",
-            json!({ "skill": skill, "top": top, "no_rank": no_rank, "static": static_match, "legacy": legacy }),
+            json!({ "skill": skill, "top": top, "no_rank": no_rank, "static": static_match, "legacy": legacy, "imbued": imbued }),
         ),
         Cmd::Unique { name, game } => {
             let mut v = call(session, game, "data_unique", json!({ "name": name }))?;

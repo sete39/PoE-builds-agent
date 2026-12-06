@@ -11,9 +11,10 @@ local function D()
 	return (b and b.data) or data
 end
 
-local function describe(stats, scope)
+-- `quality` picks the gem-quality wording of a stat ("+3 to radius", not "Base radius is 0.3 metres").
+local function describe(stats, scope, quality)
 	local fn = D().describeStats or data.describeStats
-	return fn(stats, scope)
+	return fn(stats, scope, quality)
 end
 
 local function lower(s) return tostring(s or ""):lower() end
@@ -213,9 +214,9 @@ local function qualityEffects(ge, quality)
 			local value = math.modf(per * q)
 			local lines = {}
 			if value ~= 0 then
-				for _, l in ipairs((describe({ [stat] = value }, scope))) do lines[#lines + 1] = cleanText(l) end
+				for _, l in ipairs((describe({ [stat] = value }, scope, true))) do lines[#lines + 1] = cleanText(l) end
 				for _, set in ipairs(#lines == 0 and ge.statSets or {}) do
-					for _, l in ipairs((describe({ [stat] = value }, set.statDescriptionScope))) do lines[#lines + 1] = cleanText(l) end
+					for _, l in ipairs((describe({ [stat] = value }, set.statDescriptionScope, true))) do lines[#lines + 1] = cleanText(l) end
 					if #lines > 0 then break end
 				end
 			end
@@ -387,7 +388,7 @@ end
 local function supportEntry(g)
 	local ge = g.grantedEffect
 	return { name = g.name, tags = g.tagString, adds_types = skillTypeNames(ge.addSkillTypes),
-		legacy = ge.legacy or nil, exceptional = (g.tagString and g.tagString:match("Exceptional") and true) or nil,
+		legacy = ge.legacy or nil, imbued_only = ge.imbuedOnly or nil, exceptional = (g.tagString and g.tagString:match("Exceptional") and true) or nil,
 		tier = g.Tier }
 end
 
@@ -422,6 +423,7 @@ function commands.data_supports_for(args)
 	for _, g in pairs(D().gems) do
 		local ge = g.grantedEffect
 		if ge and ge.support and not ge.hideFromGemList and not inGroup[g] and (args.legacy or not ge.legacy)
+			and (args.imbued or not ge.imbuedOnly)
 			and calcLib.canGrantedEffectSupportActiveSkill(ge, active) then
 			list[#list + 1] = g
 		end

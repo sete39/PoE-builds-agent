@@ -159,11 +159,14 @@ helpers, so the text matches what Path of Building shows.
 | Command | What it returns | PoB code and data it reads |
 |---|---|---|
 | `pob gem "<name>" [--level L] [--quality Q] [--levels 1,10,20-21]` | tags, colour, support/active, requirements, cost/reservation/cast or attack time/crit/effectiveness, stat lines per stat set, quality effects, transfigured/Vaal/awakened/family variants, PoB's rendered tooltip | `Data/Gems.lua`, `Data/Skills/*.lua`, `calcLib.buildSkillInstanceStats` and `getGemStatRequirement` (`Modules/CalcTools.lua`), `Modules/StatDescriber.lua` + `Data/StatDescriptions`, `Data/SkillStatMap.lua`, `Data/Costs.lua`, `Classes/GemTooltip.lua` |
-| `pob supports-for "<skill>" [--top N] [--no-rank] [--static] [--legacy]` | supports PoB says can support the skill (`calcLib.canGrantedEffectSupportActiveSkill`: require/exclude/add skill types, weapon types); ranked by DPS gain when the session's build has the skill in a socket group | as above, plus `calcs.getMiscCalculator` (`Modules/Calcs.lua`) the way `Classes/GemSelectControl.lua` sorts gems: each support is added alone to the group, measured, removed; main group/skill are restored, the build is not rebuilt |
+| `pob supports-for "<skill>" [--top N] [--no-rank] [--static] [--legacy] [--imbued]` | supports PoB says can support the skill (`calcLib.canGrantedEffectSupportActiveSkill`: require/exclude/add skill types, weapon types); ranked by DPS gain when the session's build has the skill in a socket group | as above, plus `calcs.getMiscCalculator` (`Modules/Calcs.lua`) the way `Classes/GemSelectControl.lua` sorts gems: each support is added alone to the group, measured, removed; main group/skill are restored, the build is not rebuilt |
 | `pob unique "<name>"` | every exact match, per-variant line lists, all lines with variants/versions and roll ranges, league, source, legacy flags (`Pre x.y.z` variants, "No longer obtainable") | `Data/Uniques/*.lua` parsed by `Classes/Item.lua` (`main.uniqueDB`) |
 | `pob mods --base "<base>" [--ilvl N] [--type prefix\|suffix\|all] [--influence shaper,...] [--craft] [--search s] [--all-sources]` | explicit mod families that can roll on the base at that item level, with derived tiers, required level, weight, group, tags, influence/elevated flags; `--craft` adds bench crafts and essence mods | `Data/Bases/*.lua`, `Data/ModExplicit.lua` and friends (PoE1) / `Data/ModItem.lua` (PoE2) through a probe `Item` (`item.affixes`, `Item:GetModSpawnWeight`), `Data/ModMaster.lua` (PoE1 only), `Data/Essence.lua` |
 | `pob ascendancy "<name>"` | class, notables with full stat text (wrapped tree lines joined; lines PoB's parser does not recognise flagged), small nodes summarised | the passive tree of the session (`TreeData/<version>/tree.lua` via `Classes/PassiveTree.lua`) |
 
 Gaps in PoB's data: tiers are not stored (derived per affix type and stat, highest required level
-= T1); PoE2 mod weights are only 1/0 eligibility flags; PoE2 has no bench craft data; PoE2's
-desecrated mod pool is not included in `mods`.
+= T1); PoE2 mod weights are only 1/0 eligibility flags (no `weightVal` above 1 and no
+`weightMultiplierVal` in any PoE2 `Data/Mod*.lua`); PoE2 has no bench craft data; PoE2's
+desecrated mod pool is not included in `mods`; PoE1 Viscera and PoE2 Transcendent Limb bases have no
+mod pool in PoB. Ranked support gains are PoB's numbers for one support added alone at its max
+natural level (legacy and imbued-only supports are left out unless asked for).

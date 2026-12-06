@@ -12,6 +12,7 @@ echo "== poe1 load/audit"
 "$A" pob -s smoke1 audit | j 'assert any(a.get("var")=="perforateSpikeOverlap" for a in d["assumptions"]); assert len(d["boss_presets"])>=3'
 "$A" pob -s smoke1 validate | j 'assert any("Chaos" in i["message"] for i in d["issues"])'
 SAVED=$("$A" pob -s smoke1 save --code); [[ ${#SAVED} -gt 100 ]]
+"$A" pob -s smoke1 ascendancy Berserker | j 'assert d["tree_version"]=="3_13" and d["notable_count"]>=6, d'
 
 echo "== poe1 change log / findings / static report"
 SEQ=$("$A" pob -s smoke1 changes | j 'print(d["seq"])')
@@ -37,12 +38,24 @@ echo "== current-tree fixtures"
 printf 'Rarity: RARE\nTest Loop\nAmethyst Ring\nItem Level: 84\nImplicits: 1\n+20%% to Chaos Resistance\n+50 to maximum Life\n' | "$A" pob -s smoke3 add-item - --slot "Ring 2" | j 'assert d["name"].startswith("Test Loop"), d'
 "$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"]'
 "$A" pob -s smoke3 ext-ping | j 'assert "data" in d["extensions"]'
-# Ranked supports-for is read-only: the saved build and its stats must not change.
-B1=$("$A" pob -s smoke3 save); S1=$("$A" pob -s smoke3 stats)
-"$A" pob -s smoke3 supports-for "Lightning Arrow" --top 5 | j 'assert d["ranked_by"]=="CombinedDPS" and len(d["supports"])==5 and d["base_dps"]>0 and d["supports"][0]["dps"]>=d["supports"][-1]["dps"], d'
-[[ "$B1" == "$("$A" pob -s smoke3 save)" && "$S1" == "$("$A" pob -s smoke3 stats)" ]] || { echo "supports-for changed the build"; exit 1; }
+# Ranked supports-for is read-only: the saved build and its freshly recalculated stats must not change.
+RECALC='build.buildFlag=true runCallback("OnFrame") runCallback("OnFrame") return 1'
+same_build() {  # session, then the command to run in between
+  local s=$1; shift
+  "$A" pob -s "$s" lua "$RECALC" >/dev/null
+  local b1 s1; b1=$("$A" pob -s "$s" save); s1=$("$A" pob -s "$s" stats)
+  "$@"
+  "$A" pob -s "$s" lua "$RECALC" >/dev/null
+  [[ "$b1" == "$("$A" pob -s "$s" save)" && "$s1" == "$("$A" pob -s "$s" stats)" ]] || { echo "read-only command changed the build in $s"; exit 1; }
+}
+rank_la() { "$A" pob -s smoke3 supports-for "Lightning Arrow" --top 5 | j 'assert d["ranked_by"]=="CombinedDPS" and len(d["supports"])==5 and d["base_dps"]>0 and d["supports"][0]["dps"]>=d["supports"][-1]["dps"], d'; }
+same_build smoke3 rank_la
 "$A" pob -s smoke3 close >/dev/null
 "$A" pob -s smoke4 load "$F/poe2/infernalist-fireball-0.5.xml" | j 'assert d["info"]["ascendancy"]=="Infernalist", d'
+# Flame Wall is not in the main group: ranking switches the main skill temporarily.
+rank_fw() { "$A" pob -s smoke4 supports-for "Flame Wall" --top 3 | j 'assert d["socket_group"]["index"]==2 and d["base_dps"]>0 and len(d["supports"])==3, d'; }
+same_build smoke4 rank_fw
+"$A" pob -s smoke4 ascendancy Infernalist | j 'assert d["tree_version"]=="0_5" and d["_game"]=="poe2"'
 "$A" pob -s smoke4 close >/dev/null
 
 echo "== game data (no build needed)"
@@ -53,7 +66,9 @@ echo "== game data (no build needed)"
 "$A" pob supports-for "Fireball" --game poe2 | j 'assert d["count"]>50 and d["note"]'
 "$A" pob unique "Cherrubim's Maleficence" --game poe1 | j 'm=d["matches"][0]; assert [v["name"] for v in m["variants"]]==["Pre 2.0.0","Pre 2.6.0","Current"] and m["legacy"]["has_legacy_variants"] and any(l.get("legacy_only") for l in m["lines"]) and any(l.get("ranges") for l in m["lines"]), m'
 "$A" pob unique "Femurs of the Saints" --game poe1 | j 'm=d["matches"][0]; assert m["versions"][-1]["name"]=="Current" and len(m["variants"])==7'
-"$A" pob unique "Kaom's Heart" --game poe2 | j 'assert d["matches"][0]["base"], d'
+"$A" pob unique "Headhunter" --game poe1 | j 'assert d["matches"][0]["league"]=="Nemesis"'
+"$A" pob unique "The Vertex" --game poe1 | j 'assert d["matches"][0]["source"].startswith("Drops from Atziri"), d["matches"][0].get("source")'
+"$A" pob unique "Berek's Grip" --game poe2 | j 'assert d["matches"][0]["league"]=="Runes of Aldur" and d["matches"][0]["base"]'
 "$A" pob mods --base "Vaal Regalia" --ilvl 86 --game poe1 --influence shaper --craft | j 'f=d["families"]; assert d["influences"]==["Shaper"] and any(x.get("influence") for x in f) and any(x["group"]=="IncreasedLife" for x in f) and d["crafts"] and d["essences"], d.keys()'
 "$A" pob mods --base "Vaal Regalia" --ilvl 50 --type suffix --game poe1 | j 'assert all(x["type"]=="Suffix" and all(t["level"]<=50 for t in x["tiers"]) for x in d["families"])'
 "$A" pob mods --base "Vile Robe" --game poe2 --craft | j 'assert any(x["group"]=="IncreasedLife" for x in d["families"]) and d["essences"] and any("spawn weights" in n for n in d["notes"])'
