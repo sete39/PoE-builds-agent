@@ -85,7 +85,7 @@ poe-agent pob mastery <node> | alloc <mastery> --effect <id> | set-mastery <node
 poe-agent pob clusters                       # nodes of socketed cluster jewels (alloc them by id)
 poe-agent pob specs | item-sets | skill-sets | config-sets       # list; edit with spec|item-set|... use|new|rename|delete
 poe-agent pob weapon-set [1|2] | alloc <node> --weapon-set 2 | group-slot <group> "Weapon 1 Swap"   # PoE2 weapon sets
-poe-agent pob add-skill <file|->  [--main]   # lines like "Lightning Arrow 20/20 1"
+poe-agent pob add-skill <file|->  [--main]   # lines like "Lightning Arrow 20/20 1"  (adds a new group; remove one with `pob remove-skill <group>`)
 poe-agent pob add-item <file|-> [--slot "Body Armour"]   # item text: knowledge/principles/item-text.md
 poe-agent pob main-skill <group> | level <n> | class --ascendancy X | unequip <slot>
 poe-agent pob data "<query>" --kind gem|unique|base [--game g] [--full]

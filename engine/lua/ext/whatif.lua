@@ -253,6 +253,7 @@ function C.whatif_item(args)
 	local item = ctx.newItem((assert(args.text, "args.text (item text) required")))
 	if not item.base then error("PoB could not parse the item base") end
 	item:NormaliseQuality()
+	item:BuildModList()  -- quality changed after parsing; without this the weapon/armour is computed at the old quality
 	local slotName = args.slot
 	if slotName then
 		slotOrError(itemsTab, slotName)

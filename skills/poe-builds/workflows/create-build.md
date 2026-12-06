@@ -45,10 +45,10 @@ A reference shows what a working version of the idea looks like and what its num
 Look for one in this order:
 
 1. **Exact reference**: same main skill (and ideally same ascendancy), current or last patch.
-2. **Similar-archetype reference**: same scaling, different skill. Examples: another
-   projectile attack with the same damage route for Spectral Throw (Lightning Arrow, Ice Shot
-   or Tornado Shot for a physical-to-elemental version); another self-cast crit spell for a crit Arc; another
-   ignite build for a new ignite skill. Same damage type, hit or DoT, attack or spell, and
+2. **Similar-archetype reference**: same scaling, different skill. `reference-builds.md` groups
+   its builds by archetype; pick by damage route, not by name: for a physical crit Spectral
+   Throw, a physical crit attack such as the Cyclone or Smite Slayer; for a crit Arc, another
+   self-cast crit spell; for a new ignite skill, another ignite build. Same damage type, hit or DoT, attack or spell, and
    weapon class where it matters.
 3. **None found.** That's allowed: new and off-meta ideas are welcome. Say "no reference
    found" in the delivery and lean on `benchmarks.md` and the engine alone.
@@ -206,6 +206,15 @@ your own build to the same standard as anyone else's.** Flasks added through the
 inactive, so your gate numbers are the flasks-off floor (the benchmarks are flasks-off too).
 `pob flask --slot "Flask 1"` switches one on when you want to show with-flask numbers as well.
 
+Record **two numbers** at each stage and compare each with the matching yardstick:
+
+- **Conservative** (only what the build sustains on a boss, flasks off): against the
+  `benchmarks.md` rows.
+- **Sustained** (also flasks the build can keep up, switched on with `pob flask`, and charges
+  or buffs the build generates): against the `reference-builds.md` percentiles and the
+  reference build, which use their authors' configs. Comparing a zeroed config with an
+  author's config overstates the gap; comparing the other way round hides it.
+
 ## 8. Benchmark gate
 
 Compare the realistic numbers with `knowledge/<game>/benchmarks.md` (and with the reference's
@@ -226,8 +235,32 @@ PoE2 has no rows in `benchmarks.md`: use the reference's realistic numbers and t
 observed sample in `poe2/reference-builds.md` as the yardstick.
 
 **Far below** means under about half the lower bound of the row, or under about half the
-reference's realistic DPS for the same budget [heuristic]. If the build is far below, iterate
-before delivering, in roughly this order of value:
+reference's realistic DPS for the same budget [heuristic].
+
+**A big gap (5x or more under the reference, or a level 90+ build under the 25th percentile)
+is a structural problem; small tweaks won't close it.** Diagnose it first:
+
+1. **Skill-swap test.** Load the reference in a second session, swap its main gem for your
+   skill (`pob set-gem --group G --gem 1 --name "<your skill>"`), swap supports that don't fit
+   the skill type (melee-only supports out, projectile ones in), and read the DPS.
+   - Millions there but not in yours: the skill is fine and **your build is the problem**. Copy
+     the reference's damage engine: its tree areas (compare allocated notables and keystones in
+     `pob view`), ascendancy choices, auras/heralds/banners, curse and exposure, charge
+     generation, and gear stat priorities. Then scale the gear down to the budget with
+     `pob what-if item`.
+   - Low there too: the skill itself is weak at this budget. Say so, and offer a stronger
+     variant or skill alongside the requested one.
+2. **Big multipliers before small ones.** Check the archetype's large sources in
+   `archetypes.md` (for physical attacks: impale, Pride, banners, the Vaal version, charges;
+   for crit: power charges, crit multiplier sources; for elemental: penetration, exposure,
+   conversion). `supports-for` ranks one gem at a time, so it undervalues pivots that also need
+   tree points (impale is the usual example): test those with the tree change as well.
+3. **Budget versus goal.** If the goal can't be reached at the stated budget even after this,
+   tell the person plainly and give both options: what the build does at their budget (and the
+   content it suits), and roughly what budget reaches their goal (from the reference's gear and
+   `market price`/trade URLs). Don't silently re-scope the request.
+
+Then iterate, in roughly this order of value:
 
 1. **Weapon** (attack builds): `pob underbuilt` weapon numbers vs `gear.md`; candidates via
    `pob what-if item`.

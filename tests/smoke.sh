@@ -75,6 +75,8 @@ assert v["match"] and v["restored_after_dealloc"], v
 print(r[0]["id"])')
 "$A" pob -s smoke3 what-if alloc "$TOP" --verify | j 'assert d["verification"]["match"] and d["build_unchanged"] and d["restored"]["xml_identical"] and d["delta"], d'
 printf 'Rarity: RARE\nWhat If Loop\nAmethyst Ring\nImplicits: 1\n+20%% to Chaos Resistance\n+90 to maximum Life\n' | "$A" pob -s smoke3 what-if item - --slot "Ring 1" --verify | j 'assert d["verification"]["match"] and d["build_unchanged"] and d["slot"]=="Ring 1", d'
+# An item without a Quality line: what-if must normalise quality like add-item does.
+"$A" pob -s smoke3 view | j 'print(next(i["raw"] for i in d["items"] if i["slot"]=="Weapon 1"))' | grep -v '^Quality' | "$A" pob -s smoke3 what-if item - --slot "Weapon 1" --verify | j 'assert d["verification"]["match"], d["verification"]'
 "$A" pob -s smoke3 what-if config enemyIsBoss=None | j 'assert d["delta"]["CombinedDPS"]["change"]>0 and d["restored"]["xml_identical"], d'
 "$A" pob -s smoke3 trade-query --slot Helmet --league Standard --max-price 5 | j 'assert d["url"].startswith("https://www.pathofexile.com/trade/search/Standard/") and d["url_weight_filters"]>0 and d["build_unchanged"], d'
 "$A" pob -s smoke3 close >/dev/null

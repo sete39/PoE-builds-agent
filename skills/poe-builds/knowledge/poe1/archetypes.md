@@ -83,6 +83,32 @@ deceleration line as unmodelled. How many hits a target takes on the way out and
 on target size and position: treat PoB's single hit as the baseline and any multi-hit
 assumption as config to justify (`pob-pitfalls.md`).
 
+## Big multipliers by scaling type (check these before small upgrades)
+
+A build far below `reference-builds.md` is usually missing one or more large, separate
+multipliers, not a few % increased. `pob supports-for` ranks supports one at a time on the
+current build, so it undervalues pivots that need the rest of the build around them (impale
+with no impale effect, Pride with no physical damage). Test each one with `pob what-if`
+before you settle for small gains, and check the gem text with `pob gem "<gem>" --game poe1`.
+
+| Scaling | Large sources to check | What PoB 2.69 says (level 20) |
+|---|---|---|
+| Physical attacks | Impale (support, tree, ascendancy), Pride, War Banner, Vaal version of the skill, frenzy/power charges with a generator, Onslaught | Impale Support: 60% chance to impale, 28% increased impale effect. Pride: enemies take at least 19% more physical damage, rising to 39% after 4 s in the aura |
+| Attacks in general | Weapon (`underbuilt` weapon block), flat added damage to attacks, crit multiplier, Precision for hit chance | See weapon-skill scaling above |
+| Elemental hits | Penetration supports, exposure, Wrath/Anger/Hatred, conversion into the element the tree scales | Check with `pob gem` |
+| Crit | Power charges, Assassin's Mark-type curses (curse effect matters), crit multiplier on gear and jewels | Check with `pob gem` |
+
+Use the Sustained profile (charges, Onslaught and buffs the build really generates, per
+`pob-pitfalls.md`) when you compare against the references; switch each source off in the
+Conservative profile only if the build has no way to keep it up.
+
+Worked test (2026-12-06, PoB 2.69): a self-built Spectral Throw at 20 divines read 574k
+realistic DPS. Swapping Spectral Throw into a level 90+ Cyclone Slayer reference from
+`reference-builds.md` (same six links) gave about 4.2M, and about 9.8M with projectile
+links. The gap was impale, Pride, banners, charges and the weapon, not the skill. Do this
+skill-swap test (`create-build.md`, big-gap protocol) whenever your build is 5x or more
+below the references for its archetype.
+
 ## Choosing an ascendancy
 
 Look at what the ascendancy multiplies (damage engine) and what it protects (defence
