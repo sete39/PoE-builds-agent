@@ -5,14 +5,15 @@ const SHOTS = path.join(OUT, 'shots') + '/';
 const SHOT = !!process.env.SHOTS;
 const shot = (p, o) => SHOT ? p.screenshot(o) : null;
 if (SHOT) require('fs').mkdirSync(SHOTS, { recursive: true });
-const pages = (process.env.PAGES || 'static-poe1,static-poe2,live,raw').split(',');
+const pages = (process.env.PAGES || 'static-poe1,static-poe2,static-c1,static-w2,live,live-c1,live-w2,raw').split(',');
+const gameOf = pg => /c1/.test(pg) ? 'c1' : /w2/.test(pg) ? 'w2' : /poe2/.test(pg) ? 'poe2' : 'poe1';
 const sizes = (process.env.SIZES || '1400x900,700x900,400x800').split(',').map(s => s.split('x').map(Number));
 const tabs = (process.env.TABS || 'tree,skills,items,config,reality,changes,export').split(',');
 const theme = process.env.THEME || '';
 const fs = require('fs'); const D = path.join(__dirname, 'data') + '/';
 const TREES = {};
-for (const g of ['poe1', 'poe2']) { const t = JSON.parse(fs.readFileSync(D + 'tree-' + g + '.json')); const v = JSON.parse(fs.readFileSync(D + 'view-' + g + '.json'));
-  const al = new Set(v.allocated); TREES[g] = t.nodes.filter(n => (n.t === 'N') && !n.asc && !al.has(n.id)).map(n => n.id); }
+for (const g of ['poe1', 'poe2', 'c1', 'w2']) { const t = JSON.parse(fs.readFileSync(D + 'tree-' + g + '.json')); const v = JSON.parse(fs.readFileSync(D + 'view-' + g + '.json'));
+  const al = new Set(v.allocated); TREES[g] = t.nodes.filter(n => (n.t === 'N') && !n.asc && !n.proxy && !al.has(n.id)).map(n => n.id); }
 (async () => {
   const browser = await chromium.launch();
   let problems = 0;
@@ -32,10 +33,10 @@ for (const g of ['poe1', 'poe2']) { const t = JSON.parse(fs.readFileSync(D + 'tr
     else {
       for (const t of tabs) {
         await page.click('#tab-' + t);
-        await page.waitForTimeout(t === 'reality' && pg === 'live' ? 700 : t === 'export' && pg === 'live' ? 200 : 120);
+        await page.waitForTimeout(t === 'reality' && pg.startsWith('live') ? 700 : t === 'export' && pg.startsWith('live') ? 200 : 120);
         if (t === 'tree' && process.env.CLICK !== '0') {
           // click a node: pick an unallocated notable near the build
-          const game = pg.includes('poe2') ? 'poe2' : 'poe1';
+          const game = gameOf(pg);
           const T = TREES[game];
           const id = await page.evaluate(ids => { const c = document.querySelector('.tree-wrap canvas'); const r = document.querySelector('.tree-wrap').getBoundingClientRect();
             const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2; let best = null, bd = 1e18;
@@ -45,7 +46,7 @@ for (const g of ['poe1', 'poe2']) { const t = JSON.parse(fs.readFileSync(D + 'tr
           if (pos && pos.x > box.l && pos.x < box.r && pos.y > box.t && pos.y < box.b) {
             await page.mouse.move(pos.x, pos.y); await page.waitForTimeout(80);
             await shot(page, { path: SHOTS + tag + '-tree-hover.png' });
-            await page.mouse.click(pos.x, pos.y); await page.waitForTimeout(pg === 'live' ? 400 : 150);
+            await page.mouse.click(pos.x, pos.y); await page.waitForTimeout(pg.startsWith('live') ? 400 : 150);
           } else errs.push('node ' + id + ' not on screen ' + JSON.stringify(pos));
         }
         const sw = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
@@ -60,7 +61,7 @@ for (const g of ['poe1', 'poe2']) { const t = JSON.parse(fs.readFileSync(D + 'tr
       }
       const banner = await page.evaluate(() => { const b = document.getElementById('banner'); return b && !b.hidden ? b.textContent : null; });
       if (banner) errs.push('banner: ' + banner);
-      if (pg === 'live') {
+      if (pg.startsWith('live')) {
         const calls = await page.evaluate(() => window.__mockCalls.filter(c => c.includes('/api/cmd')));
         if (!calls.length) errs.push('no cmd call made');
       }
