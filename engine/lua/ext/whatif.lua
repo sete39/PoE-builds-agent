@@ -72,7 +72,7 @@ local function restoredProof(run, base, xmlBefore)
 	local now = run({})
 	return {
 		calc_matches_base = sameStats(pick(now), pick(base)),
-		xml_identical = xmlBefore == nil or snapshotXml() == xmlBefore,
+		xml_identical = snapshotXml() == xmlBefore,
 	}
 end
 
@@ -202,16 +202,18 @@ end
 ---------------------------------------------------------------------------
 function C.whatif_alloc(args)
 	local run, base = calculator()
+	local xmlBefore = snapshotXml()
 	local spec = B().spec
 	local added, order, done, failed = planAlloc(spec, args.nodes or {})
 	if #order == 0 then error("nothing to allocate: " .. json.encode(failed)) end
 	local out = run({ addNodes = added })
 	return result(run, base, out, { nodes = done, failed = failed, added_node_ids = order, points = #order,
-		method = "calcFunc({ addNodes = path nodes })", restored = restoredProof(run, base) })
+		method = "calcFunc({ addNodes = path nodes })", restored = restoredProof(run, base, xmlBefore) })
 end
 
 function C.whatif_dealloc(args)
 	local run, base = calculator()
+	local xmlBefore = snapshotXml()
 	local remove, ids, done, failed = {}, {}, {}, {}
 	for _, ref in ipairs(args.nodes or {}) do
 		local node = ctx.resolveNode(ref)
@@ -228,7 +230,7 @@ function C.whatif_dealloc(args)
 	if #ids == 0 then error("nothing to deallocate: " .. json.encode(failed)) end
 	local out = run({ removeNodes = remove })
 	return result(run, base, out, { nodes = done, failed = failed, removed_node_ids = ids, points = -#ids,
-		method = "calcFunc({ removeNodes = node + dependents })", restored = restoredProof(run, base) })
+		method = "calcFunc({ removeNodes = node + dependents })", restored = restoredProof(run, base, xmlBefore) })
 end
 
 local SLOT_ORDER = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2",
@@ -246,6 +248,7 @@ end
 
 function C.whatif_item(args)
 	local run, base = calculator()
+	local xmlBefore = snapshotXml()
 	local itemsTab = B().itemsTab
 	local item = ctx.newItem((assert(args.text, "args.text (item text) required")))
 	if not item.base then error("PoB could not parse the item base") end
@@ -269,7 +272,7 @@ function C.whatif_item(args)
 	local out = run({ repSlotName = slotName, repItem = item })
 	return result(run, base, out, { slot = slotName, item = ctx.cleanText(item.name), replaces = old and ctx.cleanText(old.name) or nil,
 		unsupported_lines = unsupportedLines(item), notes = notes,
-		method = "calcFunc({ repSlotName, repItem })", restored = restoredProof(run, base) })
+		method = "calcFunc({ repSlotName, repItem })", restored = restoredProof(run, base, xmlBefore) })
 end
 
 local function findGemData(name)
@@ -432,6 +435,7 @@ local TRADE_TYPES = { securable = 1, available = 2, onlineleague = 3, online = 4
 function C.whatif_trade_weights(args)
 	local t0 = os.clock()
 	local run, base = calculator()
+	local xmlBefore = snapshotXml()
 	local build = B()
 	local itemsTab = build.itemsTab
 	local slot = slotOrError(itemsTab, assert(args.slot, "args.slot required"))
@@ -459,7 +463,7 @@ function C.whatif_trade_weights(args)
 	local baseItemOutput = run({ repSlotName = slot.slotName, repItem = testItem })
 	local options = {
 		statWeights = statWeights, includeCorrupted = args.include_corrupted and true or false,
-		includeMirrored = false, maxPrice = tonumber(args.max_price), maxPriceType = args.currency or "divine",
+		includeMirrored = false, includeTalisman = false, includeScourge = false, maxPrice = tonumber(args.max_price), maxPriceType = args.currency or "divine",
 		jewelType = args.jewel_type or "Base", requiredMods = {}, blockedMods = {},
 	}
 	-- A plain object borrowing the generator's methods; its constructor (InitMods) is never run.
@@ -516,6 +520,6 @@ function C.whatif_trade_weights(args)
 		weight_source = "PoB TradeQueryGenerator:GenerateModWeights + FinishQuery (bundled Data/QueryMods.lua; each mod tested at "
 			.. "the mid roll for this item category on a blank '" .. testType .. "' via calcFunc({ repSlotName, repItem }); "
 			.. "weight = weighted stat gain per unit; min = half the current item's weighted gain)",
-		restored = restoredProof(run, base),
+		restored = restoredProof(run, base, xmlBefore),
 	}
 end

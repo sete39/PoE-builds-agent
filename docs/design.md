@@ -177,7 +177,7 @@ Validation, at three levels:
 3. **`--verify`:** the session's XML is loaded into a scratch session (`_whatif_verify`) and the change
    is applied for real there (`alloc_nodes`, `add_item` in the chosen slot, `set_gem`, `set_config`;
    for power: alloc → stats → dealloc the path → stats). The real deltas are compared with the
-   predicted ones (`max_relative_error`, `match` below 1e-6). A gem swap (`--name`) is applied for
+   predicted ones (`max_relative_error`, `match` below 1e-9 and at least one stat compared). A gem swap (`--name`) is applied for
    real by setting the gem id the way PoB's gem picker does, then running `set_gem`, which calls
    `ProcessSocketGroup` and recalculates. On both fixtures the error was 0.0 for every subcommand.
 
@@ -190,4 +190,9 @@ takes about 1.5 s per slot.
 Limits: masteries (PoE1 effect choice), ascendancy nodes and cluster-jewel notables aren't ranked.
 Radius or timeless jewels that transform tree nodes are evaluated without the transformation (PoB
 needs a cloned spec for that). Flask slots give no trade weights, because PoB's generator doesn't
-value flask mods.
+value flask mods, and `what-if item` on a flask shows only passive effects, since PoB doesn't
+count a newly equipped flask as active. Jewels in tree sockets go through `repSlotName` like any
+other slot, but this hasn't been checked against a real equip. In power verification PoB can break
+a tie between two equal-cost paths differently (`same_path: false`, e.g. on cluster jewel rings).
+The numbers still match, and the scratch session removes exactly the nodes the real allocation
+added.

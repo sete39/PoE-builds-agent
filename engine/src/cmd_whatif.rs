@@ -201,19 +201,19 @@ fn strip_meta(v: &mut Value) {
     }
 }
 
-/// Run a read-only bridge command and prove the session's stats did not change.
+/// Run a read-only bridge command and prove the session's build did not change: identical saved
+/// XML and full stat output before and after, and every `restored` proof from the bridge true.
 fn guarded(session: &str, cmd: &str, args: Value) -> Result<Value> {
-    let before = all_stats(session)?;
+    let xml = |s: &str| -> Result<Value> { Ok(daemon::call(s, None, "save_xml", json!({}))?["xml"].clone()) };
+    let (xml_before, before) = (xml(session)?, all_stats(session)?);
     let mut res = daemon::call(session, None, cmd, args).map_err(|e| anyhow!(clean_error(&format!("{e:#}"))))?;
     strip_meta(&mut res);
-    let after = all_stats(session)?;
-    let unchanged = before == after;
-    if let Value::Object(o) = &mut res {
-        o.insert("build_unchanged".into(), json!(unchanged));
+    let unchanged = before == all_stats(session)? && xml_before == xml(session)?;
+    let proofs_ok = res["restored"].as_object().is_none_or(|o| o.values().all(|v| v == &json!(true)));
+    if !unchanged || !proofs_ok {
+        bail!("internal error: {cmd} did not leave the build as found (restored: {}); please report this", res["restored"]);
     }
-    if !unchanged {
-        bail!("internal error: {cmd} changed the loaded build's stats; please report this");
-    }
+    res["build_unchanged"] = json!(true);
     Ok(res)
 }
 
@@ -302,6 +302,7 @@ fn stat_keys(v: &Value) -> Vec<String> {
 pub fn compare_deltas(pred_before: &Value, pred_after: &Value, real_before: &Value, real_after: &Value) -> Value {
     let mut stats = Map::new();
     let mut max_err: f64 = 0.0;
+    let mut compared = 0;
     for k in stat_keys(pred_after).into_iter().chain(stat_keys(real_after)) {
         if stats.contains_key(&k) {
             continue;
@@ -309,14 +310,16 @@ pub fn compare_deltas(pred_before: &Value, pred_after: &Value, real_before: &Val
         let f = |v: &Value| v.get(&k).and_then(Value::as_f64);
         let (Some(pb), Some(pa), Some(rb), Some(ra)) = (f(pred_before), f(pred_after), f(real_before), f(real_after)) else { continue };
         let (pd, rd) = (pa - pb, ra - rb);
-        // relative to the stat's magnitude: float noise between two PoB passes is ~1e-12
+        compared += 1;
+        // relative to the stat's magnitude: float noise between two PoB passes is ~1e-12 (in
+        // practice the fixtures match bit for bit)
         let err = (pd - rd).abs() / pb.abs().max(ra.abs()).max(1.0);
         max_err = max_err.max(err);
         if pd.abs() > 1e-9 || rd.abs() > 1e-9 {
             stats.insert(k, json!({ "predicted": pd, "real": rd }));
         }
     }
-    json!({ "max_relative_error": max_err, "match": max_err < 1e-6, "deltas": stats })
+    json!({ "max_relative_error": max_err, "match": compared > 0 && max_err < 1e-9, "compared": compared, "deltas": stats })
 }
 
 fn lua_str(s: &str) -> String {
@@ -356,25 +359,41 @@ fn verify_power(session: &str, picks: &[Value], base: &Value) -> Result<Value> {
     let res = (|| -> Result<Vec<Value>> {
         let real_base = stats_for(VERIFY_SESSION, &keys)?;
         let mut out = Vec::new();
+        let allocated = || -> Result<Vec<i64>> {
+            let v = daemon::call(VERIFY_SESSION, None, "view", json!({}))?;
+            Ok(v["allocated"].as_array().into_iter().flatten().filter_map(Value::as_i64).collect())
+        };
         for p in picks {
             let id = p["id"].clone();
+            let before_ids = allocated()?;
             let alloc = daemon::call(VERIFY_SESSION, None, "alloc_nodes", json!({ "nodes": [id.to_string()] }))?;
             let real_after = stats_for(VERIFY_SESSION, &keys)?;
             let mut cmp = compare_deltas(base, &p["after"], &real_base, &real_after);
-            // dealloc target first, then the rest of its path back towards the tree
-            let path: Vec<String> = p["path"].as_array().into_iter().flatten().map(|v| v.to_string()).collect();
-            daemon::call(VERIFY_SESSION, None, "dealloc_nodes", json!({ "nodes": path }))?;
+            // dealloc exactly what the real alloc added (PoB may break a path tie differently), target first
+            let mut added: Vec<i64> = allocated()?.into_iter().filter(|n| !before_ids.contains(n)).collect();
+            added.sort_by_key(|n| Some(*n) != id.as_i64());
+            let mut predicted: Vec<i64> = p["path"].as_array().into_iter().flatten().filter_map(Value::as_i64).collect();
+            predicted.sort();
+            let mut real_path = added.clone();
+            real_path.sort();
+            cmp["real_path"] = json!(added);
+            cmp["same_path"] = json!(real_path == predicted);
+            let refs: Vec<String> = added.iter().map(|n| n.to_string()).collect();
+            daemon::call(VERIFY_SESSION, None, "dealloc_nodes", json!({ "nodes": refs }))?;
             let restored = stats_for(VERIFY_SESSION, &keys)?;
             cmp["id"] = id;
             cmp["name"] = p["name"].clone();
             cmp["real_points_used"] = alloc["points_used"].clone();
             cmp["restored_after_dealloc"] = json!(restored == real_base);
+            if restored != real_base {
+                cmp["not_restored"] = stat_delta(&real_base, &restored);
+            }
             out.push(cmp);
         }
         Ok(out)
     })();
     let _ = daemon::call(VERIFY_SESSION, None, "close", json!({}));
-    Ok(json!({ "method": "scratch session: real alloc_nodes -> stats -> dealloc_nodes (path) -> stats", "results": res? }))
+    Ok(json!({ "method": "scratch session: real alloc_nodes -> stats -> dealloc_nodes (the nodes it added) -> stats", "results": res? }))
 }
 
 // ---------------------------------------------------------------------------
@@ -612,6 +631,8 @@ mod tests {
         assert_eq!(ok["match"], json!(true));
         let bad = compare_deltas(&pb, &json!({ "Life": 150.0 }), &json!({ "Life": 100.0 }), &json!({ "Life": 140.0 }));
         assert_eq!(bad["match"], json!(false));
+        let none = compare_deltas(&json!({}), &json!({}), &json!({}), &json!({}));
+        assert_eq!(none["match"], json!(false));
     }
 
     #[test]
