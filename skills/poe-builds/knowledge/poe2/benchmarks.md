@@ -30,6 +30,16 @@ note: Intentionally no numeric defence benchmarks. 0.5 changed armour/evasion va
 - Honour viability for Trial of the Sekhemas if the build still needs ascendancy points.
 - Endgame death costs (limited attempts, XP loss) [unverified: not in PoB data; re-check against the 1.0 notes].
 
+## How to use in the benchmark gate
+
+`workflows/create-build.md` step 8 compares every build you make before delivery. PoE2 has no
+stored numbers, so the yardstick is the **reference build's realistic numbers** (audited,
+Pinnacle preset) or observed medians gathered as above. With neither, say plainly that the
+build has not been compared against anything and why. Iterate on the same levers as PoE1
+(weapon and +skill levels for attacks, links, `pob power`, gear damage mods, jewels, anoint,
+charms) when the build is far below the reference, and disclose any remaining gap.
+Example builds from the user are expected; they will be used to ground numbers for this file.
+
 ## When the user asks "is this enough?"
 
 Compare against observed HC medians for similar characters, check the single points of

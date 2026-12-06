@@ -50,3 +50,22 @@ replace with observed poe.ninja HC medians when available.]**
 
 Clear speed depends on area coverage and movement more than DPS. These DPS figures are
 the least reliable numbers in this file; weight defences first.
+
+## How to use in the benchmark gate
+
+`workflows/create-build.md` step 8 compares every build you make against this file before
+delivery:
+
+1. Get realistic numbers: `pob audit`, reset the assumptions the build can't keep up,
+   `enemyIsBoss=Pinnacle` (Uber for uber goals). Flasks added by the engine are inactive, so
+   the numbers are the flasks-off floor. DPS stat: `FullDPS` if non-zero, else `CombinedDPS`.
+2. Pick the row for the stage and goal: end of campaign → "Campaign comfortable"; early maps →
+   between that and "Red maps"; level 90+ → "Red maps" at least, "Pinnacle bosses" when the
+   goal includes pinnacles [heuristic mapping].
+3. Far below (under about half the row's lower bound) → iterate (weapon, links, tree, gear,
+   jewels/anoint/flasks, masteries). Still below → deliver with the gap disclosed and explained.
+4. Defences use the same rows. Don't trade defences below the row for DPS.
+
+The numbers are unverified heuristics: compare, iterate, disclose; never a hard pass/fail.
+Example builds from the user are expected; they will be imported, audited and used to ground
+these numbers (with version and source) in a later pass.
