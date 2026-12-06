@@ -229,6 +229,9 @@ pub fn summarize(cmd: &str, args: &Value, result: &Value, before: Option<&Value>
             let gem = group.and_then(|g| g["gems"].as_array()?.iter().find(|x| x["index"] == args["gem_index"] || x["index"].as_f64() == args["gem_index"].as_f64()));
             let name = gem.and_then(|g| g["name"].as_str()).or_else(|| result["gem"]["name"].as_str()).unwrap_or("Gem");
             let mut parts = Vec::new();
+            if let Some(new_name) = result["gem"]["name"].as_str().filter(|n| args["name"].is_string() && Some(*n) != gem.and_then(|g| g["name"].as_str())) {
+                parts.push(format!("swapped for {new_name}"));
+            }
             for (field, label) in [("level", "level"), ("quality", "quality")] {
                 if !args[field].is_null() {
                     let old = gem.map(|g| show(&g[field]));

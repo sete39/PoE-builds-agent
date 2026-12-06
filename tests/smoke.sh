@@ -52,6 +52,13 @@ same_build() {  # session, then the command to run in between
 }
 rank_la() { "$A" pob -s smoke3 supports-for "Lightning Arrow" --top 5 | j 'assert d["ranked_by"]=="CombinedDPS" and len(d["supports"])==5 and d["base_dps"]>0 and d["supports"][0]["dps"]>=d["supports"][-1]["dps"], d'; }
 same_build smoke3 rank_la
+# Quality checks (ext/quality.lua): broken CwDT setups, mana sustain, under-built gear, gem swap.
+printf 'Cast when Damage Taken 1/0 1\nVulnerability 20/0 1\nEnduring Cry 20/0 1\n' | "$A" pob -s smoke3 add-skill - >/dev/null
+"$A" pob -s smoke3 validate | j 'm=" ".join(i["message"] for i in d["issues"]); assert "only triggers gems requiring level 38" in m and "Enduring Cry can\x27t be triggered" in m and "mana/s" in m, m'
+"$A" pob -s smoke3 underbuilt | j 'assert d["flasks"]==0 and "no flasks equipped" in d["flags"] and d["weapon"]["total_dps"]>0 and d["main_skill_is_attack"], d'
+"$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Arcane Surge Support" | j 'assert d["gem"]["name"]=="Arcane Surge", d'
+! "$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Not A Gem" >/dev/null 2>&1 || { echo "bad gem name accepted"; exit 1; }
+"$A" pob -s smoke3 changes | j 'assert d["changes"][-1]["summary"].endswith("swapped for Arcane Surge"), d["changes"][-1]'
 "$A" pob -s smoke3 close >/dev/null
 "$A" pob -s smoke4 load "$F/poe2/infernalist-fireball-0.5.xml" | j 'assert d["info"]["ascendancy"]=="Infernalist", d'
 # Flame Wall is not in the main group: ranking switches the main skill temporarily.

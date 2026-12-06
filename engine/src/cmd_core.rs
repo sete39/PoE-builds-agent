@@ -12,10 +12,13 @@ use crate::daemon;
 pub enum Cmd {
     /// List loaded bridge extensions (sanity check)
     ExtPing,
+    /// Gear completeness: empty slots and jewel sockets, flasks, anoint, weapon DPS (also in `audit`)
+    Underbuilt,
 }
 
 pub fn run(cmd: Cmd, session: &str) -> Result<Value> {
     match cmd {
         Cmd::ExtPing => daemon::call(session, None, "ext_ping", json!({})),
+        Cmd::Underbuilt => daemon::call(session, None, "underbuilt", json!({})),
     }
 }

@@ -947,6 +947,22 @@ function commands.set_gem(args)
 	requireBuild()
 	local sg, g = gemAt(args)
 	assert(g, "valid gem_index required")
+	if args.name and args.name ~= "" then
+		-- Swap the gem: resolve the new name through PoB's own lookup, restore on failure.
+		local prev = { nameSpec = g.nameSpec, gemId = g.gemId, skillId = g.skillId }
+		g.nameSpec = tostring(args.name):gsub(" Support$", "")
+		g.gemId, g.skillId = nil, nil
+		build.skillsTab:ProcessSocketGroup(sg)
+		if not g.gemData then
+			local err = g.errMsg
+			g.nameSpec, g.gemId, g.skillId = prev.nameSpec, prev.gemId, prev.skillId
+			build.skillsTab:ProcessSocketGroup(sg)
+			error("unknown gem: " .. tostring(args.name) .. (err and (" (" .. tostring(err) .. ")") or ""))
+		end
+		if not args.level and g.gemData.naturalMaxLevel and g.level > g.gemData.naturalMaxLevel + 1 then
+			g.level = g.gemData.naturalMaxLevel
+		end
+	end
 	if args.level then g.level = tonumber(args.level) end
 	if args.quality then g.quality = tonumber(args.quality) end
 	if args.enabled ~= nil then g.enabled = args.enabled and true or false end

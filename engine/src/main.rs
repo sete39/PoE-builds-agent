@@ -308,7 +308,7 @@ enum PobCmd {
     TreeLayout,
     /// Every PoB config option with current value, default and choices
     ConfigOptions,
-    /// Edit a gem: level, quality, enabled
+    /// Edit a gem: level, quality, enabled, or swap it (--name)
     SetGem {
         /// Socket group index (from `pob info`/`pob view`)
         #[arg(long)]
@@ -322,6 +322,9 @@ enum PobCmd {
         quality: Option<u32>,
         #[arg(long)]
         enabled: Option<bool>,
+        /// Swap the gem for another one (e.g. --name "Elemental Focus"), keeping its socket
+        #[arg(long)]
+        name: Option<String>,
     },
     /// Enable/disable a socket group, or include/exclude it from Full DPS
     SetGroup {
@@ -657,9 +660,9 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
         PobCmd::View => call("view", json!({})),
         PobCmd::TreeLayout => call("tree_layout", json!({})),
         PobCmd::ConfigOptions => call("config_options", json!({})),
-        PobCmd::SetGem { group, gem, level, quality, enabled } => call(
+        PobCmd::SetGem { group, gem, level, quality, enabled, name } => call(
             "set_gem",
-            json!({ "group_index": group, "gem_index": gem, "level": level, "quality": quality, "enabled": enabled }),
+            json!({ "group_index": group, "gem_index": gem, "level": level, "quality": quality, "enabled": enabled, "name": name }),
         ),
         PobCmd::SetGroup { group, enabled, full_dps } => call(
             "set_group",

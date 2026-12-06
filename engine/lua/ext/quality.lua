@@ -1,0 +1,169 @@
+-- Build-quality checks that PoB itself doesn't make. Wraps `validate` (adds issues) and
+-- `audit` (adds `underbuilt`). Everything here reads PoB's own data and outputs; thresholds
+-- that need judgement are left to the skill (knowledge/<game>/gear.md), not hard-coded.
+local ctx = ...
+local commands = ctx.commands
+local function B() return ctx.build() end
+
+local function gemName(g)
+	return (g.gemData and g.gemData.name) or (g.grantedEffect and g.grantedEffect.name) or g.nameSpec or "?"
+end
+
+-- Value of a named stat for a granted effect at a level (PoB stores stats positionally).
+local function statAt(grantedEffect, statName, level)
+	if not (grantedEffect and grantedEffect.stats and grantedEffect.levels) then return nil end
+	local row = grantedEffect.levels[level]
+	if not row then return nil end
+	for i, s in ipairs(grantedEffect.stats) do
+		if s == statName then return row[i] end
+	end
+	return nil
+end
+
+local function levelReq(g)
+	local ge = g.gemData and g.gemData.grantedEffect
+	local row = ge and ge.levels and ge.levels[g.level]
+	return row and row.levelRequirement
+end
+
+local function isActive(g)
+	local ge = g.gemData and g.gemData.grantedEffect
+	return ge and not ge.support
+end
+
+-- Trigger supports (Cast when Damage Taken, Cast on Crit, ...): PoB applies the linked skills'
+-- buffs/curses even when the trigger can't fire them in game.
+local function triggerIssues(add)
+	for gi, sg in ipairs(B().skillsTab.socketGroupList or {}) do
+		if sg.enabled ~= false then
+			for _, sup in ipairs(sg.gemList or {}) do
+				local ge = sup.gemData and sup.gemData.grantedEffect
+				if sup.enabled ~= false and ge and ge.support and ge.isTrigger then
+					local maxReq = statAt(ge, "local_support_gem_max_skill_level_requirement_to_support", sup.level)
+					local supporting = sup.supportEffect and sup.supportEffect.isSupporting
+					for _, a in ipairs(sg.gemList) do
+						if a ~= sup and a.enabled ~= false and isActive(a) then
+							local where = string.format("group %d (%s)", gi, sg.label ~= "" and sg.label or (sg.slot or "no slot"))
+							if supporting and not supporting[a] then
+								add("high", string.format("%s: %s can't be triggered by %s (not a skill it supports), but PoB still applies its effect. Remove it from the build's numbers or self-cast it.", where, gemName(a), gemName(sup)))
+							elseif maxReq then
+								local req = levelReq(a)
+								if req and req > maxReq then
+									add("high", string.format("%s: %s level %d needs character level %d; %s level %d only triggers gems requiring level %d or lower. In game it won't trigger, but PoB counts it.", where, gemName(a), a.level, req, gemName(sup), sup.level, maxReq))
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+local validate = commands.validate
+function commands.validate(args)
+	local res = validate(args)
+	local o = B().calcsTab.mainOutput
+	local function add(sev, msg) res.issues[#res.issues + 1] = { severity = sev, message = msg } end
+	-- Replace the bridge's net-regen check with cost vs recovery (NetManaRegen excludes skill costs).
+	local kept = {}
+	for _, i in ipairs(res.issues) do
+		if not i.message:match("^Mana not sustained") then kept[#kept + 1] = i end
+	end
+	res.issues = kept
+	local cost = o.ManaPerSecondCost or 0
+	if cost > 0 then
+		local regen = o.ManaRegenRecovery or o.ManaRegen or 0
+		local leech = o.ManaLeechGainRate or 0
+		if cost > regen + leech then
+			add("high", string.format("Main skill costs %.0f mana/s; regen %.0f/s + leech/on-hit %.0f/s don't sustain it (mana cost %s per use)",
+				cost, regen, leech, tostring(o.ManaCost or "?")))
+		end
+	end
+	local lifeCost = o.LifePerSecondCost or 0
+	if lifeCost > 0 and lifeCost > (o.LifeRegenRecovery or 0) + (o.LifeLeechGainRate or 0) then
+		add("medium", string.format("Main skill costs %.0f life/s, more than life regen + leech", lifeCost))
+	end
+	local ok, err = pcall(triggerIssues, add)
+	if not ok then add("pob", "trigger check failed: " .. tostring(err)) end
+	return res
+end
+
+-- Gear completeness: empty slots, jewel sockets, flasks, anoint, weapon numbers.
+local function underbuilt()
+	local build = B()
+	local items = build.itemsTab
+	local res = { empty_slots = {}, empty_jewel_sockets = 0, jewel_sockets_allocated = 0, flasks = 0, flask_slots = 0 }
+	local gear = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt" }
+	if ctx.gameName and ctx.gameName() == "poe2" then gear[#gear + 1] = "Ring 3" end
+	for _, name in ipairs(gear) do
+		local slot = items.slots[name]
+		if slot and slot.selItemId == 0 and not (name == "Ring 3") then
+			local skip = false
+			if name == "Weapon 2" then
+				local w1 = items.items[items.slots["Weapon 1"] and items.slots["Weapon 1"].selItemId or 0]
+				local two = w1 and w1.base and w1.base.type and (w1.base.type:match("Two Hand") or w1.base.type:match("Bow")
+					or w1.base.type:match("Staff") or w1.base.type:match("Crossbow") or w1.base.type:match("Quarterstaff"))
+				skip = two and true or false
+			end
+			if not skip then res.empty_slots[#res.empty_slots + 1] = name end
+		end
+	end
+	for name, slot in pairs(items.slots) do
+		if name:match("^Flask %d") then
+			res.flask_slots = res.flask_slots + 1
+			if slot.selItemId ~= 0 then res.flasks = res.flasks + 1 end
+		end
+	end
+	for nodeId, node in pairs(build.spec.allocNodes or {}) do
+		if node.isJewelSocket and not node.ascendancyName then
+			res.jewel_sockets_allocated = res.jewel_sockets_allocated + 1
+			local itemId = build.spec.jewels and build.spec.jewels[nodeId]
+			if not itemId or itemId == 0 then res.empty_jewel_sockets = res.empty_jewel_sockets + 1 end
+		end
+	end
+	-- Anoint (PoE1 amulet "Allocates X").
+	local amu = items.items[items.slots["Amulet"] and items.slots["Amulet"].selItemId or 0]
+	if amu then
+		local anoint
+		for _, list in ipairs({ amu.enchantModLines or {}, amu.explicitModLines or {}, amu.implicitModLines or {} }) do
+			for _, l in ipairs(list) do
+				if l.line and l.line:match("^Allocates ") then anoint = l.line end
+			end
+		end
+		res.anoint = anoint or false
+	end
+	-- Weapon numbers (attack builds judge these against knowledge/<game>/gear.md).
+	local w1 = items.items[items.slots["Weapon 1"] and items.slots["Weapon 1"].selItemId or 0]
+	if w1 and w1.weaponData and w1.weaponData[1] then
+		local wd = w1.weaponData[1]
+		res.weapon = { name = ctx.cleanText(w1.name or ""), base = w1.baseName, item_level = w1.itemLevel,
+			physical_dps = wd.PhysicalDPS, elemental_dps = wd.ElementalDPS, chaos_dps = wd.ChaosDPS,
+			total_dps = wd.TotalDPS, aps = wd.AttackRate, crit = wd.CritChance }
+	end
+	local info = ctx.mainSkillInfo and ctx.mainSkillInfo() or {}
+	local ms = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player and build.calcsTab.mainEnv.player.mainSkill
+	res.main_skill_is_attack = (ms and ms.skillFlags and ms.skillFlags.attack) and true or false
+	res.main_skill = info.name or info.skill
+	local flags = {}
+	if #res.empty_slots > 0 then flags[#flags + 1] = "empty gear slots: " .. table.concat(res.empty_slots, ", ") end
+	if res.empty_jewel_sockets > 0 then flags[#flags + 1] = string.format("%d allocated jewel socket(s) empty", res.empty_jewel_sockets) end
+	if res.flask_slots > 0 and res.flasks == 0 then flags[#flags + 1] = "no flasks equipped" end
+	if res.anoint == false and not (ctx.gameName and ctx.gameName() == "poe2") then flags[#flags + 1] = "amulet has no anoint" end
+	if res.main_skill_is_attack and not res.weapon then flags[#flags + 1] = "attack main skill without a weapon in Weapon 1" end
+	res.flags = flags
+	return res
+end
+
+local audit = commands.audit
+function commands.audit(args)
+	local res = audit(args)
+	local ok, ub = pcall(underbuilt)
+	res.underbuilt = ok and ub or { error = tostring(ub) }
+	return res
+end
+
+function commands.underbuilt()
+	ctx.requireBuild()
+	return underbuilt()
+end
