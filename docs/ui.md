@@ -16,7 +16,7 @@ two modes:
 | Mode | Started by | Edits | Data |
 |---|---|---|---|
 | `live` | `poe-agent ui [--session S]` (daemon serves it on 127.0.0.1) | Yes, recalculated by PoB | `/api/*` |
-| `static` | `poe-agent pob report --out build.html [--findings f.json]` | No (shows a "requested changes" list the person can copy back to the agent) | embedded JSON |
+| `static` | `poe-agent pob report --out build.html [--findings f.json] [--no-audit] [--power]` | No (shows a "requested changes" list the person can copy back to the agent) | embedded JSON |
 
 The static file is fully self-contained (no network), so it can be opened locally, attached, or
 published as a claude.ai artifact. Artifacts can't reach localhost, so there is no live recalculation
@@ -34,6 +34,7 @@ The server replaces the literal `/*POE_UI_BOOT*/null` in `app.html` with a JSON 
 { "mode": "static", "generated": "2026-12-05T13:50:00Z",
   "view": { /* pob view */ }, "tree": { /* pob tree-layout */ }, "config": [ /* pob config-options */ ],
   "audit": { /* pob audit, optional */ }, "findings": { /* findings, optional */ },
+  "validate": { /* pob validate, optional */ }, "power": { /* pob power --top 10, only with --power */ },
   "code": "<PoB import code>", "changes": [ /* change log, optional */ ] }
 ```
 
@@ -52,6 +53,13 @@ with `ok: false`; only protocol and security failures use 4xx (also with an `ok:
 Clients must check `ok`. Sessions whose names start with `_` are internal: not logged, not listed.
 `?session=S` selects the session (default `default`).
 
+`/api/power`, `/api/whatif`, `/api/mastery` and `/api/underbuilt` are read-only: they are not in
+`UI_COMMANDS`, never reach the change log and do not change `build_rev`. `power` and `whatif` run under
+the daemon's state lock with the same proof as the CLI (saved XML and the full stat output identical
+before and after, every bridge `restored` proof true; otherwise an `ok: false` "internal error").
+`whatif` maps `kind` to a fixed list of bridge commands, so no caller-chosen command reaches the bridge.
+They hold the lock for their whole run, so other requests to the daemon wait meanwhile.
+
 | Method, path | Result |
 |---|---|
 | `GET /ui?t=TOKEN&session=S` | `app.html` with live boot object |
@@ -68,6 +76,10 @@ Clients must check `ok`. Sessions whose names start with `_` are internal: not l
 | `POST /api/undo` | `{ "seq", "view", "delta" }` restores the XML from before the last edit |
 | `POST /api/note` body `{ "text" }` | `{ "seq" }` adds a note-for-the-agent to the change log |
 | `POST /api/load` body `{ "input", "name"? }` (code, pobb.in/pastebin link or XML; never a local file) | `{ "seq", "view" }` |
+| `GET /api/power?metric=&kind=&top=&max_cost=&sort=` | `pob power` output (same shape, no `verify`): `{ metric, score, dps_stat, kind, max_cost, base, results: [{ id, name, type, cost, path, gain, gain_per_point, dps_pct, ehp_pct, delta, node_stats }], evaluated, skipped, seconds, build_unchanged }`. Defaults as the CLI: `metric=both` (`dps`, `ehp`, `both`), `kind=major` (`notable`, `keystone`, `major`, `all`; `all` defaults `max_cost` to 6), `top=15` (1–200), `sort=per-point` (`per-point`, `total`). Slow: 4–6 s |
+| `POST /api/whatif` body `{ "kind", ... }` | `pob what-if` output: `{ before, after, delta: { stat: { before, after, change, pct } }, build_unchanged, restored, ... }`. Kinds: `item` `{ text, slot? }` (adds `slot`, `item`, `replaces`, `unsupported_lines`, `notes`), `alloc` / `dealloc` `{ nodes: [id or name] }`, `gem` `{ group_index, gem_index, level?, quality?, enabled?, name? }`, `config` `{ values: { var: value or null } }` (null = default) |
+| `GET /api/mastery?node=ID` | `pob mastery`: `{ id, name, allocated, reachable, selected, effects: [{ id, stats, selected?, taken_by? }] }` |
+| `GET /api/underbuilt` | `pob underbuilt` (empty slots, jewel sockets, flasks, anoint, weapon numbers, `flags`) |
 
 `POST /api/cmd` accepts only these bridge commands (anything else → error):
 
@@ -76,7 +88,7 @@ Clients must check `ok`. Sessions whose names start with `_` are internal: not l
 | `alloc_nodes` / `dealloc_nodes` | `{ "nodes": [id or name, ...] }` (PoB pathing allocates the path) |
 | `set_config` | `{ "values": { "var": value or null } }` (null resets to default) |
 | `set_main_skill` | `{ "group_index", "active_index"? }` |
-| `set_gem` | `{ "group_index", "gem_index", "level"?, "quality"?, "enabled"? }` |
+| `set_gem` | `{ "group_index", "gem_index", "level"?, "quality"?, "enabled"?, "name"? }` (`name` swaps the gem for another, keeping its socket; PoE1 supports may omit " Support") |
 | `set_group` | `{ "group_index", "enabled"?, "include_full_dps"? }` |
 | `add_item` | `{ "text": "<item text as copied in game>", "slot"? }` |
 | `unequip` | `{ "slot" }` |
@@ -210,26 +222,72 @@ Reality check, Changes, Export**.
   (DPS, hit, speed, crit; Life/ES/Mana/Spirit, EHP, max hits by type, resists with over-cap,
   armour/evasion, block, suppression, regen, movement). After an edit each changed stat shows its
   delta (green better, red worse; "better" is per-stat).
-- Tree: canvas, pan (drag) and zoom (wheel, pinch, buttons), fit-to-allocated on load, arcs for
-  same-orbit edges, node sizes by type, allocated path highlighted, ascendancy nodes drawn, hover
-  tooltip (name + stat lines), search box that highlights matches, click to allocate or deallocate
-  (live mode), points used / available. Reasonable at 2.3k–5k nodes.
+- Tree: canvas, pan (drag) and zoom (wheel, pinch, buttons), fit-to-allocated on load (the class
+  start from `classes[].start_node` when nothing is allocated), arcs for same-orbit edges, node sizes
+  by type, allocated path highlighted, ascendancy nodes drawn, hover tooltip (name + stat lines),
+  search box that highlights matches, click to allocate or deallocate (live mode), points used /
+  available (`points_used` / `points_max`). Reasonable at 2.3k–5k nodes.
+  - **Tree spec switcher** above the tree (dropdown, `+` new copy, `✎` rename, `🗑` delete). New,
+    rename and delete confirm inline (no `prompt()`/`confirm()`); they send `new_set`, `rename_set`,
+    `delete_set`, `use_set` with `kind: "spec"`.
+  - **Masteries (PoE1):** clicking a mastery node (one with `me`) opens a picker of its effects. In live
+    mode the choices come from `GET /api/mastery` (`taken_by` disables effects chosen on another
+    mastery, `reachable: false` warns); in static mode from `tree.nodes[].me` minus `view.masteries`.
+    Picking sends `set_mastery`; an allocated mastery shows its current effect and a Deallocate button.
+    The tooltip of an allocated mastery shows the chosen effect's lines.
+  - **Cluster jewels:** `view.cluster_nodes` / `cluster_edges` / `cluster_groups` are drawn as an
+    overlay rebuilt when they change (arcs round the subgraph centre with `orbit_radii[o]`); tree-layout
+    nodes with `proxy: true` are not drawn, and a cluster node with a tree-layout id replaces it. The
+    socketed jewel's name is drawn at the subgraph centre and shown in the node tooltip. Cluster
+    nodes are searchable and allocate / deallocate by id like any node; the decorative centre is
+    not clickable.
+  - **Weapon sets (PoE2, `weapon_sets.passives`):** set 1 / set 2 passives get coloured rings
+    (legend), points per set (`points_used[i]` / `points_max`) next to the passive points, a `1 | 2`
+    switch (`set_weapon_set`) and an "Alloc: normal / set 1 / set 2" selector that adds
+    `weapon_set` to `alloc_nodes`.
+  - **Node power panel** (`Power` button): metric (DPS + eHP, DPS, eHP) and node kind, Run calls
+    `GET /api/power` (progress with elapsed seconds; the header spinner runs and polling pauses).
+    Results list rank, name, cost, gain, gain per point and DPS / eHP %; the top nodes get numbered
+    rings on the tree; clicking a row centres it; Allocate sends `alloc_nodes` (with the weapon-set
+    alloc mode). The list is marked "stale, re-run" once `build_rev` changes.
 - Skills: socket groups with gems (support vs active styling, level/quality editable, enable toggles,
   include-in-Full-DPS, set main skill), add a group from pasted text, remove a group.
-- Items: equipped slots grid like PoB's item list, item card with rarity colour, implicit/explicit
-  and crafted mods, unsupported lines flagged, paste item text to equip into a slot, unequip.
+  - **Skill set switcher** in the header (`kind: "skill_set"`).
+  - **Gem swap:** `⇄` on a gem opens a name input; Enter / Swap sends `set_gem` with `name`.
+  - **Item slot per group:** a dropdown sends `set_group_slot` (`""` = no slot). Groups show a
+    `Set 1` / `Set 2` tag from `weapon_set`, and "inactive set" (dimmed) when `slot_enabled` is false.
+- Items: equipped slots grid like PoB's item list, item card with rarity colour, paste item text to
+  equip into a slot, unequip.
+  - **Mods by kind** from `view.items[].mods[]`: sections like PoB's tooltip (enchant / rune /
+    scourge / crucible; implicit / synthesised / eater / exarch / crafted-implicit; explicit and the
+    rest), PoB's colours (enchant, rune and crafted light blue, fractured, scourge, crucible,
+    desecrated, mutated, custom), a small label for special kinds and anoints, `inactive` lines
+    hidden, multi-line mods split, `unsupported` lines flagged, a red **Corrupted** line from
+    `corrupted`. Items whose mods carry no `kind` fall back to parsing the raw item text.
+  - **Item set switcher** (`kind: "item_set"`) and a weapon-set / weapon-swap `1 | 2` switch in the
+    header; weapon slots show `Set N` tags and the inactive set's slots are dimmed.
+  - **What-if:** next to Equip, sends `POST /api/whatif` `{ kind: "item", text, slot? }` and shows the
+    stat delta table (key stats first, others folded), what it replaces, ignored lines, PoB notes and a
+    warning when the slot belongs to the inactive weapon set; "Equip in <slot>" then sends `add_item`.
 - Config: PoB's options grouped by section with search and a "changed only" filter; check / count /
-  list inputs; set options marked; reset to default.
-- Reality check: findings (verdict, confidence, severity-sorted list, upgrade plan) and audit results
-  (each inflated config with its % effect, flasks, boss presets) as horizontal bars.
+  list inputs; set options marked; reset to default. **Config set switcher** in the bar
+  (`kind: "config_set"`).
+- Reality check: findings (verdict, confidence, severity-sorted list, upgrade plan); **Build checks**:
+  `validate` issues (severity-sorted; `pob` = reported by PoB itself; includes the trigger and mana
+  sustain checks) and **under-built gear** (`underbuilt` flags, empty slots, jewel sockets, flasks,
+  anoint, weapon DPS) from `GET /api/validate` + `GET /api/underbuilt` (fetched when the tab opens) or
+  `audit.underbuilt`; and audit results (each inflated config with its % effect, flasks, boss
+  presets) as horizontal bars. Audit, checks, power and what-if remember the `build_rev` they were
+  computed at and show **"stale, re-run"** when the view's `build_rev` differs.
 - Changes: the change log (source, summary, delta), "note for the agent" box, Undo.
 - Export: Copy PoB code (clipboard on click, with a select-all textarea fallback), download `.xml`
   where downloads work (live mode), and in static mode the requested-changes list to copy.
 - Works at 400 px wide and beside a chat (~700 px). Dark theme by default; Light and Auto
   (follow the system) are opt-in from the header and remembered. No external requests in static
   mode except optional Google Fonts with fallbacks.
-- Static mode keeps the controls but queues each edit as a requested change (Export tab, Copy).
-- Mastery nodes: clicking one offers its effects (`tree.nodes[].me`, minus effects taken in
-  `view.masteries`) and sends `set_mastery` (or `alloc_nodes` with `effect`).
+- Static mode keeps the controls but queues each edit as a requested change (Export tab, Copy),
+  including mastery picks, set operations, weapon-set switches, slot bindings and gem swaps. Power
+  and what-if need the engine: Run and What-if are disabled with a short explanation; a report made
+  with `--power` shows the embedded top-10 list (its Allocate buttons queue requests).
 - All build text (item names, mods, labels, notes) is treated as untrusted: set via `textContent`
   or escaped.
