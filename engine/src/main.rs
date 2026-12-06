@@ -361,6 +361,7 @@ enum PobCmd {
     Core(cmd_core::Cmd),
     #[command(flatten)]
     GameData(cmd_data::Cmd),
+    #[command(flatten)]
     State(cmd_state::Cmd),
     /// Close the session
     Close,
