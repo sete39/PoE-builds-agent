@@ -159,6 +159,23 @@ CHECK2='w=d["weapon_sets"]; assert w["active"]==2 and 21336 in w["nodes"]["2"] a
 "$A" pob -s st2b save | grep -q '<WeaponSet2 '
 "$A" pob -s st2b close >/dev/null
 
+echo "== build UI: read-only HTTP routes are not logged"
+"$A" ui -s st2 --no-open >/dev/null
+python3 - "$("$A" paths | j 'print(d["home"])')/daemon.json" <<'PY'
+import json, sys, urllib.request, urllib.error
+info = json.load(open(sys.argv[1])); base = f"http://127.0.0.1:{info['port']}/api/"
+op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+def req(path, body=None, token=info["token"]):
+    r = urllib.request.Request(base + path + "&session=st2", None if body is None else json.dumps(body).encode(), {"X-Poe-Token": token}, method="GET" if body is None else "POST")
+    try: return json.load(op.open(r, timeout=120))
+    except urllib.error.HTTPError as e: return {"status": e.code, **json.load(e)}
+seq = req("changes?")["result"]["seq"]
+w = req("whatif?", {"kind": "config", "values": {"enemyIsBoss": "Pinnacle"}}); assert w["ok"] and w["result"]["build_unchanged"], w
+assert req("underbuilt?")["ok"] and req("whatif?", {"kind": "lua", "code": "x"})["ok"] is False
+assert req("power?", token="bad")["status"] == 403 and req("whatif?")["status"] == 405
+assert req("changes?")["result"]["seq"] == seq
+PY
+
 echo "== state: daemon restart restores masteries, clusters, sets, weapon sets"
 REV=$("$A" pob -s st1 view | j 'print(d["build_rev"])')
 "$A" daemon stop >/dev/null
