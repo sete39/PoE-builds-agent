@@ -111,6 +111,10 @@ poe-agent pob what-if alloc "<Notable>" -s draft              # exact delta befo
 poe-agent pob what-if dealloc "<Notable>" -s draft            # what you lose by dropping it
 ```
 
+Rank only once the weapon and core gear are in (step 5). On a gearless skeleton the base DPS is
+tiny and the rankings mislead: on a bare Spectral Throw skeleton, `power` put bleed nodes and
+`supports-for` put Decay at the top. Re-run both after gear is complete.
+
 Links: `poe-agent pob supports-for "<main skill>" --top 10 -s draft` ranks every legal support
 by PoB DPS when it is added to the skill's group. Swap a support and measure with
 `pob what-if gem --group G --gem N --name "<support>"`, then apply with
@@ -214,7 +218,10 @@ before delivering, in roughly this order of value:
 4. **Gear damage mods** per slot from `gear.md` / `pob trade-query` weights; test with
    `pob what-if item`.
 5. **Jewels, anoint, flasks** (step 5).
-6. **Masteries** (PoE1): `pob mastery <node>` and `pob what-if` before/after `pob alloc --effect`.
+6. **Masteries** (PoE1): `pob mastery <node>` lists the effects. `what-if` and `power` don't
+   cover masteries, so measure in the session: `pob stats`, `pob alloc <node> --effect <id>`,
+   `pob stats` again; try another effect with `pob set-mastery <node> <effect>`; `pob dealloc
+   <node>` if none pays off.
 7. Missing multipliers for the archetype: penetration/exposure, curses (applied in a way that
    works), auras/heralds, conversion (`damage-scaling.md`).
 
