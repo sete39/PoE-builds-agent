@@ -117,7 +117,8 @@ movement speed).
   "ascendancy_points_expected": 8,   // PoE1 only: labs by level from PoB's lab hints (33/55/68/75 → 2/4/6/8); PoE2 null
   "masteries": [ { "id": 50757, "name": "Evasion Mastery", "effect": 28676,
                    "stats": ["100% increased Evasion Rating from Equipped Body Armour"] } ],
-  // Cluster jewels: generated nodes (ids >= 65536 or medium-socket ids) are NOT in tree-layout.
+  // Cluster jewels: generated nodes (ids >= 65536) are NOT in tree-layout; medium/small cluster sockets
+  // are, but flagged `proxy: true` and placed where PoB hides them.
   // view.allocated contains their ids. Draw them like tree nodes: same keys as tree-layout nodes,
   // `g` is the subgraph id (centre in cluster_groups), `o` an orbit index into tree-layout orbit_radii.
   "cluster_nodes": [ { "id": 65898, "x": 5055, "y": -7869, "n": "Repeater", "t": "N",
@@ -160,7 +161,8 @@ item-level `corrupted: true` is all it knows.
 `pob tree-layout` additions (still static per tree version, cached): mastery nodes carry
 `me: [{ "id", "sd" }]` (their effect choices; an effect is unavailable when another allocated mastery in
 `view.masteries` has it); PoE2 class starts carry `cls: [classIndex, ...]` (one start serves two classes;
-PoE1 keeps a number); `classes[].start_node` for both games; `proxy: true` on cluster proxy nodes.
+so `cls` is a number in PoE1 and an array in PoE2: find a class's start with `classes[].start_node`
+rather than comparing `cls`); `classes[].start_node` for both games; `proxy: true` on cluster proxy nodes.
 
 Read-only CLI equivalents: `pob mastery <node>` (choices with `taken_by`), `pob clusters`, `pob specs`,
 `pob item-sets`, `pob skill-sets`, `pob config-sets`, `pob weapon-set`.

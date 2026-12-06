@@ -27,6 +27,14 @@ end
 ---------------------------------------------------------------------------
 -- Masteries (PoE1)
 ---------------------------------------------------------------------------
+-- Regular passive points as PoB shows them: PoE2 doesn't charge the points matched across both
+-- weapon sets (Build.lua: used − min(set 1, set 2)).
+local function normalPoints(spec)
+	local used, _, _, _, ws1, ws2 = spec:CountAllocNodes()
+	if spec.allocMode ~= nil then used = used - math.min(ws1 or 0, ws2 or 0) end
+	return used
+end
+
 local function isMastery(node)
 	return node and node.type == "Mastery" and node.masteryEffects and #node.masteryEffects > 0
 end
@@ -102,7 +110,7 @@ function C.set_mastery(args)
 	applyMastery(node, eff)
 	B().spec:AddUndoState()
 	ctx.recalc()
-	local used = B().spec:CountAllocNodes()
+	local used = normalPoints(B().spec)
 	local verb = before and before ~= eff and "Changed mastery " or "Allocated mastery "
 	return { id = node.id, name = node.dn, effect = { id = eff, stats = effectStats(eff) }, points_used = used,
 		_summary = verb .. masteryLabel(node, eff) }
@@ -152,9 +160,16 @@ function C.alloc_nodes(args)
 	if #masteries > 0 then
 		spec:AddUndoState()
 		ctx.recalc()
-		res.points_used = (spec:CountAllocNodes())
 	end
+	res.points_used = normalPoints(spec)
 	res.weapon_set = ws
+	return res
+end
+
+local baseDealloc = C.dealloc_nodes
+function C.dealloc_nodes(args)
+	local res = baseDealloc(args)
+	res.points_used = normalPoints(B().spec)
 	return res
 end
 
@@ -511,14 +526,14 @@ function C.view(args)
 	local b = B()
 	local spec = b.spec
 	-- Points (PoB's own budget for the level; PoE2: normal points exclude the matched weapon-set points)
-	local used, ascUsed, _, _, ws1, ws2 = spec:CountAllocNodes()
+	local _, _, _, _, ws1, ws2 = spec:CountAllocNodes()
 	local pmax, pmax100, source = pointsBudget(b)
 	v.points_max, v.points_max_at_100, v.points_source = pmax, pmax100, source
 	v.ascendancy_points_max = 8
 	v.ascendancy_points_expected = ascendancyExpected(b.characterLevel or 100)
 	if spec.allocMode ~= nil then
 		ws1, ws2 = ws1 or 0, ws2 or 0
-		v.points_used = used - math.min(ws1, ws2)
+		v.points_used = normalPoints(spec)
 		local nodes = { ["1"] = {}, ["2"] = {} }
 		for id, n in pairs(spec.allocNodes) do
 			if n.allocMode == 1 or n.allocMode == 2 then table.insert(nodes[tostring(n.allocMode)], id) end
