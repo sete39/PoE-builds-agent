@@ -127,7 +127,8 @@ candidates with `pob what-if item` rather than trusting the table.
 
 `underbuilt` flags a missing anoint on PoE2 too. Rank candidates with
 `pob power --kind notable --metric dps --sort total` (an upper bound: it includes path nodes),
-then check `Allocates <Notable> (enchant)` on the amulet with `pob what-if item`.
+then check `Allocates <Notable> (enchant)` on a copy of the current amulet (every other line
+identical) with `pob what-if item`.
 [unverified: which notables can be anointed in 0.5 and what the distilled emotions cost; check
 poe2db before recommending.]
 

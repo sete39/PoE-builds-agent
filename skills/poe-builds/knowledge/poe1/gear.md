@@ -168,7 +168,9 @@ missing anoint).
 1. Candidates: `poe-agent pob power --kind notable --metric dps --sort total --top 15 -s <s>`
    (use `--metric both` or `ehp` when the build needs defence). The gain includes the path's
    small nodes, so it is an upper bound for the anoint.
-2. Measure the real effect: put `Allocates <Notable> (enchant)` in the amulet text and run
+2. Measure the real effect: copy the current amulet's text (`pob view`, its `raw`), add only
+   the line `Allocates <Notable> (enchant)` (Ctrl+C format) or `{enchant}Allocates <Notable>`
+   inside the implicit count (PoB format), keep every other line identical, and run
    `pob what-if item amulet.txt --slot Amulet`. Keep the best.
 3. Keystones, masteries, ascendancy and cluster notables can't be anointed, and not every
    notable has an oil recipe [unverified: check the recipe on poewiki before recommending].
@@ -183,7 +185,9 @@ missing anoint).
 2. Quicksilver (movement) with an ailment-immunity suffix (freeze/chill or ignite).
 3. Defensive: Granite (armour), Jade (evasion), Basalt, Amethyst (chaos res).
 4. Offensive or defensive: Diamond (lucky crits), Silver (Onslaught), Sulphur, or a unique
-   (Bottled Faith, Dying Sun, Taste of Hate...) that `what-if` justifies.
+   (Bottled Faith, Dying Sun, Taste of Hate...). `what-if item` on a flask shows only its
+   passive effects (PoB doesn't count a newly equipped flask as active), so judge flask value
+   by uptime and the build's needs, not by a what-if number.
 5. The remaining ailment (shock, poison) or a second recovery flask.
 
 Ailment suffixes from `pob mods --base "Quicksilver Flask"`: `Immunity to Bleeding and

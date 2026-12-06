@@ -73,8 +73,10 @@ poe-agent pob stats --fields CombinedDPS,FullDPS,Life,EnergyShield,TotalEHP,Phys
 
 Take from the reference, and write down:
 
-- **Realistic numbers** (Pinnacle preset, unrealistic assumptions off): DPS, life/ES, max hits.
-  These are what your build is compared against. For a similar-archetype reference, compare
+- **Realistic numbers** (Pinnacle preset, unrealistic assumptions off, **flasks off**: use the
+  audit's `assumptions` entry with `kind: "flasks"`, because flasks you add are inactive and
+  your own numbers exclude them): DPS, life/ES, max hits. These are what your build is
+  compared against. For a similar-archetype reference, compare
   orders of magnitude, not exact figures.
 - **Damage sources**: where its damage comes from (weapon, flat added, conversion, key unique,
   ascendancy, auras/heralds, curses and exposure, and how each is applied).
@@ -152,9 +154,9 @@ poe-agent pob underbuilt -s draft
 
 `flags` must be empty. Also check by hand what `underbuilt` doesn't:
 
-- Main skill in the item with the most links (PoE1: 6-link body or two-hander at mid budget and
-  above, 5-link at starter [heuristic]); every gem level 20 (spells/minions: 20 or higher;
-  `pob gem` shows what levels are worth).
+- Main skill group size: the skill plus 5 supports at mid budget and above (PoE1 6-link),
+  plus 4 at starter [heuristic]. `underbuilt` doesn't count links. Every gem level 20
+  (spells/minions: 20 or higher; `pob gem` shows what levels are worth).
 - Auras/heralds/buffs the archetype normally runs are in, and reservation fits (`validate`).
 - All passive and ascendancy points spent; masteries chosen (PoE1).
 
@@ -188,7 +190,15 @@ poe-agent pob audit -s draft
 ```
 
 Run the full `workflows/review-build.md` audit on your own build: reset every assumption the
-build can't keep up on a boss, set `enemyIsBoss=Pinnacle`, and record realistic numbers. **Hold
+build can't keep up on a boss, set `enemyIsBoss=Pinnacle`, and record realistic numbers.
+
+A build made with `pob new` starts with no config at all: no charges, no exposure, no curse on
+the enemy, no buffs. That reads low for a reason that isn't the build. Turn on what the build
+really sustains on a boss, each with a named source in the build (a charge generator, the
+exposure applicator, the curse and how it's applied, Onslaught from a flask only if you count
+flasks). Options: `pob config-options`. Measure each with `pob what-if config key=value` first,
+then set it with `pob config key=value`, and list every enabled option with its source in the
+delivery. **Hold
 your own build to the same standard as anyone else's.** Flasks added through the engine are
 inactive, so your numbers are the flasks-off floor.
 
@@ -217,7 +227,8 @@ before delivering, in roughly this order of value:
 3. **Tree**: `pob power --metric dps` (or `both`), then `pob what-if alloc`.
 4. **Gear damage mods** per slot from `gear.md` / `pob trade-query` weights; test with
    `pob what-if item`.
-5. **Jewels, anoint, flasks** (step 5).
+5. **Jewels and anoint** (step 5). Flasks are needed for completeness and ailment cover, but
+   they won't move the gate number (added flasks are inactive in PoB).
 6. **Masteries** (PoE1): `pob mastery <node>` lists the effects. `what-if` and `power` don't
    cover masteries, so measure in the session: `pob stats`, `pob alloc <node> --effect <id>`,
    `pob stats` again; try another effect with `pob set-mastery <node> <effect>`; `pob dealloc
@@ -251,9 +262,25 @@ poe-agent pob specs -s draft                                 # list; switch with
 poe-agent pob item-sets -s draft                             # switch with: pob item-set use <index>
 ```
 
-Character level is one value for the whole build: set `pob level <n>` for the stage before you
-read its stats, then set it back to the target. Before exporting, make the target stage's tree,
-item and skill sets active.
+`spec new` copies the active tree with all its points, and `item-set new` / `skill-set new`
+copy the active gear and gems. Character level is one value for the whole build. For each
+earlier stage:
+
+1. Switch to its sets and run `pob level <n>` for the stage.
+2. Remove points with `pob dealloc <node>` (it removes dependent nodes too) until
+   `points_used` ≤ `points_max` and `ascendancy_points_used` ≤ `ascendancy_points_expected` in
+   `pob view`. **`validate` does not flag too many points for the level**, so check `pob view`.
+3. Set gem levels the character level allows (`pob gem "<gem>" --levels ...` shows the level
+   requirement; `pob set-gem --group G --gem N --level L`). `validate` doesn't flag these either.
+4. Replace gear with the stage's budget (`add-item` in that item set), then `underbuilt`,
+   `validate` and the realistic numbers for that stage.
+
+Afterwards set the level back to the target and make the target's tree, item and skill sets
+active before exporting (the saved code keeps every set; checked by reloading it).
+
+Budget: also give the user a ladder when the budget is open (starter / mid / endgame): what
+each step buys, what it costs (`market price`, trade URLs for rares) and what it unlocks
+(`knowledge/principles/budget-progression.md`).
 
 Levelling: most players need a path, not just an endgame snapshot. Levelling skills and when to
 switch, tree order (what to take first: life/defence vs damage), key levelling uniques, labs or

@@ -33,12 +33,13 @@ Adds 7 to 14 Physical Damage to Attacks
   explicits. A wrong count shifts lines between the two: with `Implicits: 2` above,
   `+60 to maximum Life` becomes an implicit. With no `Implicits:` line, every mod is an explicit.
 - Line prefixes mark the mod type: `{crafted}`, `{fractured}`, `{enchant}` (put enchants
-  inside the implicit count, e.g. an anoint), `{rune}` and `{desecrated}` (PoE2).
+  inside the implicit count, e.g. `{enchant}Allocates Acuity` for an anoint), and on PoE2
+  `{rune}` (inside the implicit count) and `{desecrated}`. All were checked as input.
 - Property lines: `Quality: 20`, an influence line such as `Shaper Item` or `Hunter Item`
   (before `Item Level:`), and `Corrupted` as the last line.
 - A roll range such as `(20-24)% increased ...` is kept as a range and PoB uses the middle
   roll (`{range:0.5}`). Write a number when you want a specific roll, or prefix the line with
-  `{range:1}` for the top roll.
+  `{range:1}` for the top roll (`{range:0}` for the bottom).
 
 ## Format 2: in-game copy (Ctrl+C)
 

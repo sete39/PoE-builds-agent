@@ -93,7 +93,7 @@ poe-agent pob mods --base "<base>" [--ilvl N --type prefix|suffix --influence sh
 poe-agent pob ascendancy "<name>" [--game g] # notables with full text
 poe-agent pob compare <buildA> <buildB>
 poe-agent pob save [--code] [--out file]    # export: PoB import code or XML
-poe-agent pob set-gem --group G --gem N [--level L --quality Q --enabled B] | set-group --group G [--enabled B --full-dps B]
+poe-agent pob set-gem --group G --gem N [--level L --quality Q --enabled B --name "<gem>"] | set-group --group G [--enabled B --full-dps B]
 poe-agent pob view | tree-layout | config-options   # full build / tree / config data as JSON
 poe-agent ui [-s name]                       # live PoB-like page on 127.0.0.1 (same session as yours)
 poe-agent pob changes [--since N]            # what the person changed in the UI, and their notes to you

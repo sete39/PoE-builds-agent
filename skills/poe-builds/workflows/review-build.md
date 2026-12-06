@@ -91,6 +91,9 @@ Every fix you recommend gets a measured effect, not a guess:
   `pob what-if gem --group G --gem N --name "<support>"` for the swap.
 - Items: `poe-agent pob what-if item <file> --slot "<slot>"` before recommending any item.
 - Config claims: `pob what-if config key=value`.
+- Rare upgrades: `pob trade-query --slot "<slot>"` gives PoB's stat weights for the slot and a
+  starting trade search URL (built locally; PoE1 URL format unconfirmed, so check it opens);
+  crafting targets come from `pob mods --base "<base>" --ilvl 86 --craft --game <g>`.
 
 These are read-only; the build stays as it was.
 
