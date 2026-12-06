@@ -5,6 +5,7 @@ mod changelog;
 mod cmd_core;
 mod cmd_data;
 mod cmd_state;
+mod cmd_whatif;
 mod daemon;
 mod lua_ext;
 mod luafix;
@@ -366,6 +367,8 @@ enum PobCmd {
     GameData(cmd_data::Cmd),
     #[command(flatten)]
     State(cmd_state::Cmd),
+    #[command(flatten)]
+    Whatif(cmd_whatif::Cmd),
     /// Close the session
     Close,
 }
@@ -704,6 +707,7 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
         PobCmd::Core(c) => cmd_core::run(c, session),
         PobCmd::GameData(c) => cmd_data::run(c, session),
         PobCmd::State(c) => cmd_state::run(c, session),
+        PobCmd::Whatif(c) => cmd_whatif::run(c, session),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }
 }

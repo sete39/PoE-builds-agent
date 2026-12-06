@@ -36,7 +36,7 @@ echo "== current-tree fixtures"
 "$A" pob -s smoke3 load "$F/poe1/deadeye-la-3.30.xml" | j 'assert d["info"]["ascendancy"]=="Deadeye", d'
 "$A" pob -s smoke3 view | j 'assert d["tree_version"]=="3_30" and len(d["skills"])==3 and not any(g.get("unknown") for s in d["skills"] for g in s["gems"]), d["tree_version"]'
 printf 'Rarity: RARE\nTest Loop\nAmethyst Ring\nItem Level: 84\nImplicits: 1\n+20%% to Chaos Resistance\n+50 to maximum Life\n' | "$A" pob -s smoke3 add-item - --slot "Ring 2" | j 'assert d["name"].startswith("Test Loop"), d'
-"$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"]'
+"$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"] and "whatif" in d["extensions"]'
 "$A" pob -s smoke3 lua 'local c=build.configTab; local l=c.configSets[c.activeConfigSetId].customModsList; l[1].text="100% more Damage"; l[1].enabled=true; c:BuildModList(); build.buildFlag=true; runCallback("OnFrame"); return true' >/dev/null
 "$A" pob -s smoke3 audit | j 'e=[a for a in d["assumptions"] if a["kind"]=="custom_mods"]; assert e and e[0]["effect_when_reset"]["CombinedDPS"]["pct"] < -40, d["custom_mods"]'
 "$A" pob -s smoke3 ext-ping | j 'assert "data" in d["extensions"]'
@@ -59,12 +59,25 @@ printf 'Cast when Damage Taken 1/0 1\nVulnerability 20/0 1\nEnduring Cry 20/0 1\
 "$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Arcane Surge Support" | j 'assert d["gem"]["name"]=="Arcane Surge", d'
 ! "$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Not A Gem" >/dev/null 2>&1 || { echo "bad gem name accepted"; exit 1; }
 "$A" pob -s smoke3 changes | j 'assert d["changes"][-1]["summary"].endswith("swapped for Arcane Surge"), d["changes"][-1]'
+
+echo "== what-if / node power / trade-query (read-only; --verify re-applies for real in a scratch session)"
+TOP=$("$A" pob -s smoke3 power --top 3 --verify 1 | j 'r=d["results"]; v=d["verification"]["results"][0]
+assert len(r)==3 and d["build_unchanged"] and r[0]["gain_per_point"]>=r[1]["gain_per_point"], d
+assert v["match"] and v["restored_after_dealloc"], v
+print(r[0]["id"])')
+"$A" pob -s smoke3 what-if alloc "$TOP" --verify | j 'assert d["verification"]["match"] and d["build_unchanged"] and d["restored"]["xml_identical"] and d["delta"], d'
+printf 'Rarity: RARE\nWhat If Loop\nAmethyst Ring\nImplicits: 1\n+20%% to Chaos Resistance\n+90 to maximum Life\n' | "$A" pob -s smoke3 what-if item - --slot "Ring 1" --verify | j 'assert d["verification"]["match"] and d["build_unchanged"] and d["slot"]=="Ring 1", d'
+"$A" pob -s smoke3 what-if config enemyIsBoss=None | j 'assert d["delta"]["CombinedDPS"]["change"]>0 and d["restored"]["xml_identical"], d'
+"$A" pob -s smoke3 trade-query --slot Helmet --league Standard --max-price 5 | j 'assert d["url"].startswith("https://www.pathofexile.com/trade/search/Standard/") and d["url_weight_filters"]>0 and d["build_unchanged"], d'
 "$A" pob -s smoke3 close >/dev/null
 "$A" pob -s smoke4 load "$F/poe2/infernalist-fireball-0.5.xml" | j 'assert d["info"]["ascendancy"]=="Infernalist", d'
 # Flame Wall is not in the main group: ranking switches the main skill temporarily.
 rank_fw() { "$A" pob -s smoke4 supports-for "Flame Wall" --top 3 | j 'assert d["socket_group"]["index"]==2 and d["base_dps"]>0 and len(d["supports"])==3, d'; }
 same_build smoke4 rank_fw
 "$A" pob -s smoke4 ascendancy Infernalist | j 'assert d["tree_version"]=="0_5" and d["_game"]=="poe2"'
+TOP2=$("$A" pob -s smoke4 power --top 3 | j 'assert len(d["results"])==3 and d["build_unchanged"], d; print(d["results"][0]["id"])')
+"$A" pob -s smoke4 what-if alloc "$TOP2" --verify | j 'assert d["verification"]["match"] and d["build_unchanged"], d'
+"$A" pob -s smoke4 trade-query --slot Helmet --league Standard | j 'assert d["url"].startswith("https://www.pathofexile.com/trade2/search/poe2/Standard?q=") and d["url_weight_filters"]>0, d'
 "$A" pob -s smoke4 close >/dev/null
 
 echo "== game data (no build needed)"

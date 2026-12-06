@@ -170,3 +170,51 @@ Gaps in PoB's data: tiers are not stored (derived per affix type and stat, highe
 desecrated mod pool is not included in `mods`; PoE1 Viscera and PoE2 Transcendent Limb bases have no
 mod pool in PoB. Ranked support gains are PoB's numbers for one support added alone at its max
 natural level (legacy and imbued-only supports are left out unless asked for).
+
+## What-if and node power
+
+Read-only analysis in `engine/lua/ext/whatif.lua` + `engine/src/cmd_whatif.rs`. None of these
+commands is in `changelog::UI_COMMANDS`; they never call `recalc()` and leave the build as found.
+
+| Command | How PoB evaluates it |
+|---|---|
+| `pob power [--metric dps\|ehp\|both] [--top N] [--max-cost K] [--kind notable\|keystone\|major\|all] [--sort per-point\|total] [--verify N]` | One `calcFunc({ addNodes = node + its path })` per unallocated candidate, the same call as `CalcsTab:PowerBuilder`'s path power. Gain is % DPS (FullDPS when the build has Full DPS groups, else CombinedDPS + minion CombinedDPS), % TotalEHP, or their sum; `gain_per_point` divides by the path cost. Skips masteries, ascendancy nodes and multiple-choice nodes. Default `--kind major` (notables + keystones); `all` defaults to `--max-cost 6`. |
+| `pob what-if item <file\|-> [--slot S]` | `calcFunc({ repSlotName, repItem })` (item gets `NormaliseQuality` like `add-item`). Without `--slot`, the first slot the item fits. |
+| `pob what-if alloc <nodes...>` / `dealloc <nodes...>` | `addNodes` with each node's path (later nodes path through earlier ones, same 0-1 BFS rules as `PassiveSpec`), or `removeNodes` with the node and its dependents. On PoE2, attribute nodes on a path count as the attribute the real allocation would pick (`spec.attributeIndex`, Strength by default), using switched copies so `spec.hashOverrides` is untouched. |
+| `pob what-if gem --group G --gem N [--level L] [--quality Q] [--enabled B] [--name GEM]` | No override exists: the gem instance is changed in memory, `calcFunc({})` runs, every field is put back. This is PoB's `GemSelectControl:CalcOutputWithThisGem` pattern. |
+| `pob what-if config key=value ...` | Config input changed in memory, `BuildModList()`, `calcFunc({})`, input restored, `BuildModList()`. |
+| `pob trade-query --slot S [--max-price N --currency C --league L --weights Stat=w,...]` | PoB's `TradeQueryGenerator`: `ExecuteQuery`/`GenerateModWeights` test every mod in the bundled `Data/QueryMods.lua` for the slot's category at mid roll on a blank base with `calcFunc({ repSlotName, repItem })`, and `FinishQuery` assembles the weighted-sum query. Default stat weights are PoB's (FullDPS 1, TotalEHP 0.5). The generator's constructor is never run (it only downloads when `QueryMods.lua` is missing), `launch.DownloadPage` is blocked for the call, and the engine builds the URL itself. **No request goes to pathofexile.com.** PoE1 uses PoB 2.69's URL format (`/trade/search/<league>/<base64url(gzip(query))>`). PoE2 uses PoB-PoE2's (`/trade2/search/poe2/<league>?q=<json>`). |
+
+Output: `before`, `after` and `delta` (`{stat: {before, after, change, pct}}`), or ranked
+`results` for power, plus the proof fields below.
+
+Validation, at three levels:
+
+1. **Every call:** the engine compares the session's full `stats --all` before and after
+   (`build_unchanged`, and it is an error if they differ).
+2. **Bridge proof:** after measuring, `calcFunc({})` must equal the calculator's base output
+   (`restored.calc_matches_base`). Gem and config also check that `SaveDB` XML is byte-identical
+   (`restored.xml_identical`). `base_matches_main` checks that the calculator's base equals
+   `mainOutput` on every stat both produce.
+3. **`--verify`:** the session's XML is loaded into a scratch session (`_whatif_verify`) and the change
+   is applied for real there (`alloc_nodes`, `add_item` in the chosen slot, `set_gem`, `set_config`;
+   for power: alloc → stats → dealloc the path → stats). The real deltas are compared with the
+   predicted ones (`max_relative_error`, `match` below 1e-9 and at least one stat compared). A gem swap (`--name`) is applied for
+   real by setting the gem id the way PoB's gem picker does, then running `set_gem`, which calls
+   `ProcessSocketGroup` and recalculates. On both fixtures the error was 0.0 for every subcommand.
+
+Timings (release build, warm daemon): power with `--kind major` takes about 3.6 s on the PoE1 3.30
+fixture (462 candidates) and 4.2 s on the PoE2 0.5 fixture (825 candidates). `--kind all` takes
+7.5 s on PoE1 (1025 candidates within 6 points) and 16 s for the whole tree. With one Full DPS group
+it takes about 6 s, with two about 11 s: each group adds a calc pass per candidate. trade-query
+takes about 1.5 s per slot.
+
+Limits: masteries (PoE1 effect choice), ascendancy nodes and cluster-jewel notables aren't ranked.
+Radius or timeless jewels that transform tree nodes are evaluated without the transformation (PoB
+needs a cloned spec for that). Flask slots give no trade weights, because PoB's generator doesn't
+value flask mods, and `what-if item` on a flask shows only passive effects, since PoB doesn't
+count a newly equipped flask as active. Jewels in tree sockets go through `repSlotName` like any
+other slot, but this hasn't been checked against a real equip. In power verification PoB can break
+a tie between two equal-cost paths differently (`same_path: false`, e.g. on cluster jewel rings).
+The numbers still match, and the scratch session removes exactly the nodes the real allocation
+added.
