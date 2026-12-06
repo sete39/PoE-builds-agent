@@ -357,6 +357,9 @@ enum PobCmd {
         /// Skip the (slow) reality-check audit
         #[arg(long)]
         no_audit: bool,
+        /// Also embed the top-10 node power list (read-only; adds a few seconds)
+        #[arg(long)]
+        power: bool,
     },
     /// List daemon sessions
     Sessions,
@@ -676,7 +679,7 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
             FindingsCmd::Set { file } => call("findings_set", json!({ "findings": read_findings(&file)? })),
             FindingsCmd::Show => call("findings_get", json!({})),
         },
-        PobCmd::Report { out, findings, no_audit } => {
+        PobCmd::Report { out, findings, no_audit, power } => {
             let view = strip_meta(call("view", json!({}))?);
             let tree = strip_meta(call("tree_layout", json!({}))?);
             let config = call("config_options", json!({}))?;
@@ -685,6 +688,18 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
                 match call("audit", json!({})) {
                     Ok(a) => boot["audit"] = strip_meta(a),
                     Err(e) => eprintln!("audit failed, report has no reality check: {e:#}"),
+                }
+            }
+            match call("validate", json!({})) {
+                Ok(v) => boot["validate"] = strip_meta(v),
+                Err(e) => eprintln!("validate failed, report has no build checks: {e:#}"),
+            }
+            if power {
+                use cmd_whatif::{Kind, Metric, Sort};
+                let cmd = cmd_whatif::Cmd::Power { metric: Metric::Both, top: 10, max_cost: None, kind: Kind::Major, sort: Sort::PerPoint, verify: 0 };
+                match cmd_whatif::run(cmd, session) {
+                    Ok(p) => boot["power"] = p,
+                    Err(e) => eprintln!("node power failed, report has no power list: {e:#}"),
                 }
             }
             let findings = match findings {
@@ -700,6 +715,7 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
             let html = webui::inject_boot(webui::APP_HTML, &boot)?;
             std::fs::write(&out, &html).with_context(|| format!("writing {out}"))?;
             Ok(json!({ "written": out, "bytes": html.len(), "audit": boot.get("audit").is_some(), "findings": boot.get("findings").is_some(),
+                "validate": boot.get("validate").is_some(), "power": boot.get("power").is_some(),
                 "changes": boot["changes"].as_array().map(|a| a.len()).unwrap_or(0) }))
         }
         PobCmd::Sessions => daemon::call(session, None, "sessions", json!({})),
