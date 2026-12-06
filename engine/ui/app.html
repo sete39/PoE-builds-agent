@@ -1481,6 +1481,7 @@ const Tree = (() => {
     }, { passive: false });
     if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
     // test hook: screen position of a node
+    cv.__focus = id => focusNode(id);
     cv.__nodeScreen = id => { const n = T && T.byId.get(id); if (!n) return null; const r = cv.getBoundingClientRect(); return { x: r.left + n.x * vs + vx, y: r.top + n.y * vs + vy }; };
     palette();
   }
