@@ -14,11 +14,21 @@ pub enum Cmd {
     ExtPing,
     /// Gear completeness: empty slots and jewel sockets, flasks, anoint, weapon DPS (also in `audit`)
     Underbuilt,
+    /// Switch a flask/charm/tincture slot on (counted in stats) or off. Engine-added flasks start off.
+    Flask {
+        /// Slot, e.g. "Flask 1"
+        #[arg(long)]
+        slot: String,
+        /// Switch it off instead
+        #[arg(long)]
+        off: bool,
+    },
 }
 
 pub fn run(cmd: Cmd, session: &str) -> Result<Value> {
     match cmd {
         Cmd::ExtPing => daemon::call(session, None, "ext_ping", json!({})),
         Cmd::Underbuilt => daemon::call(session, None, "underbuilt", json!({})),
+        Cmd::Flask { slot, off } => daemon::call(session, None, "set_flask", json!({ "slot": slot, "active": !off })),
     }
 }

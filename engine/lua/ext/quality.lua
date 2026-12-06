@@ -92,6 +92,41 @@ function commands.validate(args)
 	if lifeCost > 0 and lifeCost > (o.LifeRegenRecovery or 0) + (o.LifeLeechGainRate or 0) then
 		add("medium", string.format("Main skill costs %.0f life/s, more than life regen + leech", lifeCost))
 	end
+	-- Stage checks: passive points over the level's budget, gems above the character level.
+	local okP, errP = pcall(function()
+		local b = B()
+		local level = b.characterLevel or 100
+		if ctx.pointsBudget then
+			local budget = ctx.pointsBudget(b)
+			local used = (b.spec.allocMode ~= nil and ctx.normalPoints) and ctx.normalPoints(b.spec) or res.points_used
+			if used and budget and used > budget then
+				add("high", string.format("%d passive points allocated; a level %d character has %d (PoB's quest + level budget)", used, level, budget))
+			end
+		end
+		if ctx.gameName() ~= "poe2" then
+			local expected = level >= 75 and 8 or level >= 68 and 6 or level >= 55 and 4 or level >= 33 and 2 or 0
+			if (res.ascendancy_points_used or 0) > expected then
+				add("medium", string.format("%d ascendancy points at level %d; labs usually give %d by then", res.ascendancy_points_used, level, expected))
+			end
+		end
+		local high, seen = {}, {}
+		for gi, sg in ipairs(b.skillsTab.socketGroupList or {}) do
+			if sg.enabled ~= false and not sg.source then
+				for _, g in ipairs(sg.gemList or {}) do
+					local req = g.enabled ~= false and levelReq(g)
+					local key = gemName(g) .. g.level
+					if req and req > level and not seen[key] then
+						seen[key] = true
+						high[#high + 1] = string.format("%s %d (needs %d, group %d)", gemName(g), g.level, req, gi)
+					end
+				end
+			end
+		end
+		if #high > 0 then
+			add("medium", string.format("%d gem(s) above what a level %d character can use: %s", #high, level, table.concat(high, "; ")))
+		end
+	end)
+	if not okP then add("pob", "stage check failed: " .. tostring(errP)) end
 	local ok, err = pcall(triggerIssues, add)
 	if not ok then add("pob", "trigger check failed: " .. tostring(err)) end
 	return res
@@ -120,7 +155,10 @@ local function underbuilt()
 	for name, slot in pairs(items.slots) do
 		if name:match("^Flask %d") then
 			res.flask_slots = res.flask_slots + 1
-			if slot.selItemId ~= 0 then res.flasks = res.flasks + 1 end
+			if slot.selItemId ~= 0 then
+				res.flasks = res.flasks + 1
+				if slot.active then res.flasks_active = (res.flasks_active or 0) + 1 end
+			end
 		end
 	end
 	for nodeId, node in pairs(build.spec.allocNodes or {}) do
@@ -157,6 +195,7 @@ local function underbuilt()
 	if #res.empty_slots > 0 then flags[#flags + 1] = "empty gear slots: " .. table.concat(res.empty_slots, ", ") end
 	if res.empty_jewel_sockets > 0 then flags[#flags + 1] = string.format("%d allocated jewel socket(s) empty", res.empty_jewel_sockets) end
 	if res.flask_slots > 0 and res.flasks == 0 then flags[#flags + 1] = "no flasks equipped" end
+	res.flasks_active = res.flasks_active or 0
 	if res.anoint == false then flags[#flags + 1] = "amulet has no anoint" end
 	if res.main_skill_is_attack and not res.weapon then flags[#flags + 1] = "attack main skill without a weapon in Weapon 1" end
 	res.flags = flags
@@ -169,6 +208,25 @@ function commands.audit(args)
 	local ok, ub = pcall(underbuilt)
 	res.underbuilt = ok and ub or { error = tostring(ub) }
 	return res
+end
+
+-- Switch a flask/charm/tincture slot on or off (PoB's checkbox). Engine-added flasks start off.
+function commands.set_flask(args)
+	ctx.requireBuild()
+	local b = B()
+	local name = assert(args.slot, "slot required (e.g. \"Flask 1\")")
+	local slot = assert(b.itemsTab.slots[name], "no such slot: " .. tostring(name))
+	assert(name:match("^Flask") or name:match("^Charm") or name:match("^Tincture"), "not a flask, charm or tincture slot: " .. name)
+	assert(slot.selItemId ~= 0, "nothing equipped in " .. name)
+	local on = args.active ~= false
+	slot.active = on
+	if b.itemsTab.activeItemSet[name] then b.itemsTab.activeItemSet[name].active = on end
+	b.itemsTab:AddUndoState()
+	b.buildFlag = true
+	ctx.recalc()
+	local item = b.itemsTab.items[slot.selItemId]
+	return { slot = name, active = on, item = item and ctx.cleanText(item.name or "") or nil,
+		_summary = string.format("%s %s: %s", on and "Activated" or "Deactivated", name, item and ctx.cleanText(item.name or "") or "?") }
 end
 
 function commands.underbuilt()

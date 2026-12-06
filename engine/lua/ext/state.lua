@@ -510,6 +510,8 @@ local function pointsBudget(b)
 	return best, maxAt100, source
 end
 
+ctx.pointsBudget, ctx.normalPoints = pointsBudget, normalPoints  -- shared with ext/quality.lua
+
 -- PoB's ascendancy maximum is a constant 8; its level hints for labs (Build.lua `labSuggest`) give
 -- what a character of this level has usually earned. PoE2's copy of that text is PoE1's, so none.
 local function ascendancyExpected(level)

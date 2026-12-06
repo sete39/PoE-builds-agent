@@ -14,6 +14,8 @@ pub const UI_COMMANDS: &[&str] = &[
     "unequip", "add_skill_group", "remove_skill_group", "set_level", "set_class",
     // ext/state.lua
     "set_mastery", "use_set", "new_set", "rename_set", "delete_set", "set_weapon_set", "set_group_slot",
+    // ext/quality.lua
+    "set_flask",
 ];
 
 /// Commands that change the loaded build and therefore land in the change log

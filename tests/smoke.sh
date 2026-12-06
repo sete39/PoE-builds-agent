@@ -59,6 +59,12 @@ printf 'Cast when Damage Taken 1/0 1\nVulnerability 20/0 1\nEnduring Cry 20/0 1\
 "$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Arcane Surge Support" | j 'assert d["gem"]["name"]=="Arcane Surge", d'
 ! "$A" pob -s smoke3 set-gem --group 4 --gem 3 --name "Not A Gem" >/dev/null 2>&1 || { echo "bad gem name accepted"; exit 1; }
 "$A" pob -s smoke3 changes | j 'assert d["changes"][-1]["summary"].endswith("swapped for Arcane Surge"), d["changes"][-1]'
+printf 'Rarity: MAGIC\nDivine Life Flask\n' | "$A" pob -s smoke3 add-item - --slot "Flask 1" >/dev/null
+"$A" pob -s smoke3 flask --slot "Flask 1" | j 'assert d["active"] and d["_summary"].startswith("Activated"), d'
+"$A" pob -s smoke3 underbuilt | j 'assert d["flasks_active"]==1, d'
+"$A" pob -s smoke3 level 68 >/dev/null
+"$A" pob -s smoke3 validate | j 'm=" ".join(i["message"] for i in d["issues"]); assert "a level 68 character has" in m and "above what a level 68 character can use" in m, m'
+"$A" pob -s smoke3 level 92 >/dev/null
 
 echo "== what-if / node power / trade-query (read-only; --verify re-applies for real in a scratch session)"
 TOP=$("$A" pob -s smoke3 power --top 3 --verify 1 | j 'r=d["results"]; v=d["verification"]["results"][0]
