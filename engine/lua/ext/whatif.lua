@@ -523,3 +523,7 @@ function C.whatif_trade_weights(args)
 		restored = restoredProof(run, base, xmlBefore),
 	}
 end
+
+-- Shared with later read-only extensions (ext/analysis.lua).
+ctx.whatif = { calculator = calculator, pick = pick, sameStats = sameStats, restoredProof = restoredProof,
+	snapshotXml = snapshotXml, commonEqual = commonEqual, nodeRef = nodeRef }
