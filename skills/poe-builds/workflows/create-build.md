@@ -251,8 +251,8 @@ is a structural problem; small tweaks won't close it.** Diagnose it first:
    - Low there too: the skill itself is weak at this budget. Say so, and offer a stronger
      variant or skill alongside the requested one.
 2. **Big multipliers before small ones.** Check the archetype's large sources in
-   `archetypes.md` (for physical attacks: impale, Pride, banners, the Vaal version, charges;
-   for crit: power charges, crit multiplier sources; for elemental: penetration, exposure,
+   `archetypes.md` (for physical attacks: impale, Pride, the Vaal version, charges, War Banner for melee skills;
+   for crit: power charges, a crit curse such as Assassin's Mark, crit multiplier sources; for elemental: penetration, exposure,
    conversion). `supports-for` ranks one gem at a time, so it undervalues pivots that also need
    tree points (impale is the usual example): test those with the tree change as well.
 3. **Budget versus goal.** If the goal can't be reached at the stated budget even after this,

@@ -38,7 +38,7 @@ Pinnacle preset) or observed medians gathered as above. With neither, say plainl
 build has not been compared against anything and why. Iterate on the same levers as PoE1
 (weapon and +skill levels for attacks, links, `pob power`, gear damage mods, jewels, anoint,
 charms) when the build is far below the reference, and disclose any remaining gap.
-Example builds from the user are expected; they will be used to ground numbers for this file.
+`reference-builds.md` holds the collected example builds (a small sample; more are welcome).
 
 ## When the user asks "is this enough?"
 

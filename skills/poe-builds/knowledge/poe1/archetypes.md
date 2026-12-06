@@ -93,7 +93,7 @@ before you settle for small gains, and check the gem text with `pob gem "<gem>" 
 
 | Scaling | Large sources to check | What PoB 2.69 says (level 20) |
 |---|---|---|
-| Physical attacks | Impale (support, tree, ascendancy), Pride, War Banner, Vaal version of the skill, frenzy/power charges with a generator, Onslaught | Impale Support: 60% chance to impale, 28% increased impale effect. Pride: enemies take at least 19% more physical damage, rising to 39% after 4 s in the aura |
+| Physical attacks | Impale (support, tree, ascendancy), Pride, Vaal version of the skill, frenzy/power charges with a generator, Onslaught; War Banner for melee skills only | Impale Support: 60% chance to impale, 28% increased impale effect. Pride: enemies take at least 19% more physical damage, rising to 39% after 4 s in the aura. War Banner: 4% more physical damage with **melee** skills, plus 10% more aura effect per Valour consumed (Spectral Throw has no Melee skill type, so no damage from it) |
 | Attacks in general | Weapon (`underbuilt` weapon block), flat added damage to attacks, crit multiplier, Precision for hit chance | See weapon-skill scaling above |
 | Elemental hits | Penetration supports, exposure, Wrath/Anger/Hatred, conversion into the element the tree scales | Check with `pob gem` |
 | Crit | Power charges, Assassin's Mark-type curses (curse effect matters), crit multiplier on gear and jewels | Check with `pob gem` |
@@ -102,12 +102,14 @@ Use the Sustained profile (charges, Onslaught and buffs the build really generat
 `pob-pitfalls.md`) when you compare against the references; switch each source off in the
 Conservative profile only if the build has no way to keep it up.
 
-Worked test (2026-12-06, PoB 2.69): a self-built Spectral Throw at 20 divines read 574k
-realistic DPS. Swapping Spectral Throw into a level 90+ Cyclone Slayer reference from
-`reference-builds.md` (same six links) gave about 4.2M, and about 9.8M with projectile
-links. The gap was impale, Pride, banners, charges and the weapon, not the skill. Do this
-skill-swap test (`create-build.md`, big-gap protocol) whenever your build is 5x or more
-below the references for its archetype.
+Worked test (source: this repo's replay test, 2026-12-06, PoB 2.69; a test, not a benchmark): a
+Spectral Throw built from this skill alone at 20 divines read 574k realistic DPS. Swapping
+Spectral Throw into the level 98 Cyclone of Tumult Slayer in `reference-builds.md` (same six
+links) gave about 4.2M, and about 9.8M with projectile links. That reference runs Pride,
+Assassin's Mark (with Mark On Hit), Precision, Blood Rage, all three charge types and a strong
+weapon; it has no Impale support and no banner. So the gap came from the build around the skill
+(auras, curse, charges, gear), not from the skill. Do this skill-swap test (`create-build.md`,
+big-gap protocol) whenever your build is 5x or more below the references for its archetype.
 
 ## Choosing an ascendancy
 

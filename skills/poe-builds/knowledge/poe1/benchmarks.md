@@ -78,5 +78,5 @@ delivery:
 4. Defences use the same rows. Don't trade defences below the row for DPS.
 
 The numbers are unverified heuristics: compare, iterate, disclose; never a hard pass/fail.
-Example builds from the user are expected; they will be imported, audited and used to ground
-these numbers (with version and source) in a later pass.
+Observed numbers from collected community builds are in `reference-builds.md` (with version
+and source); use them as the cross-check.
