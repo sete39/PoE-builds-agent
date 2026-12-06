@@ -6,6 +6,7 @@ expires: 2026-12-11 (support gem rebalance, tree overhaul and ascendancy reworks
 sources:
   - Expert knowledge of PoE2 design patterns; mid-0.5 usage from https://timesaver.gg/blog/poe2-0-5-4-best-builds-tier-list (tier 4, low confidence)
   - PoB-PoE2 0.23.1 data (poison stack limit 1, Culmination II combo values, ascendancy names; checked 2026-12-05). Needs a full 1.0 pass.
+  - "Weapon-skill scaling" section (added 2026-12-06): Lightning Arrow per-level values from poe-agent pob gem --game poe2; advice is expert judgement.
 ---
 
 # PoE2 archetypes: structures, not tier lists
@@ -27,3 +28,12 @@ After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 buil
 
 Observed mid-0.5 popularity (tier 4, July 2026, low confidence): Martial Artist ~20%,
 Gemling ~16%, Spirit Walker ~13% of characters. **Void after 1.0.**
+
+## Weapon-skill scaling (attacks)
+
+PoE2 attacks also take base damage from the weapon, so the weapon is the biggest DPS item
+(`gear.md`, weapon targets; `pob underbuilt` weapon block). Unlike PoE1, **skill levels matter a
+lot for attacks**: PoB-PoE2 0.23.1 lists Lightning Arrow at 80% of base attack damage at level
+1, 250% at 20 and 262% at 21 (about +5% for the 21st level). So "+# to Level of all
+Projectile/Melee Skills" on weapon, amulet, gloves and quiver ranks with weapon damage, not
+behind it. Check a skill with `pob gem "<skill>" --levels 1,20,21 --game poe2`.
