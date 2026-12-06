@@ -29,8 +29,10 @@ The audit gives:
   DPS/EHP/max hits. **Sort by impact.** For each big one decide: realistic for this build
   and content? (Charges with a generator: yes. Enemy shocked at 50% with no shock source:
   no. Overlap counts: depends on skill and target size.) See `pob-pitfalls.md`.
-- `flasks`: DPS/defence with all flasks/charms/tinctures off. Report both. Flask uptime on
-  bosses is partial unless the build sustains it (Mageblood, flask-sustain ascendancy).
+- Flasks: an `assumptions` entry with `kind: "flasks"` gives DPS/defence with all active
+  flasks/charms/tinctures off. Report both. Flask uptime on bosses is partial unless the
+  build sustains it (Mageblood, flask-sustain ascendancy). No such entry means no flask is
+  active in PoB.
 - `boss_presets`: DPS against each enemy preset. **Quote Pinnacle (and Uber if relevant)**
   as the bossing number, not "None".
 - `full_dps_groups` / `full_dps_skills`: check for double counting (same skill twice,
@@ -38,6 +40,10 @@ The audit gives:
 - `custom_mods`: any text here is unverified power; it must be justified or removed.
 - `unsupported_item_lines`: mods PoB ignores. Decide whether each matters.
 - `pob_warnings`: PoB's own warnings (requirements, points, reservation).
+- `underbuilt` (also `poe-agent pob underbuilt`): empty gear slots, empty allocated jewel
+  sockets, no flasks, no anoint, and the weapon's physical/elemental/total DPS, APS and crit.
+  Compare the weapon with the targets in `knowledge/<game>/gear.md`. A weak weapon on an
+  attack build is often the main reason for low DPS.
 
 Then build a **realistic profile**: switch off the assumptions you judged unrealistic
 (`poe-agent pob config var=false|0|null ...`), set `enemyIsBoss` to the content target,
@@ -49,6 +55,12 @@ and record `pob stats`. Restore or reload afterwards if you need the original.
 poe-agent pob stats --fields Life,EnergyShield,Mana,TotalEHP,PhysicalMaximumHitTaken,FireMaximumHitTaken,ColdMaximumHitTaken,LightningMaximumHitTaken,ChaosMaximumHitTaken,FireResist,ColdResist,LightningResist,ChaosResist,BlockChance,SpellBlockChance,SpellSuppressionChance,Armour,Evasion
 poe-agent pob validate
 ```
+
+`validate` severities: `high` must be fixed; `medium` must be fixed or explained; `pob` are
+PoB's own warnings. Trigger issues (a Cast when Damage Taken link whose gem level is too high,
+a warcry or other unsupported skill type on a trigger) mean PoB counts a curse/buff/warcry
+that never happens in game: remove it from the realistic profile
+(`pob what-if gem --group G --gem N --enabled false` shows what it was worth).
 
 Compare **max hit by damage type with temporary buffs off** against
 `knowledge/<game>/benchmarks.md` for the user's content and SC/HC. Walk the
@@ -69,7 +81,20 @@ did it look like). Map it to a missing layer: big physical hit → phys max hit/
 DoT/degens → chaos res/recovery; frozen/stunned → ailment/stun avoidance; dying slowly in
 juiced maps → recovery and sustain; random one-shots → max hit and conversion layers.
 
-## 6. Report
+## 6. Measure the fixes
+
+Every fix you recommend gets a measured effect, not a guess:
+
+- Tree: `poe-agent pob power --metric both --top 15` ranks unallocated notables/keystones by
+  gain per point; `pob what-if alloc "<node>"` / `what-if dealloc "<node>"` for a specific change.
+- Links: `poe-agent pob supports-for "<main skill>" --top 10` ranks legal supports by PoB DPS;
+  `pob what-if gem --group G --gem N --name "<support>"` for the swap.
+- Items: `poe-agent pob what-if item <file> --slot "<slot>"` before recommending any item.
+- Config claims: `pob what-if config key=value`.
+
+These are read-only; the build stays as it was.
+
+## 7. Report
 
 ```
 Verdict (1–2 lines): what this build is, whether it's good for the user's goal.

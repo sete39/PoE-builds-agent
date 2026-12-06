@@ -21,6 +21,9 @@ Two complementary lenses:
   `knowledge/<game>/archetypes.md`): e.g. no penetration/exposure on an elemental hit
   build, low crit multi on a crit build, missing key support, under-levelled gems.
 - Playability gaps (`knowledge/principles/playability-qol.md`): movement speed, buttons.
+- Under-built gear: `poe-agent pob underbuilt -s mine` (empty slots and jewel sockets, no
+  flasks, no anoint, weapon DPS/APS/crit). Compare gear and weapon with
+  `knowledge/<game>/gear.md` for their budget.
 
 **B. Against a target build** (guide, ladder char, their own "dream" PoB):
 ```
@@ -35,15 +38,32 @@ Classify each difference: *core* (the build doesn't work without it), *big multi
 
 ## 3. Rank candidate changes by value per cost
 
-For each candidate change, measure the effect with PoB in a scratch session, then
-price it:
+Measure every candidate before recommending it. The what-if commands are read-only: they
+return before/after/delta and leave the build unchanged.
 
 ```
-poe-agent pob load <mine> -s trial
-poe-agent pob add-item candidate.txt --slot "Helmet" -s trial      # or alloc / add-skill / config
-poe-agent pob stats --fields CombinedDPS,TotalEHP,PhysicalMaximumHitTaken,... -s trial
-poe-agent market price "<unique>" --game <g>                       # or trade-url for rares
+poe-agent pob power --metric both --top 15 -s mine                 # tree: best notables/keystones per point
+poe-agent pob power --kind all --max-cost 4 -s mine                # cheap small nodes
+poe-agent pob what-if alloc "<node>" -s mine                       # one tree change (dealloc for respecs)
+poe-agent pob supports-for "<main skill>" --top 10 -s mine         # links: legal supports ranked by DPS
+poe-agent pob what-if gem --group G --gem N --name "<support>" -s mine   # or --level / --quality
+poe-agent pob what-if item candidate.txt --slot "Helmet" -s mine   # an item (text: knowledge/principles/item-text.md)
+poe-agent pob what-if config key=value -s mine                     # e.g. a buff they'd actually keep up
 ```
+
+Then price it:
+
+```
+poe-agent market price "<unique>" --game <g>                       # dated poe.ninja price
+poe-agent pob trade-query --slot "Gloves" --max-price 10 -s mine   # rare upgrade: PoB-weighted trade search URL
+poe-agent pob mods --base "<base>" --ilvl 86 --craft --game <g>    # crafting targets: tiers, bench crafts, essences
+```
+
+`trade-query` only builds a URL from PoB's own stat weights; it never contacts the trade site.
+Its `weights` list shows which stats PoB values in that slot for this build. For PoE1 the URL
+format is not yet confirmed against the site: present it as "a starting search, check it opens".
+To keep several changes for a combined check, apply them in a scratch session
+(`pob load <mine> -s trial`, then `add-item` / `alloc` / `set-gem`, then `pob stats`).
 
 Rank by **gain per divine (or per chaos/exalt)**, counting defence as well as damage.
 Fixing a single point of failure outranks +10% DPS at almost any price. Free changes
@@ -54,9 +74,9 @@ Also consider:
 - **Order and dependencies**: some upgrades only pay off after another (e.g. a crit
   jewel before crit chance is adequate).
 - **Resale**: expensive uniques hold value; consumables and crafts don't.
-- **Craft or buy**: for rares, a trade link with stat filters at the target budget
-  (`market trade-url --query '<json>'`) vs a crafting method with expected cost. Say
-  when crafting odds are uncertain.
+- **Craft or buy**: for rares, the `pob trade-query` URL at the target budget (or
+  `market trade-url --query '<json>'`) vs a crafting method with expected cost, using the tiers
+  and crafts from `pob mods`. Say when crafting odds are uncertain.
 - **Respec cost** (regrets/orbs/gold) when proposing tree changes.
 
 ## 4. Plan by budget tier

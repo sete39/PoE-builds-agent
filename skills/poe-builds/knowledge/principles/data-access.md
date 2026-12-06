@@ -29,6 +29,8 @@ it would be convenient not to.
   third-party use. Reading the public *pages* in a browser the way a person would is
   fine: a few pages to answer a question, no crawling, no scraping loops, cache what you
   learn in notes.
+  Use the user's own browser or a browser tool the user approved. Never headless scraping,
+  and never a spoofed user agent.
 - **Trade site**: the trade API isn't an official API, and GGG's terms forbid
   reverse-engineering undocumented endpoints (Terms of Use §7i). We generate **search
   links** (`poe-agent market trade-url`) for the user. If the user asks you to read
