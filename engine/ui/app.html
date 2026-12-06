@@ -1949,6 +1949,8 @@ function whatifBox(equip) {
     h('button', { class: 'btn sm', text: 'Dismiss', onclick: () => { S.whatif = null; S.whatifState = 'idle'; renderPanel('items'); } })));
   const un = Array.isArray(r.unsupported_lines) ? r.unsupported_lines : [];
   if (un.length) box.append(h('div', { style: 'color:var(--warn);font-size:12px;margin-bottom:4px', text: 'PoB ignores: ' + un.join(' · ') }));
+  const wsv = (S.view && S.view.weapon_sets) || {}, sws = /^Weapon [12] Swap$/.test(r.slot || '') ? 2 : /^Weapon [12]$/.test(r.slot || '') ? 1 : 0;
+  if (sws && wsv.active && sws !== wsv.active) box.append(h('div', { style: 'color:var(--warn);font-size:12px;margin-bottom:4px', text: r.slot + ' belongs to weapon set ' + sws + ', which is not active: its stats only count after you switch weapon sets.' }));
   for (const n of Array.isArray(r.notes) ? r.notes : []) box.append(h('div', { class: 'muted', style: 'font-size:12px', text: String(n) }));
   box.append(deltaTable(r.delta, 16));
   box.append(h('div', { class: 'dim', style: 'font-size:11px;margin-top:4px', text: 'Read-only: computed with PoB\'s calculator; nothing was equipped.' }));
