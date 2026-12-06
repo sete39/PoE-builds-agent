@@ -293,8 +293,12 @@ each step buys, what it costs (`market price`, trade URLs for rares) and what it
 
 Levelling: most players need a path, not just an endgame snapshot. Levelling skills and when to
 switch, tree order (what to take first: life/defence vs damage), key levelling uniques, labs or
-ascendancy trials. Use an extra tree spec for it if useful (`pob spec new`); otherwise describe
-the order.
+ascendancy trials. For the tree order run `pob level-plan --gems-at-level` on the finished
+build: it gives the passives to take by level stage (points from PoB's own budget, lab levels for
+PoE1 ascendancy points) and when each gem can first be socketed. It is a greedy heuristic: say so,
+and adjust it with judgement (defence before damage early, movement, key levelling uniques). Its
+stage stats keep endgame gear, so don't quote them as levelling numbers. Use an extra tree spec
+for a levelling tree if useful (`pob spec new`).
 
 ## 10. Claims
 

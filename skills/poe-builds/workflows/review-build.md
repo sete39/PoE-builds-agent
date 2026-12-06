@@ -37,6 +37,8 @@ The audit gives:
   as the bossing number, not "None".
 - `full_dps_groups` / `full_dps_skills`: check for double counting (same skill twice,
   weapon swap, Vaal + non-Vaal, skills that can't run together, `count` > reality).
+  `pob dps-breakdown` shows each skill's share of Full DPS and, for PoE2, the numbers per weapon
+  set; it flags a main skill bound to the inactive set (PoB still counts it).
 - `custom_mods`: any text here is unverified power; it must be justified or removed.
 - `unsupported_item_lines`: mods PoB ignores. Decide whether each matters.
 - `pob_warnings`: PoB's own warnings (requirements, points, reservation).

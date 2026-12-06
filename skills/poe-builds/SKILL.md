@@ -76,6 +76,8 @@ poe-agent pob flask --slot "Flask 1" [--off]   # switch a flask on/off (engine-a
 poe-agent pob power [--metric dps|ehp|both --kind all --max-cost K]   # rank unallocated nodes by gain per point
 poe-agent pob what-if item <file> --slot S | alloc <node> | gem --group G --gem N --name X | config k=v   # delta, build unchanged
 poe-agent pob trade-query --slot S [--max-price N]   # PoB-weighted trade search URL (built locally)
+poe-agent pob level-plan [--gems-at-level]   # passive order by level stage + gem availability (heuristic)
+poe-agent pob dps-breakdown                  # Full DPS per skill, main-skill parts, PoE2 per weapon set
 poe-agent pob config [key=value ...]         # list non-default config / set (e.g. enemyIsBoss=Pinnacle)
 poe-agent pob new --game poe1|poe2 --class X [--ascendancy Y]
 poe-agent pob find-nodes "<name or stat>" | alloc <id|name>... | dealloc ...
