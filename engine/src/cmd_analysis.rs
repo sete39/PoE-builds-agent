@@ -118,24 +118,18 @@ pub fn parse_levels(s: &str) -> Result<Vec<u32>> {
     let mut out = Vec::new();
     for part in s.split(',').map(str::trim).filter(|p| !p.is_empty()) {
         let num = |x: &str| -> Result<u32> { x.trim().parse::<u32>().map_err(|_| anyhow!("bad level '{x}' in --levels")) };
-        if let Some((range, step)) = part.split_once(':').map(|(a, b)| (a, Some(b))).or(Some((part, None))) {
-            if let Some((a, b)) = range.split_once('-') {
-                let (a, b) = (num(a)?, num(b)?);
-                let step = step.map(num).transpose()?.unwrap_or(10).max(1);
-                if a > b {
-                    bail!("range {a}-{b} is backwards");
-                }
-                let mut l = a;
-                while l <= b {
-                    out.push(l);
-                    l += step;
-                }
-            } else {
-                if step.is_some() {
-                    bail!("a step needs a range, e.g. 20-90:10");
-                }
-                out.push(num(range)?);
+        let (range, step) = part.split_once(':').map_or((part, None), |(a, b)| (a, Some(b)));
+        if let Some((a, b)) = range.split_once('-') {
+            let (a, b) = (num(a)?, num(b)?);
+            let step = step.map(num).transpose()?.unwrap_or(10).max(1);
+            if a > b {
+                bail!("range {a}-{b} is backwards");
             }
+            out.extend((a..=b).step_by(step as usize));
+        } else if step.is_some() {
+            bail!("a step needs a range, e.g. 20-90:10");
+        } else {
+            out.push(num(range)?);
         }
     }
     if let Some(bad) = out.iter().find(|&&l| l == 0 || l > 100) {
@@ -390,10 +384,8 @@ fn verify_other_set(session: &str, res: &Value) -> Result<Value> {
 pub fn clean_ext_error(e: &str) -> String {
     let msg = e.split("\nstack traceback:").next().unwrap_or(e).trim();
     for marker in ["analysis.lua:", "whatif.lua:"] {
-        if let Some(i) = msg.find(marker) {
-            if let Some(rest) = msg[i..].splitn(3, ':').nth(2) {
-                return rest.trim().to_string();
-            }
+        if let Some(rest) = msg.find(marker).and_then(|i| msg[i..].splitn(3, ':').nth(2)) {
+            return rest.trim().to_string();
         }
     }
     msg.to_string()
