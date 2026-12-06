@@ -218,3 +218,123 @@ other slot, but this hasn't been checked against a real equip. In power verifica
 a tie between two equal-cost paths differently (`same_path: false`, e.g. on cluster jewel rings).
 The numbers still match, and the scratch session removes exactly the nodes the real allocation
 added.
+
+## Levelling planner and DPS breakdown
+
+Read-only analysis in `engine/lua/ext/analysis.lua` + `engine/src/cmd_analysis.rs` (it loads after
+`whatif.lua` and `state.lua` and uses their exported helpers `ctx.whatif` and `ctx.points`). Neither
+command is in `changelog::UI_COMMANDS`; both run through `cmd_whatif::guarded`, so the saved XML and the
+full `stats --all` output are compared before and after, and the bridge proves `restored.calc_matches_base`
+and `restored.xml_identical`.
+
+| Command | What it computes | PoB code it uses |
+|---|---|---|
+| `pob level-plan [--metric dps\|ehp\|both] [--levels 10,20,30-90:10] [--depth N] [--gems-at-level] [--steps] [--verify N]` | A levelling order for the build's own tree (taken as the endgame target) and stages: level, PoB's passive points at that level, nodes added since the previous stage, Life/ES/Mana/Spirit/TotalEHP/resists/CombinedDPS/FullDPS/attributes; gem availability for every gem. Output is labelled `heuristic: true`, with a `note` on what the stage numbers are | `calcFunc({ removeNodes = target nodes not taken })` (`calcs.getMiscCalculator`); points per level from `Build.lua`'s act table and `EstimatePlayerProgress` loop (via `state.lua`); point counting as `PassiveSpec:CountAllocNodes` (PoE2: normal points exclude `min(ws1, ws2)`); traversal as `PassiveSpec:BuildAllDependsAndPaths` plus PoE2's `CanPathThroughAllocMode`; lab levels from `Build.lua`'s `labSuggest`; gem levels from `SkillsTab:ProcessGemLevel`'s "characterLevel" loop and `grantedEffect.levels[n].levelRequirement` |
+| `pob dps-breakdown [--verify]` | PoB's Full DPS list (`SkillDPS`: name, dps, count, source, trigger, skill part, share of FullDPS), which groups are in Full DPS, the main skill's CombinedDPS parts under PoB's own output names, and for builds with a second weapon set the same numbers with set 1 and set 2 active, plus the set each group is bound to | `calcs.calcFullDPS` (through the misc calculator), CalcOffence outputs (`TotalDPS`, `AverageDamage`, `ImpaleDPS`, `MirageDPS`, `TotalDot`, poison/ignite/bleed/ground/decay DPS, `TotalDotDPS`, `CullingDPS`, `ReservationDPS`, ...); for the other weapon set, `itemsTab.activeItemSet.useSecondWeaponSet` is flipped in memory, a fresh `calcs.getMiscCalculator(build)` measures it, and the flag is restored |
+
+**Level-plan algorithm (a heuristic).** Start from the class start and ascendancy start. Each step does
+one breadth-first search from the taken set over target-tree nodes only, collects every untaken target
+node at most `--depth` points away (default 4; if none, any distance), and evaluates each with its path.
+The score is the % DPS gain plus the % TotalEHP gain (or just one of them), measured against the current
+taken set, divided by the points the path costs. The best path is taken whole. Ties go to the shorter
+path, then the lower node id, so the plan is deterministic. The DPS stat is FullDPS when the build uses
+Full DPS, otherwise CombinedDPS plus minion CombinedDPS, the same rule as `pob power`. Every candidate is
+evaluated at the character level PoB's estimate gives for the points already spent. No node outside the
+target tree is ever allocated. Target nodes the search can't reach through the target tree, such as
+radius-jewel allocations, are listed in `unreachable` and appended at the end. Ascendancy:
+
+- **PoE1:** ascendancy paths are taken greedily with 2, 4, 6 and 8 points as soon as the regular points
+  reach PoB's budget for levels 33, 55, 68 and 75. These are the levels of PoB's lab hint.
+- **PoE2:** PoB-PoE2 has no ascendancy level data. Its lab hint is the PoE1 Labyrinth text copied over.
+  So ascendancy nodes come after the regular tree and appear only in the final stage, and the output
+  says so (`ascendancy_timing`).
+
+**Stages.** The default is every 10 levels, every entry of PoB's act table, PoE1's lab levels, and the
+build's level. Each stage takes the longest prefix of the order that fits PoB's points at that level
+(and, on PoE1, the lab ascendancy points), then runs one calc. The final stage is always the whole
+target tree at the build's level, so `final_stage_matches_build` checks that it equals the
+calculator's base output exactly.
+
+**What the stage numbers mean.** Per stage, three things are set in memory and restored afterwards: the
+character level, which moves PoB's default enemy level with it through `configTab:BuildModList()`; the
+passive subset; and, with `--gems-at-level`, the gem levels. Gear, gem quality, config and flasks stay at
+the build's endgame state. So the numbers are for comparing stages, not real levelling numbers, and the
+output says this in `note` and `stage_inputs`.
+
+`--gems-at-level` caps each gem at the highest level at or below its current level whose
+`levelRequirement` the stage level meets. A gem whose level 1 needs a higher character level is
+disabled for that stage. When this disables the main skill gem, PoB falls back to whatever the group
+still offers. This works the same way in both forks. One exception: PoB-PoE2 gives every support gem
+`levelRequirement = 0` and only a `Tier`, so PoE2 supports are never capped (`gems_note`). Gem
+availability is listed whether or not the flag is set:
+
+- `first_socketable_at`: the level-1 requirement, at least 1.
+- `max_level_at_build_level`: PoB's `ProcessGemLevel` at the build's level.
+- the current level's requirement.
+- PoE2 `tier`.
+
+PoE2 weapon-set passives are ordered like other nodes and follow PoB's rules: a normal node never hangs
+off a weapon-set node, and normal points exclude the points matched across both sets. They are scored
+with the active weapon set, so the other set's nodes score 0 and tend to come late.
+
+**DPS breakdown.** The command reports only numbers PoB outputs, plus shares computed in Rust by division:
+
+- each `SkillDPS` entry's dps × count over FullDPS. `full_dps_check` shows that the entries sum to
+  FullDPS; only PoB's DoT cap can break this.
+- the main skill's parts over CombinedDPS. `unexplained` is non-zero only for show-average skills,
+  mirage ailments, or a cull multiplier and a reservation multiplier that are both above 1.
+
+With two weapon sets, each set is measured separately and set 2 is compared with set 1. The two sets
+are never combined, because that needs a rotation or an uptime, which depends on how the build is
+played (`combining_sets`). A main skill bound to the inactive set is flagged (`main_skill_on_inactive_set`
+and `warning`), because PoB-PoE2 0.23.1 still calculates it as the main skill. When that group is in Full
+DPS it also still counts there, since `calcFullDPS` keeps the main group even when its slot is disabled.
+
+**Validation.**
+
+- `level-plan --verify N` loads the session's XML into `_analysis_verify`. It walks the chosen stages
+  from last to first, deallocating for real the nodes added after each one (newest first, so each node is
+  a leaf), then runs `set_level` (and `set_gem` for capped or disabled gems), and compares the stats. It
+  also checks that PoB's allocated set equals the stage's set (`same_nodes`).
+- Every stage of all five fixtures matched with relative error 0.0, both with and without
+  `--gems-at-level`: PoE1 3.30 Deadeye, the 3.30 cluster/mastery Deadeye, the 3.13 Berserker, and the
+  PoE2 Infernalist and Infernalist weapon sets.
+- The node check found one bug during development: PoE2 doesn't let a normal node hang off a weapon-set
+  node. The stats matched anyway, because that node contributed nothing at that stage.
+- `dps-breakdown --verify` sets the other weapon set for real in a scratch session, recalculates, and
+  compares the main-skill numbers, including FullDPS. It matched with error 0.0 on the PoE2 weapon-set
+  fixture, with Full DPS on and the main group bound to set 2.
+
+**Timings** (release build, warm daemon, default depth 4, greedy pass):
+
+| Fixture | Regular + ascendancy nodes | Calc calls | Greedy time |
+|---|---|---|---|
+| PoE1 3.30 Deadeye | 102 + 8 | 899–954 | 5.9–6.5 s |
+| 3.30 cluster Deadeye | 108 + 8 | 970–1018 | 7.7–8.6 s |
+| 3.13 Berserker | 116 + 8 | 632–717 | 6.2–7.9 s |
+| PoE2 Infernalist, weapon sets | 80 + 7 | 1176–1182 | 4.5–6.1 s |
+| PoE2 Infernalist, Fireball | 76 + 7 | 1046–1052 | 3.9–5.2 s |
+
+Ranges cover runs with and without `--gems-at-level`.
+
+- The stage pass adds about 0.3–0.8 s.
+- `--verify` over all stages (14 on PoE2, 21 on PoE1) adds about 9–15 s, and up to about 40 s with
+  `--gems-at-level`, because each capped gem is a real `set_gem` with a recalculation.
+- Builds that use Full DPS take longer, because each Full DPS group adds a calc pass per call. With
+  Full DPS on two groups of the PoE1 Deadeye, the greedy pass took 14–18 s; with three groups on the
+  PoE2 weapon-set Infernalist, 16–18 s. Every stage verified at error 0.0 with FullDPS among the
+  compared stats, with and without `--gems-at-level`.
+- `dps-breakdown` takes 0.1–0.2 s, including the fresh misc calculator for the other weapon set.
+
+**Limits.**
+
+- The order is a greedy heuristic, not an optimiser. It never respecs, ignores travel that the target
+  tree doesn't contain, and doesn't model gear or quest timing beyond PoB's act table.
+- Masteries are ordered like nodes, keeping the build's chosen effect. Cluster-jewel nodes are reached
+  through their socket. Anointed and other granted passives stay granted at every stage.
+- Radius and timeless jewel transformations: transformed nodes keep their transformed stats at every
+  stage, even before the jewel's socket is taken. This is untested on a fixture.
+- Regular nodes reachable only through ascendancy nodes (PoE1 Ascendant's paths) trigger the next lab
+  early. This is also untested on a fixture.
+- The enemy level follows PoB's default for the stage level unless the config sets one.
+- PoE2 ascendancy timing has no data in PoB-PoE2.

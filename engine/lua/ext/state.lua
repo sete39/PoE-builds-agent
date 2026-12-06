@@ -610,3 +610,7 @@ function C.tree_layout(args)
 	end
 	return res
 end
+
+-- Shared with later extensions (ext/analysis.lua): PoB's act table, level estimate, lab hints.
+ctx.points = { actTable = actTable, estimateLevel = estimateLevel, ascendancyExpected = ascendancyExpected,
+	activeWeaponSet = activeWeaponSet, slotWeaponSet = slotWeaponSet }

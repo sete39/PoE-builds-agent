@@ -10,4 +10,5 @@ pub const EXT: &[(&str, &str)] = &[
     ("state", include_str!("../lua/ext/state.lua")),
     ("quality", include_str!("../lua/ext/quality.lua")),
     ("whatif", include_str!("../lua/ext/whatif.lua")),
+    ("analysis", include_str!("../lua/ext/analysis.lua")),
 ];

@@ -203,7 +203,7 @@ fn strip_meta(v: &mut Value) {
 
 /// Run a read-only bridge command and prove the session's build did not change: identical saved
 /// XML and full stat output before and after, and every `restored` proof from the bridge true.
-fn guarded(session: &str, cmd: &str, args: Value) -> Result<Value> {
+pub fn guarded(session: &str, cmd: &str, args: Value) -> Result<Value> {
     let xml = |s: &str| -> Result<Value> { Ok(daemon::call(s, None, "save_xml", json!({}))?["xml"].clone()) };
     let (xml_before, before) = (xml(session)?, all_stats(session)?);
     let mut res = daemon::call(session, None, cmd, args).map_err(|e| anyhow!(clean_error(&format!("{e:#}"))))?;
@@ -285,7 +285,7 @@ fn load_scratch(session: &str) -> Result<Value> {
     Ok(json!(xml))
 }
 
-fn stats_for(session: &str, keys: &[String]) -> Result<Value> {
+pub fn stats_for(session: &str, keys: &[String]) -> Result<Value> {
     let mut v = daemon::call(session, None, "stats", json!({ "fields": keys }))?;
     if let Some(m) = v.get("Minion").and_then(|m| m.get("CombinedDPS")).cloned() {
         v["MinionDPS"] = m;

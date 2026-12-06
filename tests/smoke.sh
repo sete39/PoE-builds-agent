@@ -191,6 +191,43 @@ REV=$("$A" pob -s st1 view | j 'print(d["build_rev"])')
 "$A" pob -s st2 view | j "$CHECK2"
 "$A" pob -s st1 close >/dev/null; "$A" pob -s st2 close >/dev/null
 
+echo "== level-plan / dps-breakdown (read-only; --verify re-applies for real in a scratch session)"
+"$A" pob -s lp1 load "$F/poe1/deadeye-la-cluster-3.30.xml" >/dev/null
+LPSEQ=$("$A" pob -s lp1 changes | j 'print(d["seq"])')
+plan_poe1() { "$A" pob -s lp1 level-plan --verify 3 | j 'assert d["heuristic"] and d["note"] and d["build_unchanged"] and all(d["restored"].values()) and d["final_stage_matches_build"], d.get("error", d.keys())
+st=d["stages"]; lv=[s["level"] for s in st]; assert lv==sorted(lv) and lv[-1]==d["build_level"]==92 and 33 in lv and 12 in lv, lv
+assert next(s for s in st if s["level"]==33)["ascendancy_points_used"]==2 and next(s for s in st if s["level"]==32)["ascendancy_points_used"]==0
+added=[n["id"] for s in st for n in s["nodes_added"]]; assert len(added)==len(set(added)) and set(added)==set(d["allocation_order"])|set(d["ascendancy_order"]), "stages must partition the plan"
+assert 50757 in d["allocation_order"] and 65898 in d["allocation_order"] and not d["unreachable"]
+assert all(s["points_used"]<=s["points_available"] for s in st) and d["verification"]["all_match"], d["verification"]'; }
+same_build lp1 plan_poe1
+gems_poe1() { "$A" pob -s lp1 level-plan --levels 10,40 --gems-at-level --verify 2 | j 'assert [s["level"] for s in d["stages"]]==[10,40,92] and d["verification"]["all_match"], d.get("verification")
+g=next(x for x in d["gems"] if x["name"]=="Lightning Arrow"); assert g["first_socketable_at"]==12 and g["capped_at_stages"][0]=={"level":10,"gem_level":20,"available":False}, g'; }
+same_build lp1 gems_poe1
+"$A" pob -s lp1 changes --since "$LPSEQ" | j 'assert d["changes"]==[], d["changes"]'
+"$A" pob -s lp1 set-group --group 1 --full-dps true >/dev/null; "$A" pob -s lp1 set-group --group 2 --full-dps true >/dev/null
+dps_poe1() { "$A" pob -s lp1 dps-breakdown | j 'c=d["current"]; n=[s["name"] for s in c["skill_dps"]]
+assert d["full_dps_used"] and d["build_unchanged"] and "Lightning Arrow (Mirage)" in n and "Tornado Shot" in n, n
+assert abs(c["full_dps_check"]["unexplained"])<1e-6*c["full_dps"] and abs(sum(s["share_of_full_dps"] for s in c["skill_dps"])-1)<1e-3
+assert c["main_skill"]["MirageDPS"]>0 and abs(c["main_skill_parts"]["unexplained"])<1e-6*c["main_skill"]["CombinedDPS"] and d.get("weapon_sets") is None, c["main_skill_parts"]'; }
+same_build lp1 dps_poe1
+plan_full_poe1() { "$A" pob -s lp1 level-plan --levels 40 --verify 2 | j 'assert d["dps_stat"]=="FullDPS" and "FullDPS" in d["stages"][0]["stats"] and d["final_stage_matches_build"] and d["verification"]["all_match"], d.get("verification")'; }
+same_build lp1 plan_full_poe1
+"$A" pob -s lp1 close >/dev/null
+"$A" pob -s lp2 load "$F/poe2/infernalist-weaponsets-0.5.xml" >/dev/null
+plan_poe2() { "$A" pob -s lp2 level-plan --verify 3 | j 'st=d["stages"]; assert d["build_unchanged"] and d["final_stage_matches_build"] and d["verification"]["all_match"], d.get("verification")
+assert all(s["ascendancy_points_used"]==0 for s in st[:-1]) and st[-1]["ascendancy_points_used"]==d["target_ascendancy_nodes"]>0 and "PoB-PoE2" in d["ascendancy_timing"]
+ws={n["id"]:n.get("weapon_set") for s in st for n in s["nodes_added"]}; assert ws[60230]==1 and ws[26682]==2, ws'; }
+same_build lp2 plan_poe2
+"$A" pob -s lp2 group-slot 1 "Weapon 1 Swap" >/dev/null
+for g in 1 2 3; do "$A" pob -s lp2 set-group --group $g --full-dps true >/dev/null; done
+dps_poe2() { "$A" pob -s lp2 dps-breakdown --verify | j 'w=d["weapon_sets"]; assert d["build_unchanged"] and d["active_weapon_set"]==1 and len(w)==2 and d["combining_sets"], d.get("error")
+assert w[0]["main_skill_on_inactive_set"] and "still calculates" in w[0]["warning"] and not w[1].get("main_skill_on_inactive_set"), w[0].get("warning")
+assert w[0]["groups"][0]["weapon_set"]==2 and not w[0]["groups"][0]["slot_enabled"] and w[1]["groups"][0]["slot_enabled"]
+assert w[0]["full_dps"]>0 and w[1]["full_dps"]>0 and w[0]["full_dps"]!=w[1]["full_dps"] and d["verification"]["match"], d["verification"]'; }
+same_build lp2 dps_poe2
+"$A" pob -s lp2 close >/dev/null
+
 echo "== offline"
 "$A" summary "$F/poe1/perforate-zerker-3.13.xml" | j 'assert d["className"]=="Marauder"'
 CODE=$("$A" code encode "$F/poe2/deadeye-skeleton.xml")
