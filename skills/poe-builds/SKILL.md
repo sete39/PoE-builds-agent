@@ -72,6 +72,7 @@ poe-agent pob info | stats [--fields A,B] [--all]
 poe-agent pob audit                          # reality check: per-assumption DPS/EHP effect, flasks, boss presets
 poe-agent pob validate                       # resists, attributes, reservation, mana sustain, broken triggers, PoB warnings
 poe-agent pob underbuilt                     # empty slots/jewel sockets, no flasks/anoint, weapon DPS (also in audit)
+poe-agent pob flask --slot "Flask 1" [--off]   # switch a flask on/off (engine-added flasks start off)
 poe-agent pob power [--metric dps|ehp|both --kind all --max-cost K]   # rank unallocated nodes by gain per point
 poe-agent pob what-if item <file> --slot S | alloc <node> | gem --group G --gem N --name X | config k=v   # delta, build unchanged
 poe-agent pob trade-query --slot S [--max-price N]   # PoB-weighted trade search URL (built locally)

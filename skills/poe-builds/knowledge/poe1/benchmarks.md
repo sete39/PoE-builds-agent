@@ -57,8 +57,8 @@ the least reliable numbers in this file; weight defences first.
 delivery:
 
 1. Get realistic numbers: `pob audit`, reset the assumptions the build can't keep up,
-   `enemyIsBoss=Pinnacle` (Uber for uber goals). Flasks added by the engine are inactive, so
-   the numbers are the flasks-off floor. DPS stat: `FullDPS` if non-zero, else `CombinedDPS`.
+   `enemyIsBoss=Pinnacle` (Uber for uber goals). Flasks added by the engine start inactive, so
+   the numbers are the flasks-off floor (keep them off for the gate). DPS stat: `FullDPS` if non-zero, else `CombinedDPS`.
 2. Pick the row for the stage and goal: end of campaign → "Campaign comfortable"; early maps →
    between that and "Red maps"; level 90+ → "Red maps" at least, "Pinnacle bosses" when the
    goal includes pinnacles [heuristic mapping].

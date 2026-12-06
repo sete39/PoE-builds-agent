@@ -193,7 +193,8 @@ missing anoint).
 Ailment suffixes from `pob mods --base "Quicksilver Flask"`: `Immunity to Bleeding and
 Corrupted Blood`, `Immunity to Freeze and Chill`, `Immunity to Ignite`, `Immunity to Poison`,
 `Immunity to Shock` (each with "less Duration"). Write flask mods as lines (item-text.md).
-Flasks added through the engine are inactive in PoB, so numbers exclude them; report flask
+Flasks added through the engine start inactive in PoB, so numbers exclude them until you run
+`pob flask --slot "Flask N"`; report flask
 uptime honestly (`pob-pitfalls.md`).
 
 ## Rares or uniques?

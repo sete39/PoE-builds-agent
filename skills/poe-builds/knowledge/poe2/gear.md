@@ -139,7 +139,8 @@ poe2db before recommending.]
 - Charms trigger on a condition (freeze, stun, ignite...) and the belt sets how many you can
   equip. `underbuilt` counts flasks only, not charms: check charm slots by hand. Charm mods
   (`pob mods --base "Ruby Charm"`) include guard, life/mana on use and duration.
-- Flasks added through the engine are inactive in PoB; numbers are the flasks-off floor.
+- Flasks added through the engine start inactive in PoB (numbers are the flasks-off floor);
+  `pob flask --slot "Flask N"` switches one on.
 
 ## Rares or uniques?
 

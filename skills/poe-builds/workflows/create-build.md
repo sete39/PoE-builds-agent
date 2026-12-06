@@ -74,8 +74,8 @@ poe-agent pob stats --fields CombinedDPS,FullDPS,Life,EnergyShield,TotalEHP,Phys
 Take from the reference, and write down:
 
 - **Realistic numbers** (Pinnacle preset, unrealistic assumptions off, **flasks off**: use the
-  audit's `assumptions` entry with `kind: "flasks"`, because flasks you add are inactive and
-  your own numbers exclude them): DPS, life/ES, max hits. These are what your build is
+  audit's `assumptions` entry with `kind: "flasks"`, because flasks you add start inactive and
+  your own gate numbers exclude them): DPS, life/ES, max hits. These are what your build is
   compared against. For a similar-archetype reference, compare
   orders of magnitude, not exact figures.
 - **Damage sources**: where its damage comes from (weapon, flat added, conversion, key unique,
@@ -199,8 +199,9 @@ exposure applicator, the curse and how it's applied, Onslaught from a flask only
 flasks). Options: `pob config-options`. Measure each with `pob what-if config key=value` first,
 then set it with `pob config key=value`, and list every enabled option with its source in the
 delivery. **Hold
-your own build to the same standard as anyone else's.** Flasks added through the engine are
-inactive, so your numbers are the flasks-off floor.
+your own build to the same standard as anyone else's.** Flasks added through the engine start
+inactive, so your gate numbers are the flasks-off floor (the benchmarks are flasks-off too).
+`pob flask --slot "Flask 1"` switches one on when you want to show with-flask numbers as well.
 
 ## 8. Benchmark gate
 
@@ -228,7 +229,7 @@ before delivering, in roughly this order of value:
 4. **Gear damage mods** per slot from `gear.md` / `pob trade-query` weights; test with
    `pob what-if item`.
 5. **Jewels and anoint** (step 5). Flasks are needed for completeness and ailment cover, but
-   they won't move the gate number (added flasks are inactive in PoB).
+   they won't move the gate number (the gate is measured with flasks off).
 6. **Masteries** (PoE1): `pob mastery <node>` lists the effects. `what-if` and `power` don't
    cover masteries, so measure in the session: `pob stats`, `pob alloc <node> --effect <id>`,
    `pob stats` again; try another effect with `pob set-mastery <node> <effect>`; `pob dealloc
@@ -269,9 +270,10 @@ earlier stage:
 1. Switch to its sets and run `pob level <n>` for the stage.
 2. Remove points with `pob dealloc <node>` (it removes dependent nodes too) until
    `points_used` ≤ `points_max` and `ascendancy_points_used` ≤ `ascendancy_points_expected` in
-   `pob view`. **`validate` does not flag too many points for the level**, so check `pob view`.
+   `pob view`. `validate` flags too many passive points (high) and ascendancy points above the
+   usual lab count (medium) for the level.
 3. Set gem levels the character level allows (`pob gem "<gem>" --levels ...` shows the level
-   requirement; `pob set-gem --group G --gem N --level L`). `validate` doesn't flag these either.
+   requirement; `pob set-gem --group G --gem N --level L`). `validate` flags gems above the character level (medium).
 4. Replace gear with the stage's budget (`add-item` in that item set), then `underbuilt`,
    `validate` and the realistic numbers for that stage.
 
