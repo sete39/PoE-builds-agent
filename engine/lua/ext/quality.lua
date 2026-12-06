@@ -229,7 +229,7 @@ local function mainSkillUnmodelled()
 		end
 	end
 	if #out.gems == 0 then return nil end
-	out.note = "PoB ignores these lines/stats. Multi-hit, overlap or hit-limit mechanics here mean PoB's DPS counts one hit per use: find what the mechanic does (gem text, poe2db/poedb, official notes) and state any adjusted number as an estimate with its source."
+	out.note = "No PoB stat handler for these lines/stats, so PoB probably does not calculate them (it can special-case a skill elsewhere). Multi-hit, overlap or hit-limit mechanics here mean PoB's DPS counts one hit per use: find what the mechanic does (gem text, poe2db/poedb, official notes) and state any adjusted number as an estimate with its source."
 	return out
 end
 

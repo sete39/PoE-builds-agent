@@ -1,14 +1,15 @@
 ---
 game: poe2
 game_version: "0.5"
-last_verified: 2026-12-06
+last_verified: 2026-12-05
+sections_checked_2026-12-06: "Skill gems bullet, Damage multi-hit bullet, Numbers as PoB-PoE2 0.23.1 calculates them"
 expires: 2026-12-11 (1.0 reworks the tree, supports, several ascendancies and defences); needs a full 1.0 pass
 sources:
   - Expert knowledge of PoE2 design (stable concepts)
   - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05)
   - PoB-PoE2 0.23.1 data (TreeData/0_5 classes and ascendancies; Modules/ConfigOptions.lua resistance penalty; Modules/CalcSetup.lua; Modules/CalcDefence.lua hit/deflect/armour functions; Modules/Data.lua data.misc; Data/Misc.lua constants), re-checked 2026-12-06
-  - https://www.pathofexile.com/forum/view-thread/3826682 (official 0.3.0 announcement; support gem copy rule removed; tier 1), via research agent 2026-12-06
-  - https://www.pathofexile.com/forum/view-thread/3932540 (official 0.5.0 notes thread; deflect cap and formula, leech, Runic Ward; tier 1), via research agent 2026-12-06
+  - https://www.pathofexile.com/forum/view-thread/3826682 (official 0.3.0 notes; support gem copy rule removed; quotes re-fetched 2026-12-06; no later reversal found in the sources read)
+  - https://www.pathofexile.com/forum/view-thread/3932540 (official 0.5.0 notes thread; Runic Ward text re-fetched 2026-12-06; deflect and leech figures from the poe2db 0.5.0 mirror and PoB code)
   - poe2db.tw /us/Projectile, /us/Chain, /us/Fork, /us/Ignite, /us/Bleeding, /us/Poison, /us/Exposure, /us/Accuracy, /us/Deflect, /us/Runic_Ward (tier 2), quotes re-fetched and checked 2026-12-06
 ---
 

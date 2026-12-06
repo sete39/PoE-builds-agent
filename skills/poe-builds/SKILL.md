@@ -13,7 +13,9 @@ kills characters, what feels good to play, and what a budget actually buys.
 
 1. **Numbers come from Path of Building, never from your own arithmetic.** Use
    `scripts/poe-agent` (the engine). If the engine is unavailable, say so, reason
-   qualitatively, and label estimates as estimates.
+   qualitatively, and label estimates as estimates. One exception: a hits-per-use estimate
+   for a mechanic PoB doesn't calculate (`knowledge/principles/hit-counts.md`), always labelled
+   and shown next to PoB's own number.
 2. **Never present an as-authored PoB DPS as the build's DPS.** Run `pob audit` and
    report realistic numbers with the assumptions that were removed (`workflows/review-build.md`).
 3. **Know which game and which version you're talking about.** PoE1 and PoE2 are

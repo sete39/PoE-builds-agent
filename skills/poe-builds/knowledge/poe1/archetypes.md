@@ -80,9 +80,10 @@ mod `PierceChance 100`); quality gives "Projectiles that have Pierced deal 20% m
 20 quality. Transfigured versions exist (`pob gem "Spectral Throw" --game poe1` lists them:
 of Materialising, of Trarthus). Of Materialising only hits while returning and PoB marks its
 deceleration line as unmodelled. **PoB counts one hit per throw and has no setting for more.**
-In game a projectile can hit the same enemy again 225 ms after hitting it (hidden stat
-`spectral_throw_forget_hit_list_time_override`, 300 ms before 3.21.0 per poedb) and again on
-the way back, so a boss usually takes several hits per throw. PoB's number is a floor: report
+In game Spectral Throw can hit the same target again after 225 ms (hidden stat
+`spectral_throw_forget_hit_list_time_override`, 300 ms before 3.21.0 per poedb) and can hit it
+again on the way back; how many hits a boss takes per throw, and whether extra projectiles add
+hits, is not documented in readable sources. PoB's number is a floor: report
 it as measured and give any multi-hit figure as an estimate with its assumptions
 (`knowledge/principles/hit-counts.md`). `pob audit` lists the stat under `main_skill_unmodelled`.
 

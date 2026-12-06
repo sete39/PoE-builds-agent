@@ -25,7 +25,7 @@ really hits a boss. Check this in both directions before you judge a build:
 ## Find the mechanics PoB ignores
 
 1. `poe-agent pob audit` → `main_skill_unmodelled`: for every gem in the main group, the
-   tooltip lines PoB does not calculate (`unmodelled_lines`, the same test as PoB's red
+   tooltip lines with no PoB stat handler (`unmodelled_lines`, the same test as PoB's red
    "unsupported" lines) and hidden game stats with no tooltip line and no PoB handler
    (`hidden_unmodelled_stats`, cosmetic stats filtered out).
 2. `poe-agent pob gem "<skill>" --game <g>` shows the same per stat set
@@ -40,9 +40,12 @@ really hits a boss. Check this in both directions before you judge a build:
 
 ## Report it
 
-- Give PoB's one-hit DPS as the measured number. If the skill hits more than once, add an
-  **estimate**: PoB hit DPS × realistic hits per use, with the reason and its source, and
-  say what target size and positioning it assumes. Never present the estimate as PoB's.
+- Give PoB's one-hit DPS as the measured number. Add an **estimate** only for a re-hit
+  mechanic that shows up as unmodelled **and** has no skill part, stage or config option for
+  it in PoB (otherwise set that option instead, or you count the hits twice): PoB hit DPS ×
+  realistic hits per use, with the reason and its source, and the target size and
+  positioning it assumes. This labelled estimate is the one allowed exception to "numbers
+  come from PoB"; never present it as PoB's.
 - If the hit count is unknown, say that the PoB number is a floor for this skill and why.
 - When you compare against `reference-builds.md`, compare like with like: those numbers
   are PoB's too, so they carry the same one-hit convention.
@@ -57,12 +60,14 @@ really hits a boss. Check this in both directions before you judge a build:
 **PoE1, Spectral Throw (3.x, PoB 2.69.0).** The gem has the hidden stat
 `spectral_throw_forget_hit_list_time_override = 225`. poedb's 3.21.0 note: "The timer that
 prevents Spectral Throw from hitting the same target again after a hit has been reduced from
-300ms to 225ms." So a projectile can hit the same enemy again 225 ms after hitting it, while
-it still overlaps the enemy, and again on the way back (poedb's tutorial line: it "returns
-back to the player, potentially hitting an enemy a second time"). PoB counts one hit. How
-many hits a boss takes depends on projectile speed, boss size and range; no cap was found in
-readable sources (2026-12-06). A Spectral Throw build is under-counted by PoB unless the author
-adjusted it.
+300ms to 225ms. This means it can hit the same target more often than before." poedb's
+tutorial line: the projectile "pierces enemies and returns back to the player, potentially
+hitting an enemy a second time." PoB counts one hit per throw and has no setting for more.
+Known (2026-12-06): a target can be hit again by Spectral Throw after 225 ms, and the return
+can hit it a second time. Unknown from readable sources: how many hits a boss takes per throw
+in practice, any cap, and whether extra projectiles from one throw each hit the same target
+or share the timer. So PoB's number is a floor for Spectral Throw; any higher figure is an
+estimate that must state these assumptions.
 
 **PoE2, general projectile rule (0.5, poe2db).** "only one Projectile in the group can hit
 each target unless otherwise specified." Exceptions named on the same page: Freezing Shards
@@ -71,8 +76,10 @@ the same target"), Whirling Blades ("Multiple knives can hit the same target"). 
 "Enemies cannot be targeted more than once in the same Chain." Whether a pierced or returning
 projectile can hit the same enemy again is not stated there (2026-12-06).
 
-**PoE2 skills whose hit-limit text PoB-PoE2 0.23.1 does not calculate** (from the gem data;
-re-run the check on the current version, the list changes):
+**PoE2 skills whose hit-limit text has no PoB-PoE2 0.23.1 handler** (from the gem data; no
+stat-map entry, and a search of PoB's modules found no special case for Spark's or Tornado
+Shot's limits; PoB can still special-case a skill elsewhere, so read the line as "probably not
+calculated". Re-run the check on the current version, the list changes):
 
 | Skill | Line or stat PoB ignores |
 |---|---|

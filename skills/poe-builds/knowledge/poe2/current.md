@@ -3,7 +3,8 @@ game: poe2
 game_version: "0.5.5h (1.0 launches 2026-12-11)"
 leagues: "Runes of Aldur (0.5 league), Forbidden Rites (0.5.5 event); next: Conquerors of Wraeclast (1.0)"
 pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release; likely partial for 0.5.5; no 1.0 support yet"
-last_verified: 2026-12-06
+last_verified: 2026-12-05
+status_section_checked: 2026-12-06 ("Status on 2026-12-06" only; older sections as of 2026-12-05)
 expires: 2026-12-11
 sources:
   - https://www.pathofexile.com/forum/view-thread/4016665 (0.5.5h patch notes, 2026-11-17, latest official patch thread on 2026-12-06; tier 1)
@@ -55,18 +56,22 @@ the league name and the bullets below]
   0.5.5h (2026-11-17). Until they are, every 1.0 change below is pre-launch reporting.
 - **PoB-PoE2 has no 1.0 release** (latest v0.23.1, 2026-07-28). PoB numbers for 1.0 builds
   will be unreliable until it does: advise qualitatively and say so.
-- League mechanic (poe2db, tier 2): "Reforge items by replacing modifiers with locked, random
-  fractured ones"; tier 4 coverage adds army battles, factions and a stronghold.
-- Classes: 1.0 brings "10 of the planned 12" (KeenGamer, tier 4). Conflicts: KeenGamer says
-  the final two classes come after launch; poe2db labels Shadow ascendancies (Assassin,
-  Infiltrator) "On release" and Duelist ones (Knight, Master-at-Arms) "In 1.0"; guide sites
-  disagree on whether Master-at-Arms ships at launch.
+- League mechanic (poe2db league page, tier 2, re-fetched 2026-12-06): recruit an army and
+  "lead your army to victory", build a faction stronghold, and a crafting material that lets
+  you "replace unwanted modifiers with random fractured modifiers which are then locked onto
+  the item even when doing other crafts".
+- Classes: 1.0 brings 10 of a planned 12 classes (KeenGamer, tier 4, paraphrase). poe2db
+  (tier 2): "On release, the Shadow will have two Ascendancy Classes" (Assassin, Infiltrator)
+  and "In 1.0, we are introducing two Ascendancy Classes for Duelist" (Master-at-Arms, Knight).
+  KeenGamer reports (no primary source) that the final two classes come after launch.
+- poe2db also lists 1.0 pages for Gem Reshaping, Death Recap, Hotswapping, Active Pause and the
+  1.0 passive tree; read them on poe2db.tw before relying on 1.0 details.
 - The reported reworks of Mercenary, Infernalist, Blood Mage and Acolyte of Chayula are
   **not confirmed** by any official or datamined source.
 - Early Access character migration: not found in official sources.
 - Pre-launch starter picks (Geeky Inc, tier 4, attributing tiers to Maxroll, unverified):
   Disciple of Varashta Djinn minions, Hollow Form Whirling Assault (Martial Artist), Twister
-  Gemling Legionnaire ("carries the most 1.0 risk"), Grim Pillars spell totem Oracle, Twister
+  Gemling Legionnaire (called the riskiest for 1.0), Grim Pillars spell totem Oracle, Twister
   Spirit Walker, Ice Shot Deadeye. Expect these to change once the notes are out.
 
 ## 1.0 "Conquerors of Wraeclast" (2026-12-11), as reported before launch (tier 4 unless noted)
