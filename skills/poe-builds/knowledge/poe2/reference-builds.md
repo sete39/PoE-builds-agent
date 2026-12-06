@@ -88,3 +88,18 @@ Sample: 8 builds whose PoB DPS the engine reproduces (within -35%/+50% of the nu
 | [Level 97 Glacial Bolt Gemling Legionnaire [PoE 2]](https://pobb.in/vumnO2ffqxaz) | 97 | 0_5 | 52.3M | 15.7M | 24k | 3245/0 | 5k / 16k | [forum](https://www.pathofexile.com/forum/view-thread/3982502), drasch21#7099 |
 | [Level 95 Hybrid Crit Coiling Bolts Blood Mage [PoE 2]](https://pobb.in/WpqoVxBMWDEq) | 95 | 0_5 | 1.7M | 0.5M | 19k | 3129/3406 | 8k / 29k | [forum](https://www.pathofexile.com/forum/view-thread/3962922), wishdropper#0634 |
 | [Level 95 Crit Frostbolt Chronomancer [PoE 2]](https://pobb.in/X1fCumqZdKTo) | 95 | 0_5 | 0.1M | 38k | 9k | 1863/166 | 4k / 14k | [forum](https://www.pathofexile.com/forum/view-thread/4000271), thinking#9951 |
+
+### Added 2026-12-06 (second pass, not in the percentiles above)
+
+Measured the same way (engine, authors' configs, Pinnacle preset, CombinedDPS). Not merged
+into the percentile table; with them the level 90+ representative sample is 10.
+
+| Build | Lvl | DPS (Pinnacle) | Uber | EHP | Life/ES | Source and author's notes |
+|---|---|---|---|---|---|---|
+| [Level 93 Hybrid Crit Comet Invoker](https://pobb.in/wn89rpZVGhsL) | 93 | 0.90M | 0.27M | 25k | 1/9576 (CI) | [forum 3964088](https://www.pathofexile.com/forum/view-thread/3964088), Kelvynn#6607. Cast on Critical Comet; biggest config effects: 4 stages, enemy Shocked |
+| [Level 96 Hybrid Crit Comet Stormweaver](https://pobb.in/c2oP9ShIWk2A) | 96 | 0.51M | 0.15M | 23k | 1/8772 (CI) | Same thread and author (comparison build): "Stormweaver is a stronger boss killer than the Invoker BUT only with high budget gear"; "almost a million" in the post is per Comet hit, not DPS |
+| [Level 90 Crit Whirling Assault Smith of Kitava](https://pobb.in/YLvAnRmhzG94) | 90 | (87k, main skill may not be representative) | – | 20k | 2856/0 | [forum 4000687](https://www.pathofexile.com/forum/view-thread/4000687), SanaviEronaile#4603: damage comes from "explosions of Detonate Dead" on each spin; config: Surrounded −46% if reset |
+
+Also measured, not usable as references: an Iron Ward Chronomancer (forum 4005038; the saved
+main group does no damage, the guide gives no DPS) and a Tawhoa's totem Gemling (main group
+does no damage). Two builds with more than 9 gem groups triggered PoB's group-limit warning.

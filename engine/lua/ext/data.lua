@@ -176,7 +176,7 @@ local cosmeticPatterns = { "visual", "^display_", "display_statset", "^console_"
 	"while_performing_action", "action_distance", "^cannot_cancel", "^melee_defer", "step_distance",
 	"pathing", "collide_with", "^base_is_projectile$", "^is_area_damage$", "effect_index", "^totemified_",
 	"^skill_can_add_multiple_charges_per_action$", "enabled_while_mounted", "offset_distance", "turn_angle",
-	"^projectiles_fire_at_ground$", "custom_range", "hide_" }
+	"^projectiles_fire_at_ground$", "custom_range", "hide_", "^generic_ongoing_trigger", "^triggered_by_generic_ongoing_trigger", "^base_deal_no_damage$", "^skill_desired_amount_override$" }
 local function isCosmeticStat(stat)
 	for _, pat in ipairs(cosmeticPatterns) do if stat:find(pat) then return true end end
 	return false
