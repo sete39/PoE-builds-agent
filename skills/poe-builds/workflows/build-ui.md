@@ -9,7 +9,7 @@ onto the **same PoB session you drive**, so you and the person work on one build
 | Situation | Use |
 |---|---|
 | The agent runs on the person's own machine (local Claude Code, Codex, Hermes, a desktop app) | **Live UI**: `poe-agent ui -s <session>` prints `{ "url" }` and opens a browser. Edits recalculate in real PoB. |
-| The agent runs remotely (cloud session, a chat with a sandbox), so the person can't open `127.0.0.1` | **Report**: `poe-agent pob report -s <session> --out build.html [--findings f.json]`, then share the file (below). |
+| The agent runs remotely (cloud session, a chat with a sandbox), so the person can't open `127.0.0.1` | **Report**: `poe-agent pob report -s <session> --out build.html [--findings f.json] [--power]`, then share the file (below). |
 | The person only wants the build in PoB | **Export**: `poe-agent pob save --code` and the import steps at the end. |
 
 Offer the UI or report once a build exists (after create, review or improve); don't force it on
@@ -40,8 +40,9 @@ commands you use (`pob power`, `pob what-if`); check `pob changes` to see what t
 
 ## Report (static page)
 
-`pob report` writes one self-contained HTML file with the whole build, your findings, the audit
-and the PoB code. It needs no network and no engine to view.
+`pob report` writes one self-contained HTML file with the whole build, your findings, the audit,
+the validate issues and the PoB code. Add `--power` to embed the top-10 passive upgrades by
+gain per point (adds a few seconds). It needs no network and no engine to view.
 
 - In a runtime that can publish or display HTML (for example a Claude artifact tool, or a
   file viewer in the app), publish or show the file. Artifacts start private; the person
