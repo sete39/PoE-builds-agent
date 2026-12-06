@@ -291,7 +291,7 @@ fn dps_breakdown(session: &str, verify: bool) -> Result<Value> {
         res["verification"] = json!({ "skipped": "no second weapon set to re-measure" });
     }
     if res["full_dps_used"] != json!(true) {
-        res["full_dps_note"] = json!("No socket group is included in Full DPS, so PoB's FullDPS is 0 and SkillDPS is empty. Mark groups with `pob group <n> --full-dps true` to get PoB's Full DPS list.");
+        res["full_dps_note"] = json!("No socket group is included in Full DPS, so PoB's FullDPS is 0 and SkillDPS is empty. Mark groups with `pob set-group --group <n> --full-dps true` to get PoB's Full DPS list.");
     }
     res["seconds"] = json!(started.elapsed().as_secs_f64());
     Ok(res)

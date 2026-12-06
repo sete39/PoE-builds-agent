@@ -226,8 +226,12 @@ function C.level_plan(args)
 				for _, other in ipairs(linked) do
 					local oid = other.id
 					if target[oid] and not set[oid] and dist[oid] == nil then
+						-- PoE2 (PassiveSpec:CanPathThroughAllocMode): a node can hang off a normal node, or off a
+						-- node of its own weapon set; a normal node never hangs off a weapon-set node.
+						local nodeMode, otherMode = target[id].allocMode or 0, target[oid].allocMode or 0
 						local canTraverse = node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart"
 							and (node.ascendancyName == other.ascendancyName or (d == 0 and not other.ascendancyName))
+							and (nodeMode == 0 or (otherMode > 0 and nodeMode == otherMode))
 						if canTraverse then
 							dist[oid] = d + 1; prev[oid] = id
 							queue[#queue + 1] = oid
@@ -414,6 +418,7 @@ function C.level_plan(args)
 			entry.first_socketable_at = first and math.max(first, 1) or nil
 			entry.level_requirement_raw = first
 			entry.natural_max_level = gd.naturalMaxLevel
+			entry.tier = gd.Tier -- PoE2: uncut gem tier (PoB has no character level for it)
 			entry.max_level_at_build_level = pobGemLevelFor(gd, buildLevel)
 			local row = ge.levels[g.level]
 			entry.current_level_requirement = row and row.levelRequirement or nil
@@ -444,6 +449,7 @@ function C.level_plan(args)
 		ascendancy_timing = poe2
 			and "PoB-PoE2 has no ascendancy level data (its lab hint text is PoE1's Labyrinth copy), so ascendancy nodes are taken after the regular tree and appear only in the final stage"
 			or "PoB's lab hints (Build.lua labSuggest): 2/4/6/8 ascendancy points at levels 33/55/68/75",
+		gems_note = poe2 and "PoB-PoE2 gives every support gem levelRequirement 0 and only a Tier, so supports are available from level 1 here and never capped; skill gems use their per-level requirements" or nil,
 		final_stage_matches_build = finalStats and W.sameStats(finalStats, W.pick(base, STAGE_KEYS)) or false,
 		calc_calls = calls, greedy_seconds = greedySeconds, seconds = os.clock() - t0,
 		method = "greedy over the target tree: each step evaluates every target node within `depth` steps of the taken set "
@@ -557,6 +563,9 @@ function C.dps_breakdown(args)
 				m.main_skill_on_inactive_set = true
 				m.warning = ("The main skill group is bound to weapon set %d. PoB%s still calculates it as the main skill while set %d is active, so CombinedDPS here is for a skill that is not usable on this set."):format(
 					mainSet, isPoe2() and "-PoE2 0.23.1" or "", s)
+				if main.includeInFullDPS then
+					m.warning = m.warning .. " Its group is also counted in FullDPS for this set (calcFullDPS includes the main group even when its slot is disabled)."
+				end
 			end
 		end
 		res.weapon_sets = array({ sets[1], sets[2] })
