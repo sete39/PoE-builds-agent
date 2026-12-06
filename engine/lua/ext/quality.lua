@@ -43,13 +43,21 @@ local function triggerIssues(add)
 					local supporting = sup.supportEffect and sup.supportEffect.isSupporting
 					for _, a in ipairs(sg.gemList) do
 						if a ~= sup and a.enabled ~= false and isActive(a) then
-							local where = string.format("group %d (%s)", gi, sg.label ~= "" and sg.label or (sg.slot or "no slot"))
+							local where = string.format("group %d (%s)", gi, (sg.label and sg.label ~= "") and sg.label or (sg.slot or "no slot"))
+							-- Curses, buffs, warcries: people link these expecting them to be up automatically,
+							-- and PoB counts them as up either way (measured: Elemental Weakness 20 under CwDT 1
+							-- gives the same DPS as self-cast). Damage spells are often deliberately self-cast.
+							local types = a.gemData.grantedEffect.skillTypes or {}
+							local reliedOn = SkillType and (types[SkillType.Hex] or types[SkillType.Mark] or types[SkillType.Buff] or types[SkillType.Warcry] or types[SkillType.Aura])
+							local sev = reliedOn and "high" or "medium"
+							local tail = reliedOn and " PoB still counts its effect as if it were always up; either self-cast it and say so, or fix the link."
+								or " In game it must be self-cast; if the link is meant to auto-cast it, it doesn't."
 							if supporting and not supporting[a] then
-								add("high", string.format("%s: %s can't be triggered by %s (not a skill it supports), but PoB still applies its effect. Remove it from the build's numbers or self-cast it.", where, gemName(a), gemName(sup)))
+								add(sev, string.format("%s: %s can't be triggered by %s (not a skill type it supports).%s", where, gemName(a), gemName(sup), tail))
 							elseif maxReq then
 								local req = levelReq(a)
 								if req and req > maxReq then
-									add("high", string.format("%s: %s level %d needs character level %d; %s level %d only triggers gems requiring level %d or lower. In game it won't trigger, but PoB counts it.", where, gemName(a), a.level, req, gemName(sup), sup.level, maxReq))
+									add(sev, string.format("%s: %s level %d needs character level %d; %s level %d only triggers gems requiring level %d or lower, so it won't trigger.%s", where, gemName(a), a.level, req, gemName(sup), sup.level, maxReq, tail))
 								end
 							end
 						end
@@ -76,7 +84,7 @@ function commands.validate(args)
 		local regen = o.ManaRegenRecovery or o.ManaRegen or 0
 		local leech = o.ManaLeechGainRate or 0
 		if cost > regen + leech then
-			add("high", string.format("Main skill costs %.0f mana/s; regen %.0f/s + leech/on-hit %.0f/s don't sustain it (mana cost %s per use)",
+			add("medium", string.format("Main skill costs %.0f mana/s; regen %.0f/s + leech/on-hit %.0f/s don't sustain it (mana cost %s per use). Fix it, or say how it's covered (mana flask, pauses between casts)",
 				cost, regen, leech, tostring(o.ManaCost or "?")))
 		end
 	end
@@ -149,7 +157,7 @@ local function underbuilt()
 	if #res.empty_slots > 0 then flags[#flags + 1] = "empty gear slots: " .. table.concat(res.empty_slots, ", ") end
 	if res.empty_jewel_sockets > 0 then flags[#flags + 1] = string.format("%d allocated jewel socket(s) empty", res.empty_jewel_sockets) end
 	if res.flask_slots > 0 and res.flasks == 0 then flags[#flags + 1] = "no flasks equipped" end
-	if res.anoint == false and not (ctx.gameName and ctx.gameName() == "poe2") then flags[#flags + 1] = "amulet has no anoint" end
+	if res.anoint == false then flags[#flags + 1] = "amulet has no anoint" end
 	if res.main_skill_is_attack and not res.weapon then flags[#flags + 1] = "attack main skill without a weapon in Weapon 1" end
 	res.flags = flags
 	return res
