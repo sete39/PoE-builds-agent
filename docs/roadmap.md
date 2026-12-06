@@ -40,10 +40,11 @@ Status as of 2026-12-05. Items marked (A) came from the expert advisor review.
    good reference).
 5. **PoE2 1.0**: when PoB-PoE2 ships 1.0 support, bump the pin, run patch-sync, write
    real PoE2 benchmarks from HC medians.
-6. **UI gaps**: cluster-jewel subgraphs on the tree, mastery effect choice, per-line item mod
-   kinds (crafted/fractured/enchant) from the bridge, PoE2 class start nodes, item sets and
-   tree specs, mark the audit stale after edits.
-7. **Weapon-set / item-set / skill-set switching** for swap-aware analysis.
+6. **UI gaps**: the engine now provides cluster-jewel subgraphs, mastery choices, per-line item
+   mod kinds, PoE2 class start nodes, sets and weapon sets, and `view.build_rev` (docs/ui.md); the
+   page still has to use them.
+7. **Swap-aware analysis**: weapon-set / item-set / skill-set switching exists (`ext/state.lua`);
+   the review workflow does not use it yet.
 
 ## Later
 

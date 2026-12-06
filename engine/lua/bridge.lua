@@ -471,7 +471,7 @@ function commands.alloc_nodes(args)
 			done[#done + 1] = { id = node.id, name = node.dn }
 		else
 			local reason = not node and "not found"
-				or node.type == "Mastery" and "masteries need an effect choice (not supported yet)"
+				or node.type == "Mastery" and "mastery not reachable: allocate a notable in its group first"
 				or "no path from allocated tree"
 			failed[#failed + 1] = { ref = ref, reason = reason }
 		end
@@ -847,18 +847,43 @@ function commands.config_options()
 	return res
 end
 
+-- Item mod lines in PoB's display order, by the line table PoB parsed them into.
+local MOD_TABLES = { { "enchantModLines", "enchant" }, { "runeModLines", "rune" }, { "scourgeModLines", "scourge" },
+	{ "implicitModLines", "implicit" }, { "explicitModLines", "explicit" }, { "crucibleModLines", "crucible" } }
+-- PoB's per-line flags (Item.lua lineFlags, both forks).
+local MOD_FLAGS = { "crafted", "fractured", "desecrated", "mutated", "synthesis", "eater", "exarch", "custom",
+	"enchant", "implicit", "rune", "scourge", "crucible", "unscalable", "prefix", "suffix", "vestigial", "unveiled" }
+
+-- One kind per line: the table PoB put it in, refined by its strongest flag.
+local function modKind(base, l)
+	if base == "explicit" then
+		return l.fractured and "fractured" or l.desecrated and "desecrated" or l.mutated and "mutated"
+			or l.crafted and "crafted" or l.custom and "custom" or "explicit"
+	elseif base == "implicit" then
+		return l.synthesis and "synthesised" or l.eater and "eater" or l.exarch and "exarch"
+			or l.crafted and "crafted-implicit" or l.custom and "custom" or "implicit"
+	end
+	return base
+end
+
 local function itemDetail(slotName, item, id)
 	local mods = {}
-	for _, key in ipairs({ "implicitModLines", "explicitModLines" }) do
-		for _, l in ipairs(item[key] or {}) do
-			mods[#mods + 1] = { line = cleanText(l.line), kind = key == "implicitModLines" and "implicit" or "explicit",
-				crafted = l.crafted or nil, unsupported = l.extra and true or nil }
+	for _, tk in ipairs(MOD_TABLES) do
+		for _, l in ipairs(item[tk[1]] or {}) do
+			local flags = {}
+			for _, f in ipairs(MOD_FLAGS) do if l[f] then flags[#flags + 1] = f end end
+			local active = true
+			if item.CheckModLineVariant then pcall(function() active = item:CheckModLineVariant(l) end) end
+			mods[#mods + 1] = { line = cleanText(l.line), kind = modKind(tk[2], l),
+				crafted = l.crafted or nil, unsupported = l.extra and true or nil,
+				anoint = (tk[2] == "enchant" and type(l.line) == "string" and l.line:match("^Allocates ")) and true or nil,
+				flags = #flags > 0 and flags or nil, inactive = (not active) or nil }
 		end
 	end
 	local raw
 	pcall(function() raw = item:BuildRaw() end)
 	return { slot = slotName, id = id, name = cleanText(item.name), rarity = item.rarity, base = item.baseName,
-		type = item.type, mods = mods, raw = raw }
+		type = item.type, mods = mods, raw = raw, corrupted = item.corrupted or nil }
 end
 
 -- Everything the build UI shows, in one call.

@@ -4,6 +4,7 @@ mod buildxml;
 mod changelog;
 mod cmd_core;
 mod cmd_data;
+mod cmd_state;
 mod daemon;
 mod lua_ext;
 mod luafix;
@@ -238,7 +239,15 @@ enum PobCmd {
         limit: usize,
     },
     /// Allocate nodes (ids or exact names), pathing through the shortest route
-    Alloc { nodes: Vec<String> },
+    Alloc {
+        nodes: Vec<String>,
+        /// Mastery effect id for the (single) mastery in the list (see `pob mastery <node>`)
+        #[arg(long)]
+        effect: Option<u32>,
+        /// PoE2: allocate to weapon set 1 or 2
+        #[arg(long)]
+        weapon_set: Option<u8>,
+    },
     /// Deallocate nodes (ids or exact names)
     Dealloc { nodes: Vec<String> },
     /// Add an item from in-game item text (file or - for stdin)
@@ -352,6 +361,7 @@ enum PobCmd {
     Core(cmd_core::Cmd),
     #[command(flatten)]
     GameData(cmd_data::Cmd),
+    State(cmd_state::Cmd),
     /// Close the session
     Close,
 }
@@ -577,7 +587,16 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
         PobCmd::Validate => call("validate", json!({})),
         PobCmd::MainSkill { group, active } => call("set_main_skill", json!({ "group_index": group, "active_index": active })),
         PobCmd::FindNodes { query, limit } => call("find_nodes", json!({ "query": query, "limit": limit })),
-        PobCmd::Alloc { nodes } => call("alloc_nodes", json!({ "nodes": nodes })),
+        PobCmd::Alloc { nodes, effect, weapon_set } => {
+            let mut args = json!({ "nodes": nodes });
+            if let Some(e) = effect {
+                args["effect"] = json!(e);
+            }
+            if let Some(w) = weapon_set {
+                args["weapon_set"] = json!(w);
+            }
+            call("alloc_nodes", args)
+        }
         PobCmd::Dealloc { nodes } => call("dealloc_nodes", json!({ "nodes": nodes })),
         PobCmd::AddItem { file, slot } => call("add_item", json!({ "text": read_input(&file)?, "slot": slot })),
         PobCmd::Unequip { slot } => call("unequip", json!({ "slot": slot })),
@@ -680,6 +699,7 @@ fn pob_cmd(session: &str, cmd: PobCmd) -> Result<Value> {
         // ---- Feature modules: one arm each ----
         PobCmd::Core(c) => cmd_core::run(c, session),
         PobCmd::GameData(c) => cmd_data::run(c, session),
+        PobCmd::State(c) => cmd_state::run(c, session),
         PobCmd::Close => daemon::call(session, None, "close", json!({})),
     }
 }

@@ -83,6 +83,69 @@ echo "== poe2 new/edit"
 "$A" pob -s smoke2 load "$F/poe2/deadeye-skeleton.xml" | j 'assert d["game"]=="poe2"'
 "$A" pob -s smoke2 stats --fields Life,Spirit | j 'assert d["Spirit"]>0'
 
+echo "== state: masteries, cluster jewel, sets (poe1)"
+TMP="$(mktemp -d)"
+num() { "$A" pob -s "$1" stats --fields "$2" | j "print(d['$2'])"; }
+"$A" pob -s st1 load "$F/poe1/deadeye-la-3.30.xml" >/dev/null
+"$A" pob -s st1 alloc 50757 | j 'assert not d["allocated"] and "28676" in d["failed"][0]["reason"], d'
+"$A" pob -s st1 mastery 50757 | j 'assert d["id"]==50757 and any(e["id"]==28676 for e in d["effects"]), d'
+EV0=$(num st1 Evasion)
+"$A" pob -s st1 alloc 50757 --effect 28676 | j 'assert d["allocated"][0]["effect"]==28676, d'
+"$A" pob -s st1 stats --fields Evasion | j "assert d['Evasion'] > $EV0, d"
+"$A" pob -s st1 alloc 21984 >/dev/null
+"$A" pob -s st1 add-item "$F/poe1/items/large-cluster-bow.txt" --slot "Jewel 21984" >/dev/null
+"$A" pob -s st1 view | j 'n={x["n"]:x for x in d["cluster_nodes"]}; assert n["Repeater"]["id"]==65898 and n["Repeater"]["socket"]==21984 and d["cluster_edges"], d["cluster_nodes"]'
+DPS0=$(num st1 CombinedDPS)
+"$A" pob -s st1 alloc 65898 | j 'assert d["allocated"][0]["name"]=="Repeater", d'
+"$A" pob -s st1 stats --fields CombinedDPS | j "assert d['CombinedDPS'] > $DPS0 * 1.05, d"
+"$A" pob -s st1 dealloc 65898 | j 'assert d["deallocated"][0]["id"]==65898, d'
+"$A" pob -s st1 view | j 'assert 65898 not in d["allocated"]'
+"$A" pob -s st1 alloc 65898 >/dev/null
+"$A" pob -s st1 spec new --title "Bare" | j 'assert d["active"]==2 and len(d["sets"]["list"])==2, d'
+"$A" pob -s st1 dealloc 21984 >/dev/null
+"$A" pob -s st1 view | j 'assert not d["cluster_nodes"] and d["tree_specs"]["active"]==2'
+"$A" pob -s st1 spec use 1 | j 'assert d["_summary"]=="Tree: Bare → Default", d'
+"$A" pob -s st1 item-set new --title "Swap" >/dev/null
+"$A" pob -s st1 skill-set new --no-switch >/dev/null
+"$A" pob -s st1 config-set new --title "Boss" >/dev/null
+"$A" pob -s st1 config-set new --title "Scratch" >/dev/null
+"$A" pob -s st1 config-set delete 3 | j 'assert [s["title"] for s in d["sets"]["list"]]==["Default","Boss"] and d["active"]==2, d'
+"$A" pob -s st1 skill-set rename 2 "Leveling" >/dev/null
+"$A" pob -s st1 changes | j 'assert any(c["cmd"]=="new_set" and "Swap" in c["summary"] for c in d["changes"])'
+CHECK='assert d["masteries"][0]["effect"]==28676 and 65898 in d["allocated"]; assert [s["title"] for s in d["tree_specs"]["list"]]==["Default","Bare"] and d["tree_specs"]["active"]==1; assert d["item_sets"]["active"]==2 and d["skill_sets"]["list"][1]["title"]=="Leveling"; assert d["config_sets"]["list"][1]["title"]=="Boss" and d["config_sets"]["active"]==2, d'
+"$A" pob -s st1 view | j "$CHECK"
+"$A" pob -s st1 save --out "$TMP/st1.xml" >/dev/null
+"$A" pob -s st1b load "$TMP/st1.xml" >/dev/null
+"$A" pob -s st1b view | j "$CHECK"
+"$A" pob -s st1b close >/dev/null
+
+echo "== state: weapon sets, mod kinds, class starts (poe2)"
+"$A" pob -s st2 load "$F/poe2/infernalist-weaponsets-0.5.xml" >/dev/null
+"$A" pob -s st2 view | j 'w=d["weapon_sets"]; assert w["active"]==1 and w["passives"] and len(w["nodes"]["2"])==3 and w["points_used"]==[1,3], w
+m={x["kind"] for i in d["items"] if i["slot"]=="Weapon 2 Swap" for x in i["mods"]}; assert {"rune","desecrated"} <= m, m'
+ES1=$(num st2 EnergyShield)
+"$A" pob -s st2 alloc 21336 --weapon-set 2 | j 'assert d["weapon_set"]==2 and d["allocated"], d'
+"$A" pob -s st2 changes | j 's=d["changes"][-1]["summary"]; assert "to weapon set 2 (+1 points)" in s, s'
+"$A" pob -s st2 group-slot 1 "Weapon 1 Swap" | j 'assert d["weapon_set"]==2, d'
+"$A" pob -s st2 weapon-set 2 | j 'assert d["active"]==2'
+"$A" pob -s st2 stats --fields EnergyShield | j "assert d['EnergyShield'] > $ES1, d"
+"$A" pob -s st2 tree-layout | j 'assert any(n.get("cls")==[1,7] for n in d["nodes"]) and all(c.get("start_node") for c in d["classes"])'
+"$A" pob -s st2 save --out "$TMP/st2.xml" >/dev/null
+CHECK2='w=d["weapon_sets"]; assert w["active"]==2 and 21336 in w["nodes"]["2"] and d["skills"][0]["weapon_set"]==2, w'
+"$A" pob -s st2b load "$TMP/st2.xml" >/dev/null
+"$A" pob -s st2b view | j "$CHECK2"
+"$A" pob -s st2b dealloc 60230 >/dev/null   # weapon set 2 passives only: PoB must still save them
+"$A" pob -s st2b view | j 'assert d["weapon_sets"]["points_used"][0]==0'
+"$A" pob -s st2b save | grep -q '<WeaponSet2 '
+"$A" pob -s st2b close >/dev/null
+
+echo "== state: daemon restart restores masteries, clusters, sets, weapon sets"
+REV=$("$A" pob -s st1 view | j 'print(d["build_rev"])')
+"$A" daemon stop >/dev/null
+"$A" pob -s st1 view | j "$CHECK; assert d['build_rev'] > $REV, d['build_rev']"
+"$A" pob -s st2 view | j "$CHECK2"
+"$A" pob -s st1 close >/dev/null; "$A" pob -s st2 close >/dev/null
+
 echo "== offline"
 "$A" summary "$F/poe1/perforate-zerker-3.13.xml" | j 'assert d["className"]=="Marauder"'
 CODE=$("$A" code encode "$F/poe2/deadeye-skeleton.xml")

@@ -53,6 +53,9 @@ struct Log {
     changes: Vec<Value>,
     undo: VecDeque<Snapshot>,
     findings: Option<Value>,
+    /// `view.build_rev`: seq of the last change that altered the build (not notes), so it keeps
+    /// increasing across daemon restarts. Internal sessions (not logged) just count edits.
+    rev: u64,
 }
 
 #[derive(Default)]
@@ -295,10 +298,16 @@ impl State {
         self.sessions.get_mut(name).ok_or_else(|| anyhow!("session '{name}' does not exist; load a build first (poe-agent pob load <build> --session {name})"))
     }
 
-    /// Plain bridge call (no logging).
+    /// Plain bridge call (no logging). `view` gets `build_rev` (see `Log::rev`).
     pub fn call(&mut self, name: &str, game: Option<Game>, cmd: &str, args: Value) -> Result<Value> {
         self.ensure_session(name, game)?;
-        self.bridge(name)?.bridge.call(cmd, args)
+        let mut v = self.bridge(name)?.bridge.call(cmd, args)?;
+        if cmd == "view" {
+            if let Value::Object(o) = &mut v {
+                o.insert("build_rev".into(), json!(self.log(name).rev));
+            }
+        }
+        Ok(v)
     }
 
     pub fn session_game(&self, name: &str) -> Option<Game> {
@@ -314,6 +323,7 @@ impl State {
             if let Ok(text) = std::fs::read_to_string(sessions_dir().join(format!("{name}.changes.jsonl"))) {
                 log.changes = text.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).collect();
                 log.seq = log.changes.iter().filter_map(|c| c["seq"].as_u64()).max().unwrap_or(0);
+                log.rev = changelog::build_rev(&log.changes);
             }
             log.findings = std::fs::read_to_string(sessions_dir().join(format!("{name}.findings.json")))
                 .ok()
@@ -347,6 +357,9 @@ impl State {
         let seq = log.seq;
         change["seq"] = json!(seq);
         change["ts"] = json!(changelog::now_iso());
+        if changelog::changes_build(&change) {
+            log.rev = seq;
+        }
         log.changes.push(change.clone());
         let write = || -> Result<()> {
             std::fs::create_dir_all(sessions_dir())?;
@@ -445,6 +458,7 @@ impl State {
         }
         let result = result?;
         if internal {
+            self.log(name).rev += 1;
             return Ok(Mutation { result, seq: None, delta: None });
         }
 
@@ -499,6 +513,7 @@ impl State {
 
     /// `tree_layout` JSON for the session's tree version, cached per game + version.
     pub fn tree_json(&mut self, name: &str) -> Result<Arc<String>> {
+        self.ensure_session(name, None)?; // restores the autosave after a daemon restart
         let s = self.bridge(name)?;
         let game = s.game;
         let version = s.bridge.call("lua", json!({ "code": "return build and build.spec and build.spec.treeVersion" })).ok();

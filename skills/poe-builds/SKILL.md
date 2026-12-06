@@ -69,6 +69,10 @@ poe-agent pob validate                       # resists, attributes, reservation,
 poe-agent pob config [key=value ...]         # list non-default config / set (e.g. enemyIsBoss=Pinnacle)
 poe-agent pob new --game poe1|poe2 --class X [--ascendancy Y]
 poe-agent pob find-nodes "<name or stat>" | alloc <id|name>... | dealloc ...
+poe-agent pob mastery <node> | alloc <mastery> --effect <id> | set-mastery <node> <effect>   # PoE1 masteries
+poe-agent pob clusters                       # nodes of socketed cluster jewels (alloc them by id)
+poe-agent pob specs | item-sets | skill-sets | config-sets       # list; edit with spec|item-set|... use|new|rename|delete
+poe-agent pob weapon-set [1|2] | alloc <node> --weapon-set 2 | group-slot <group> "Weapon 1 Swap"   # PoE2 weapon sets
 poe-agent pob add-skill <file|->  [--main]   # lines like "Lightning Arrow 20/20 1"
 poe-agent pob add-item <file|-> [--slot "Body Armour"]   # in-game item text
 poe-agent pob main-skill <group> | level <n> | class --ascendancy X | unequip <slot>
