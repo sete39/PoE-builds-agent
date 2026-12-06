@@ -45,3 +45,11 @@ Example builds from the user are expected; they will be used to ground numbers f
 Compare against observed HC medians for similar characters, check the single points of
 failure above, and give a qualitative verdict with low-medium confidence. Be explicit
 that PoE2 benchmarks are in flux around 1.0.
+
+## Observed sample (2026-12-06)
+
+`reference-builds.md` has 14 PoE2 0.5 forum builds recalculated by PoB-PoE2 0.23.1. The 8
+level 90+ builds with a representative main skill reach, with their authors' configs:
+Pinnacle-preset DPS 1.1M / 1.6M / 11.4M (25th / median / 75th percentile), PoB EHP
+16k / 20k / 26k. The sample is small and skips minions, crossbows and DoT: use it to spot a
+build that is far off, not as a target.

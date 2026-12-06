@@ -55,6 +55,9 @@ Look for one in this order:
 
 Where to look (`workflows/market-and-meta.md`, `knowledge/principles/ladder-data.md`):
 
+- **`knowledge/<game>/reference-builds.md` first**: community builds already loaded and
+  checked by the engine, grouped by archetype, with their realistic numbers and pobb.in links.
+  Load the one or two closest to the idea.
 - **poe.ninja builds pages**: filter by skill and ascendancy, open a few characters, take their
   PoB export. Only at human pace, through the user's own browser or a browser tool the user
   approved. Never headless scraping, never with a spoofed user agent, never the internal API.
@@ -215,8 +218,12 @@ realistic numbers from step 3). Which row to use for a stage [heuristic, unverif
 | Level 90+ | "Red maps" at least; "Pinnacle bosses" when the goal includes pinnacle bosses. If the user gave no goal, use the Pinnacle row for bossing claims and say which row you used |
 | Uber goal | "Uber bosses" (Uber preset number) |
 
-PoE2 has no numbers in `benchmarks.md`: use the reference's realistic numbers as the yardstick,
-or observed medians you gathered as `benchmarks.md` describes.
+Also compare with the observed percentiles in `knowledge/<game>/reference-builds.md` (real
+community builds, authors' configs). A level 90+ build under their 25th percentile needs a
+stated reason (budget, SSF, defence-first goal) or more work.
+
+PoE2 has no rows in `benchmarks.md`: use the reference's realistic numbers and the (small)
+observed sample in `poe2/reference-builds.md` as the yardstick.
 
 **Far below** means under about half the lower bound of the row, or under about half the
 reference's realistic DPS for the same budget [heuristic]. If the build is far below, iterate

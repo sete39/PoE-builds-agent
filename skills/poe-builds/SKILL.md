@@ -54,7 +54,7 @@ Knowledge (read what the task needs, not everything):
   `ladder-data.md` (reading poe.ninja/ladders), `data-access.md`, `source-reliability.md`,
   `item-text.md` (item text the engine parses)
 - Per game (`knowledge/poe1/`, `knowledge/poe2/`): `pob-pitfalls.md` (**always for
-  reviews**), `benchmarks.md` and `gear.md` (**always when creating**), `mechanics.md`,
+  reviews**), `benchmarks.md`, `gear.md` and `reference-builds.md` (**always when creating**), `mechanics.md`,
   `archetypes.md`, `current.md` (patch notes, league, meta, prices; the most volatile)
 - User-local learned notes: `poe-agent notes show --game <g>` (research saved in earlier
   sessions; tier 3–4 entries are unverified)

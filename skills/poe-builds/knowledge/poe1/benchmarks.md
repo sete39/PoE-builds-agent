@@ -51,6 +51,17 @@ replace with observed poe.ninja HC medians when available.]**
 Clear speed depends on area coverage and movement more than DPS. These DPS figures are
 the least reliable numbers in this file; weight defences first.
 
+### Cross-check against real builds (2026-12-06)
+
+`reference-builds.md` has 41 community builds (forum and poe-vault, 3.27–3.30 trees,
+recalculated by PoB 2.69.0). The 28 level 90+ builds with a representative main skill reach,
+with their authors' configs: Pinnacle-preset DPS 6.6M / 27.6M / 70.4M (25th / median / 75th
+percentile), Uber preset 2.0M / 8.3M / 21.1M, PoB EHP 53k / 110k / 173k, physical max hit
+12k / 14k / 27k, lowest elemental max hit 34k / 51k / 66k. Showcase builds lean well-geared
+and their configs are generous, so the heuristic rows above (Pinnacle ~5–10M+) sit near the
+25th percentile, which fits "comfortable" for a realistic config. A level 90 build at tens of
+thousands of DPS is two orders of magnitude below these builds.
+
 ## How to use in the benchmark gate
 
 `workflows/create-build.md` step 8 compares every build you make against this file before
