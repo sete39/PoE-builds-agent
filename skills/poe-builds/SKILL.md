@@ -73,6 +73,11 @@ poe-agent pob add-skill <file|->  [--main]   # lines like "Lightning Arrow 20/20
 poe-agent pob add-item <file|-> [--slot "Body Armour"]   # in-game item text
 poe-agent pob main-skill <group> | level <n> | class --ascendancy X | unequip <slot>
 poe-agent pob data "<query>" --kind gem|unique|base [--game g] [--full]
+poe-agent pob gem "<gem>" [--level L --quality Q --levels 1,20,21] [--game g]   # stats/costs/quality from PoB
+poe-agent pob supports-for "<skill>" [--top N] [--game g]   # PoB support matching; DPS-ranked on the loaded build
+poe-agent pob unique "<name>" [--game g]     # all variants, roll ranges, legacy lines
+poe-agent pob mods --base "<base>" [--ilvl N --type prefix|suffix --influence shaper --craft] [--game g]
+poe-agent pob ascendancy "<name>" [--game g] # notables with full text
 poe-agent pob compare <buildA> <buildB>
 poe-agent pob save [--code] [--out file]    # export: PoB import code or XML
 poe-agent pob set-gem --group G --gem N [--level L --quality Q --enabled B] | set-group --group G [--enabled B --full-dps B]
