@@ -93,6 +93,63 @@ if not bootOk or prompt() or type(build) ~= "table" then
 	os.exit(1)
 end
 
+-- Real Inflate/Deflate. PoB's headless stubs return "", which breaks anything that reads
+-- compressed data at runtime (timeless jewel lookup tables crash on load). Uses the system zlib
+-- through LuaJIT's FFI; if zlib can't be loaded the stubs stay and timeless jewels stay broken.
+do
+	local okFfi, ffi = pcall(require, "ffi")
+	local z
+	if okFfi then
+		pcall(ffi.cdef, [[
+			typedef struct { const unsigned char *next_in; unsigned avail_in; unsigned long total_in;
+				unsigned char *next_out; unsigned avail_out; unsigned long total_out;
+				const char *msg; void *state; void *zalloc; void *zfree; void *opaque;
+				int data_type; unsigned long adler; unsigned long reserved; } pa_z_stream;
+			const char *zlibVersion(void);
+			int inflateInit2_(pa_z_stream *s, int windowBits, const char *version, int size);
+			int inflate(pa_z_stream *s, int flush);
+			int inflateEnd(pa_z_stream *s);
+			int deflateInit2_(pa_z_stream *s, int level, int method, int windowBits, int memLevel, int strategy, const char *version, int size);
+			int deflate(pa_z_stream *s, int flush);
+			int deflateEnd(pa_z_stream *s);
+		]])
+		for _, name in ipairs({ "z", "libz.so.1", "libz.1.dylib", "zlib1" }) do
+			local ok, lib = pcall(ffi.load, name)
+			if ok then z = lib break end
+		end
+	end
+	if z then
+		local CHUNK = 262144
+		local function run(init, step, finish, data, flushAll)
+			local strm = ffi.new("pa_z_stream")
+			if init(strm) ~= 0 then return nil, "zlib init failed" end
+			local input = ffi.cast("const unsigned char *", data)
+			strm.next_in, strm.avail_in = input, #data
+			local out, buf = {}, ffi.new("unsigned char[?]", CHUNK)
+			local ret
+			repeat
+				strm.next_out, strm.avail_out = buf, CHUNK
+				ret = step(strm, flushAll)
+				if ret ~= 0 and ret ~= 1 then finish(strm); return nil, "zlib error " .. ret end
+				out[#out + 1] = ffi.string(buf, CHUNK - strm.avail_out)
+			until ret == 1 or (strm.avail_in == 0 and strm.avail_out ~= 0)
+			finish(strm)
+			return table.concat(out)
+		end
+		function Inflate(data)
+			if type(data) ~= "string" or data == "" then return nil, "no data" end
+			-- 15 + 32: zlib or gzip header, detected automatically (as SimpleGraphic does)
+			return run(function(s) return z.inflateInit2_(s, 47, z.zlibVersion(), ffi.sizeof("pa_z_stream")) end,
+				z.inflate, z.inflateEnd, data, 0)
+		end
+		function Deflate(data, isGzip)
+			if type(data) ~= "string" then return nil, "no data" end
+			return run(function(s) return z.deflateInit2_(s, 9, 8, isGzip and 31 or 15, 8, 0, z.zlibVersion(), ffi.sizeof("pa_z_stream")) end,
+				z.deflate, z.deflateEnd, data, 4)
+		end
+	end
+end
+
 local function gameName()
 	-- PoB-PoE2 sets a distinct title/version table; fall back to tree version naming.
 	if launch and launch.versionNumber and tostring(launch.versionNumber):match("^0%.") then return "poe2" end

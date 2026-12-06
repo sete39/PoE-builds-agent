@@ -36,6 +36,8 @@ echo "== current-tree fixtures"
 "$A" pob -s smoke3 load "$F/poe1/deadeye-la-3.30.xml" | j 'assert d["info"]["ascendancy"]=="Deadeye", d'
 "$A" pob -s smoke3 view | j 'assert d["tree_version"]=="3_30" and len(d["skills"])==3 and not any(g.get("unknown") for s in d["skills"] for g in s["gems"]), d["tree_version"]'
 printf 'Rarity: RARE\nTest Loop\nAmethyst Ring\nItem Level: 84\nImplicits: 1\n+20%% to Chaos Resistance\n+50 to maximum Life\n' | "$A" pob -s smoke3 add-item - --slot "Ring 2" | j 'assert d["name"].startswith("Test Loop"), d'
+# Inflate/Deflate are real (timeless jewel lookup tables need them).
+"$A" pob -s smoke3 lua 'local s=string.rep("timeless ",9999); return {Inflate(Deflate(s))==s, Inflate(Deflate(s,true))==s}' | j 'assert d==[True,True], d'
 "$A" pob -s smoke3 ext-ping | j 'assert "core" in d["extensions"] and "whatif" in d["extensions"]'
 "$A" pob -s smoke3 lua 'local c=build.configTab; local l=c.configSets[c.activeConfigSetId].customModsList; l[1].text="100% more Damage"; l[1].enabled=true; c:BuildModList(); build.buildFlag=true; runCallback("OnFrame"); return true' >/dev/null
 "$A" pob -s smoke3 audit | j 'e=[a for a in d["assumptions"] if a["kind"]=="custom_mods"]; assert e and e[0]["effect_when_reset"]["CombinedDPS"]["pct"] < -40, d["custom_mods"]'
