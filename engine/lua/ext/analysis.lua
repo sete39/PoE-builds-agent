@@ -69,6 +69,8 @@ local function allGems()
 	return res
 end
 
+local pendingRestore -- restore() of the sandbox in use, run by C.level_plan if anything errors
+
 -- Returns setLevel(level, gemsAtLevel) and restore(). restore() puts characterLevel and every gem
 -- level back and rebuilds the config mod list (the enemy level follows the character level there).
 local function levelSandbox()
@@ -100,6 +102,7 @@ local function levelSandbox()
 		for i, e in ipairs(gems) do e.gem.level = origGem[i]; e.gem.enabled = origEnabled[i] end
 		b.configTab:BuildModList()
 	end
+	pendingRestore = restore
 	return setLevel, restore
 end
 
@@ -156,7 +159,7 @@ local function scoreOf(metric, cur, out, useFull)
 	return d + e, d, e
 end
 
-function C.level_plan(args)
+local function levelPlan(args)
 	local t0 = os.clock()
 	local run, base, useFull = W.calculator()
 	local xmlBefore = W.snapshotXml()
@@ -329,8 +332,19 @@ function C.level_plan(args)
 			end
 			local cands = frontier(taken, false, depth)
 			if #cands == 0 then cands = frontier(taken, false, math.huge) end
-			if #cands == 0 then break end
-			take(pickBest(cands, level, false, nil), "path", level)
+			local ascBefore, labBefore = #ascOrder, lab
+			if #cands == 0 and remaining(ascIds) then
+				-- regular nodes reachable only through ascendancy nodes: take the next lab first
+				if not poe2 and lab <= #LAB_LEVELS then
+					doLab(ascAt(LAB_LEVELS[lab]), LAB_LEVELS[lab]); lab = lab + 1
+				else
+					doLab(nil, buildLevel)
+				end
+				cands = frontier(taken, false, math.huge)
+				if #cands == 0 and (#ascOrder > ascBefore or lab > labBefore) then cands = nil end -- progress: loop again
+			end
+			if cands and #cands == 0 then break end
+			if cands then take(pickBest(cands, level, false, nil), "path", level) end
 		end
 		-- Remaining ascendancy points: PoE1 labs not reached yet; PoE2 has no level data (all at the end).
 		doLab(nil, buildLevel)
@@ -458,8 +472,19 @@ function C.level_plan(args)
 			.. "levels) set in memory and restored",
 	}
 	-- Proof after the final BuildModList (restore() above)
+	pendingRestore = nil
 	result.restored = W.restoredProof(run, base, xmlBefore)
 	return result
+end
+
+function C.level_plan(args)
+	pendingRestore = nil
+	local ok, res = pcall(levelPlan, args)
+	if not ok then
+		if pendingRestore then pendingRestore(); pendingRestore = nil end
+		error(res, 0)
+	end
+	return res
 end
 
 ---------------------------------------------------------------------------

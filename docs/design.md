@@ -320,7 +320,10 @@ Ranges cover runs with and without `--gems-at-level`.
 - The stage pass adds about 0.3–0.8 s.
 - `--verify` over all stages (14 on PoE2, 21 on PoE1) adds about 9–15 s, and up to about 40 s with
   `--gems-at-level`, because each capped gem is a real `set_gem` with a recalculation.
-- Builds that use Full DPS take longer, because each Full DPS group adds a calc pass per call.
+- Builds that use Full DPS take longer, because each Full DPS group adds a calc pass per call. With
+  Full DPS on two groups of the PoE1 Deadeye, the greedy pass took 14–18 s; with three groups on the
+  PoE2 weapon-set Infernalist, 16–18 s. Every stage verified at error 0.0 with FullDPS among the
+  compared stats, with and without `--gems-at-level`.
 - `dps-breakdown` takes 0.1–0.2 s, including the fresh misc calculator for the other weapon set.
 
 **Limits.**
@@ -329,6 +332,9 @@ Ranges cover runs with and without `--gems-at-level`.
   tree doesn't contain, and doesn't model gear or quest timing beyond PoB's act table.
 - Masteries are ordered like nodes, keeping the build's chosen effect. Cluster-jewel nodes are reached
   through their socket. Anointed and other granted passives stay granted at every stage.
-- Radius and timeless jewel transformations behave as in `what-if`.
+- Radius and timeless jewel transformations: transformed nodes keep their transformed stats at every
+  stage, even before the jewel's socket is taken. This is untested on a fixture.
+- Regular nodes reachable only through ascendancy nodes (PoE1 Ascendant's paths) trigger the next lab
+  early. This is also untested on a fixture.
 - The enemy level follows PoB's default for the stage level unless the config sets one.
 - PoE2 ascendancy timing has no data in PoB-PoE2.

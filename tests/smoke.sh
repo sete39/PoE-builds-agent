@@ -186,6 +186,8 @@ assert d["full_dps_used"] and d["build_unchanged"] and "Lightning Arrow (Mirage)
 assert abs(c["full_dps_check"]["unexplained"])<1e-6*c["full_dps"] and abs(sum(s["share_of_full_dps"] for s in c["skill_dps"])-1)<1e-3
 assert c["main_skill"]["MirageDPS"]>0 and abs(c["main_skill_parts"]["unexplained"])<1e-6*c["main_skill"]["CombinedDPS"] and d.get("weapon_sets") is None, c["main_skill_parts"]'; }
 same_build lp1 dps_poe1
+plan_full_poe1() { "$A" pob -s lp1 level-plan --levels 40 --verify 2 | j 'assert d["dps_stat"]=="FullDPS" and "FullDPS" in d["stages"][0]["stats"] and d["final_stage_matches_build"] and d["verification"]["all_match"], d.get("verification")'; }
+same_build lp1 plan_full_poe1
 "$A" pob -s lp1 close >/dev/null
 "$A" pob -s lp2 load "$F/poe2/infernalist-weaponsets-0.5.xml" >/dev/null
 plan_poe2() { "$A" pob -s lp2 level-plan --verify 3 | j 'st=d["stages"]; assert d["build_unchanged"] and d["final_stage_matches_build"] and d["verification"]["all_match"], d.get("verification")
