@@ -1,0 +1,69 @@
+Apocalypse
+   L| Crash Lightning: Pulses 3 times before final strike
+Bone Offering
+   L| Buff: Absorbs first Hit dealing over 25% of Minion's maximum life
+Crackling Palm
+   L| Bolt: Creates a bolt of lightning when you Hit with Unarmed Melee damage, no more than 5 times every 0.5 seconds
+Entangle
+   L| Vines: Can attach up to 3 Vines to each enemy
+Eye of Winter
+   L| Eye of Winter: Each use of this Skill deals 900% more damage with its first Hit against each enemy
+Freezing Salvo
+   L| Freezing Salvo: Modifiers to number of Projectiles instead apply to the number of times this skill Repeats
+   H| Freezing Salvo: skill_rapid_fire_repeats_per_broken_seal=1
+Fulmination
+   L| Fulmination: Additional Hits deal 71% less damage Additional Hits convert 100% of Physical and Elemental damage to Lightning
+Gelid Palm
+   L| Ice Burst: Creates an icy burst when you Hit with Unarmed Melee damage, no more than 5 times every 0.5 seconds
+Gemini Surge
+   L| Cold Surge: No more than once per Skill use
+   L| Fire Surge: No more than once per Skill use
+Glacial Lance
+   H| Spear: projectiles_cannot_return=1
+Hailstorm Rounds
+   L| Impact: Can Hit each enemy only once every 0.2 seconds
+Harbinger of Madness
+   L| Harbinger of Madness: Draws out an Unstable Apparition from enemies you kill with Melee Hits, no more than once every 0.05 seconds
+Herald of Thunder
+   H| Bolt: herald_of_thunder_storm_max_hits=3
+Hollow Shell
+   L| Hollow Shell: Cannot affect the same target more than once every 6 seconds
+Life Remnants
+   L| Life Remnants: Spawn a Remnant on Hitting a target, no more than once every 3 seconds
+Lightning Arrow
+   H| Beam: lightning_arrow_maximum_number_of_extra_targets=0
+Lightning Spear
+   H| Spear: projectiles_cannot_return=1
+Mana Remnants
+   L| Mana Remnants: Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds
+Remnants of Kalguur
+   L| Remnants of Kalguur: 50% chance to spawn a Remnant on Stunning an Enemy, no more than once every 3 seconds
+Runic Tempering
+   L| Runic Tempering: Can backlash once every 0.4 seconds
+Sanguine Revelry
+   L| Sanguine Revelry: Spawn a Remnant on Hitting a Bleeding enemy, no more than once every 2 seconds
+Savage Fury
+   L| Savage Fury: Gain 1 Fury on Attack Hit, no more than once per Skill use
+Shockchain Arrow
+   L| Projectile: Projectile Chains 3 additional times on first hitting a Shocked or Electrocuted enemy, releasing a Shockwave on each Hit
+Shred
+   L| Normal Strikes: Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use
+   L| Fast Strikes: Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use
+   L| Final Strike: Triggers Ice Fragments on Hit against Frozen enemies, no more than once per use
+Spark
+   L| Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+   L| Cold-Infused: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+Tempest Bell
+   L| Shockwave: Shockwave can be triggered once every 0.3 seconds
+The Stars Answer
+   L| The Stars Answer: Starfall cannot cannot target the same enemy with large stars more than once every 2 seconds
+Thrashing Vines
+   L| Thrashing Vines: Vines grow facing nearby targets, no more than once per 0.5 seconds for each target
+Tornado Shot
+   H| Impact: tornado_shot_number_of_hits_allowed=8
+Twister
+   L| Twister: Twisters fired at the same time can Hit the same target no more than once every 0.66 seconds
+Unleash
+   L| Unleash: Empowered Spell Repeats 2 times
+Walking Calamity
+   L| Walking Calamity: Large meteors can target a single enemy only once every 2 seconds

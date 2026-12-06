@@ -1,12 +1,15 @@
 ---
 game: poe2
 game_version: "0.5"
-last_verified: 2026-12-05
+last_verified: 2026-12-06
 expires: 2026-12-11 (1.0 reworks the tree, supports, several ascendancies and defences); needs a full 1.0 pass
 sources:
   - Expert knowledge of PoE2 design (stable concepts)
   - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05)
-  - PoB-PoE2 0.23.1 data (TreeData/0_5 classes and ascendancies; Modules/ConfigOptions.lua resistance penalty; Modules/CalcSetup.lua; Modules/CalcDefence.lua deflect; Data/Misc.lua constants), checked 2026-12-05
+  - PoB-PoE2 0.23.1 data (TreeData/0_5 classes and ascendancies; Modules/ConfigOptions.lua resistance penalty; Modules/CalcSetup.lua; Modules/CalcDefence.lua hit/deflect/armour functions; Modules/Data.lua data.misc; Data/Misc.lua constants), re-checked 2026-12-06
+  - https://www.pathofexile.com/forum/view-thread/3826682 (official 0.3.0 announcement; support gem copy rule removed; tier 1), via research agent 2026-12-06
+  - https://www.pathofexile.com/forum/view-thread/3932540 (official 0.5.0 notes thread; deflect cap and formula, leech, Runic Ward; tier 1), via research agent 2026-12-06
+  - poe2db.tw /us/Projectile, /us/Chain, /us/Fork, /us/Ignite, /us/Bleeding, /us/Poison, /us/Exposure, /us/Accuracy, /us/Deflect, /us/Runic_Ward (tier 2), quotes re-fetched and checked 2026-12-06
 ---
 
 # PoE2 mechanics cheat-sheet
@@ -18,8 +21,12 @@ After 1.0 launches, verify each section against the 1.0 notes before relying on 
 
 - **Skill gems**: uncut gems are cut into a chosen skill or support; skills are socketed
   into the skill panel (not gear), and supports go into the skill gem's own sockets.
-  Each support gem can generally be used only once across the build (limited copies),
-  so support choice is a build-wide budget. Lineage supports are special, rare supports.
+  Since 0.3.0 the same support can be used on several skills: "We've removed the restriction
+  of having one of each support gem per character." "You can use as many copies as you
+  like." (official 0.3.0 announcement, tier 1). 0.3.0 also added 40 **Lineage supports**,
+  "much more powerful Supports that are only available in Endgame"; whether lineage supports
+  have their own copy limit in 0.5 is unverified. A support whose attribute requirement you
+  don't meet is disabled on its own (0.3.0), not the whole skill.
 - **Spirit**: a resource reserved by persistent buffs (auras, heralds, minions,
   meta/trigger gems). It's a key build budget: count it like mana reservation in PoE1.
 - **Weapon sets**: two weapon sets with passives assignable to a set; set-specific stats
@@ -57,7 +64,42 @@ After 1.0 launches, verify each section against the 1.0 notes before relying on 
   previously +7).
 - Crit: base from skill/weapon; base critical damage bonus +100% for players in
   PoB-PoE2 0.23.1 (`base_critical_hit_damage_bonus`); check PoE2-specific crit rules in PoB.
-- Ailment magnitude depends on hit damage relative to the enemy's threshold.
+- Ailment **chance** for shock/freeze-type build-ups depends on hit damage relative to the
+  enemy's ailment threshold; damage-over-time magnitudes are a share of the hit (below).
+- Multi-hit: "only one Projectile in the group can hit each target unless otherwise
+  specified" (poe2db, 0.5). See `knowledge/principles/hit-counts.md` for the exceptions and
+  the skills whose hit limits PoB-PoE2 does not calculate.
+
+## Numbers as PoB-PoE2 0.23.1 calculates them (0.5)
+
+Source: PoB-PoE2 0.23.1 source code, checked 2026-12-06 (tier 1 for "what PoB computes";
+the game may differ where PoB is wrong). Re-check after a PoB-PoE2 release for 1.0.
+
+| Mechanic | PoB-PoE2 0.23.1 |
+|---|---|
+| Armour | Reduction % = A / (A + 10 × raw hit damage) × 100 (`ArmourRatio = 10`); player cap 90% (`maximum_physical_damage_reduction_%`), monsters 75% |
+| Your hit chance | 1.25 × Acc / (Acc + 0.3 × Evasion) × 100, clamped 5–100%; accuracy falls off with distance to −90% at max range (poe2db: no penalty within 2 m, up to 90% less beyond 9 m) |
+| Monster hit chance vs your evasion | (1 − 0.95 × Eva / (Eva + 4 × Acc)) × 100, clamped 5–100%; evade cap 95% |
+| Deflect | chance = 100 − (Acc / (Acc + 0.12 × Deflection) × 150 − 50), cap 95% (matches the official 0.5.0 formula); a deflected hit takes 40% less damage (`BasePercentDamageDeflected`) |
+| Block | base maximum 50%, hard cap 90% |
+| Resistances | base maximum 75%, hard cap 90%; campaign penalty −10% per act to −60% in endgame, elemental only |
+| Energy shield | recharge 12.5% of max per second (750%/minute) after a 4 s delay (PoB constant; the 0.5 nerf changed passive values, see `current.md`) |
+| Runic Ward | regenerates 5% per second (300%/minute); absorbs fatal damage once life reaches 1 (poe2db, 0.5 notes) |
+| Leech | effective max hit for leech 40,000; one instance per resource (0.5 notes) |
+| Mana regen | 4% of max mana per second base (240%/minute) |
+| Crit | base critical damage bonus +100% |
+| Charges | maximum 3 frenzy, 3 power, 3 endurance; 15 s duration |
+| Curses | 1 curse and 1 mark per enemy by default |
+| Ailment caps | 1 ignite, 1 bleed, 1 poison, 1 shock, 1 chill on an enemy by default (items and passives raise poison and others) |
+| Ignite | 20% of the hit's fire damage per second, 4 s (poe2db: "calculated using the final damage dealt by the Hit, but not any modifiers on the target"; re-igniting with the same skill use replaces the old ignite) |
+| Bleed | 15% of pre-mitigation physical hit damage per second, 5 s; ×2 while the target moves or when aggravated |
+| Poison | 20% of pre-mitigation physical + chaos hit damage per second, 2 s; bypasses energy shield; needs an explicit poison chance |
+| Shock | base magnitude 20% increased damage taken, 8 s on monsters (4 s on players) |
+| Chill | base 30%, max 50%; 8 s on monsters (2 s on players) |
+| Freeze / Electrocute | build-up meters; freeze 4 s on monsters (2 s on players), electrocute 5 s (2 s on players) |
+| Exposure | −20% to the element's resistance for 4 s; can take resistance below 0 (poe2db) |
+| Heavy stun | physical and player melee damage each build 50% more heavy stun |
+| Player ailment and poise thresholds | 50% of maximum life each, before modifiers |
 
 ## Classes and ascendancies
 

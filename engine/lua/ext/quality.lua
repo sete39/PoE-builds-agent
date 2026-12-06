@@ -202,11 +202,44 @@ local function underbuilt()
 	return res
 end
 
+-- Gem lines and hidden stats in the main socket group that PoB does not calculate (same test as
+-- PoB's red "unsupported" tooltip lines). Multi-hit, overlap and hit-limit mechanics often show up
+-- here: PoB's DPS is then one hit per use, and the real number needs a sourced adjustment.
+local function mainSkillUnmodelled()
+	local b = B()
+	local group = b.skillsTab.socketGroupList[b.mainSocketGroup]
+	if not group then return nil end
+	local out = { group = b.mainSocketGroup, gems = {} }
+	for _, g in ipairs(group.gemList or {}) do
+		if g.enabled ~= false and g.gemData then
+			local ok, d = pcall(commands.data_gem, { name = g.gemData.name, level = g.level, quality = g.quality, no_tooltip = true })
+			if ok and d then
+				local lines, hidden = {}, {}
+				for _, e in ipairs(d.effects or {}) do
+					for _, set in ipairs(e.stat_sets or {}) do
+						for _, l in ipairs(set.unmodelled or {}) do lines[#lines + 1] = (set.label and (set.label .. ": ") or "") .. l end
+						for _, h in ipairs(set.hidden_unmodelled or {}) do hidden[#hidden + 1] = (set.label and (set.label .. ": ") or "") .. h end
+					end
+				end
+				if #lines > 0 or #hidden > 0 then
+					out.gems[#out.gems + 1] = { name = d.name, unmodelled_lines = #lines > 0 and lines or nil,
+						hidden_unmodelled_stats = #hidden > 0 and hidden or nil }
+				end
+			end
+		end
+	end
+	if #out.gems == 0 then return nil end
+	out.note = "PoB ignores these lines/stats. Multi-hit, overlap or hit-limit mechanics here mean PoB's DPS counts one hit per use: find what the mechanic does (gem text, poe2db/poedb, official notes) and state any adjusted number as an estimate with its source."
+	return out
+end
+
 local audit = commands.audit
 function commands.audit(args)
 	local res = audit(args)
 	local ok, ub = pcall(underbuilt)
 	res.underbuilt = ok and ub or { error = tostring(ub) }
+	local ok2, um = pcall(mainSkillUnmodelled)
+	res.main_skill_unmodelled = ok2 and um or { error = tostring(um) }
 	return res
 end
 

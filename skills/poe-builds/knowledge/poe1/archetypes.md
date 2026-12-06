@@ -79,9 +79,12 @@ Spectral Throw specifics to check in the build: the projectile pierces by defaul
 mod `PierceChance 100`); quality gives "Projectiles that have Pierced deal 20% more Damage" at
 20 quality. Transfigured versions exist (`pob gem "Spectral Throw" --game poe1` lists them:
 of Materialising, of Trarthus). Of Materialising only hits while returning and PoB marks its
-deceleration line as unmodelled. How many hits a target takes on the way out and back depends
-on target size and position: treat PoB's single hit as the baseline and any multi-hit
-assumption as config to justify (`pob-pitfalls.md`).
+deceleration line as unmodelled. **PoB counts one hit per throw and has no setting for more.**
+In game a projectile can hit the same enemy again 225 ms after hitting it (hidden stat
+`spectral_throw_forget_hit_list_time_override`, 300 ms before 3.21.0 per poedb) and again on
+the way back, so a boss usually takes several hits per throw. PoB's number is a floor: report
+it as measured and give any multi-hit figure as an estimate with its assumptions
+(`knowledge/principles/hit-counts.md`). `pob audit` lists the stat under `main_skill_unmodelled`.
 
 ## Big multipliers by scaling type (check these before small upgrades)
 
@@ -105,7 +108,7 @@ Conservative profile only if the build has no way to keep it up.
 Worked test (source: this repo's replay test, 2026-12-06, PoB 2.69; a test, not a benchmark): a
 Spectral Throw built from this skill alone at 20 divines read 574k realistic DPS. Swapping
 Spectral Throw into the level 98 Cyclone of Tumult Slayer in `reference-builds.md` (same six
-links) gave about 4.2M, and about 9.8M with projectile links. That reference runs Pride,
+links) gave about 4.2M, and about 9.8M with projectile links (all three figures are PoB's one hit per throw). That reference runs Pride,
 Assassin's Mark (with Mark On Hit), Precision, Blood Rage, all three charge types and a strong
 weapon; it has no Impale support and no banner. So the gap came from the build around the skill
 (auras, curse, charges, gear), not from the skill. Do this skill-swap test (`create-build.md`,

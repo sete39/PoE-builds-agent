@@ -91,3 +91,15 @@ audit` measures each setting on the actual build; this file says what's realisti
   [unverified: how completely its 0.5 behaviour is modelled]. Re-check both for 1.0.
 - Player stun, freeze and ailment thresholds are real failure points EHP doesn't show.
 - Max hit with temporary buffs on is the best case; report the floor.
+
+## PoB versus the in-game tooltip (what PoE2 build makers do)
+
+- Some 0.5 guide authors say PoB is wrong for their build and quote the in-game skill
+  tooltip instead: "The PoB is not correct... Trust in-game tooltips for damage, not the
+  export" (Shiverhood CI Ritualist, forum thread 4013318, 2026-11-08, tier 3). When a build
+  relies on recent uniques or interactions, ask for the in-game tooltip number and compare.
+- The tooltip leaves things out too. The same author: on-hit effects such as Heatshiver,
+  Elemental Weakness, Frost Bomb exposure and Flame Wall "do not show in the tooltip, so real
+  fight damage is higher than these numbers". Say which number you quote and what it omits.
+- Gem lines PoB doesn't calculate (re-hit limits, repeats, pulses, first-hit bonuses) are
+  listed by `pob audit` → `main_skill_unmodelled`; see `knowledge/principles/hit-counts.md`.

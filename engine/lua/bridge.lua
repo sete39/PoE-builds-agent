@@ -459,7 +459,7 @@ function commands.lua(args)
 	assert(args.code, "args.code required")
 	local fn, err = loadstring(args.code, "=agent")
 	if not fn then error(err) end
-	local env = setmetatable({ build = build, json = json }, { __index = _G })
+	local env = setmetatable({ build = build, json = json, commands = commands }, { __index = _G })
 	setfenv(fn, env)
 	local r = fn()
 	if type(r) == "table" then

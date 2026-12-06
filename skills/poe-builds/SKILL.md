@@ -50,6 +50,7 @@ kills characters, what feels good to play, and what a budget actually buys.
 Knowledge (read what the task needs, not everything):
 
 - Shared principles (`knowledge/principles/`): `build-evaluation.md` (**always for reviews**),
+  `hit-counts.md` (**always when quoting DPS**: what PoB's number counts, re-hit skills),
   `defence-layers.md`, `damage-scaling.md`, `playability-qol.md`, `budget-progression.md`,
   `ladder-data.md` (reading poe.ninja/ladders), `data-access.md`, `source-reliability.md`,
   `item-text.md` (item text the engine parses)
@@ -69,7 +70,7 @@ poe-agent version-check                      # pinned vs latest PoB, current lea
 poe-agent summary <code|url|file>            # offline: class, skills, items, config, saved stats
 poe-agent pob load <code|url|file> [-s name] # load into a session (game auto-detected)
 poe-agent pob info | stats [--fields A,B] [--all]
-poe-agent pob audit                          # reality check: per-assumption DPS/EHP effect, flasks, boss presets
+poe-agent pob audit                          # reality check: per-assumption DPS/EHP effect, flasks, boss presets, mechanics PoB ignores
 poe-agent pob validate                       # resists, attributes, reservation, mana sustain, broken triggers, PoB warnings
 poe-agent pob underbuilt                     # empty slots/jewel sockets, no flasks/anoint, weapon DPS (also in audit)
 poe-agent pob flask --slot "Flask 1" [--off]   # switch a flask on/off (engine-added flasks start off)

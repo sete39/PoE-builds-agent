@@ -46,6 +46,9 @@ The audit gives:
   sockets, no flasks, no anoint, and the weapon's physical/elemental/total DPS, APS and crit.
   Compare the weapon with the targets in `knowledge/<game>/gear.md`. A weak weapon on an
   attack build is often the main reason for low DPS.
+- `main_skill_unmodelled`: gem lines and hidden stats in the main group that PoB doesn't
+  calculate. Hit limits, re-hits, repeats and pulses here mean PoB's DPS is one hit per use and
+  may be far too low or too high; work it out with `knowledge/principles/hit-counts.md`.
 
 Then build a **realistic profile**: switch off the assumptions you judged unrealistic
 (`poe-agent pob config var=false|0|null ...`), set `enemyIsBoss` to the content target,

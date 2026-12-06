@@ -1,0 +1,93 @@
+---
+scope: both games
+lifetime: durable method; the per-skill examples follow the game version named on each
+last_verified: 2026-12-06
+sources:
+  - PoB 2.69.0 (PoE1) and PoB-PoE2 0.23.1 source (Classes/GemTooltip.lua marks lines with no stat handler as unsupported; Data/Skills/*.lua; Modules/ConfigOptions.lua), checked 2026-12-06
+  - https://poedb.tw/us/Spectral_Throw (tier 2; 3.21.0 note "reduced from 300ms to 225ms"), fetched 2026-12-06
+  - https://poe2db.tw/us/Projectile and https://poe2db.tw/us/Chain (tier 2), fetched 2026-12-06
+  - https://www.pathofexile.com/forum/view-thread/4013318 (PoE2 0.5 forum guide, tier 3), fetched 2026-12-06
+---
+
+# Hit counts: what a PoB DPS number counts
+
+PoB's DPS for a hit skill is **one hit per use, on one target**, times uses per second.
+Builders who know a skill well read that number together with how many times the skill
+really hits a boss. Check this in both directions before you judge a build:
+
+- **Under-count**: the skill hits the same enemy more than once per use (returning
+  projectiles, re-hit timers, multiple projectiles allowed to hit, pulses, repeats), and
+  PoB does not model it. The real damage is higher than PoB shows.
+- **Over-count**: the author set overlap counts, projectile counts or socket group `count`
+  higher than the skill can deliver on the target (see `build-evaluation.md`, inflation
+  table). The real damage is lower.
+
+## Find the mechanics PoB ignores
+
+1. `poe-agent pob audit` → `main_skill_unmodelled`: for every gem in the main group, the
+   tooltip lines PoB does not calculate (`unmodelled_lines`, the same test as PoB's red
+   "unsupported" lines) and hidden game stats with no tooltip line and no PoB handler
+   (`hidden_unmodelled_stats`, cosmetic stats filtered out).
+2. `poe-agent pob gem "<skill>" --game <g>` shows the same per stat set
+   (`unmodelled`, `hidden_unmodelled`).
+3. Look for hit-related wording: "can Hit the same target", "once every X seconds",
+   "Repeats", "Pulses", "Additional Hits", "first Hit against each enemy", "number of hits",
+   "forget hit list", "return". A stat id alone is not a source: find what it does in the gem
+   text, poedb/poe2db or patch notes before you use it.
+4. Check the skill-specific config options (`pob config-options`): overlap and projectile
+   counts exist for some skills only (PoE1: Perforate, Toxic Rain, Storm Rain, Shrapnel
+   Ballista, Tornado Shot secondary hits, Doom Blast curse overlaps).
+
+## Report it
+
+- Give PoB's one-hit DPS as the measured number. If the skill hits more than once, add an
+  **estimate**: PoB hit DPS × realistic hits per use, with the reason and its source, and
+  say what target size and positioning it assumes. Never present the estimate as PoB's.
+- If the hit count is unknown, say that the PoB number is a floor for this skill and why.
+- When you compare against `reference-builds.md`, compare like with like: those numbers
+  are PoB's too, so they carry the same one-hit convention.
+- Authors sometimes say PoB is wrong for their build and quote the in-game tooltip instead;
+  one 0.5 guide says on-hit effects (its Heatshiver, Elemental Weakness, Frost Bomb exposure,
+  Flame Wall) "do not show in the tooltip, so real fight damage is higher than these numbers"
+  (forum thread 4013318, tier 3). Neither PoB nor the tooltip is the whole truth: say which
+  one you quote and what it leaves out.
+
+## Examples
+
+**PoE1, Spectral Throw (3.x, PoB 2.69.0).** The gem has the hidden stat
+`spectral_throw_forget_hit_list_time_override = 225`. poedb's 3.21.0 note: "The timer that
+prevents Spectral Throw from hitting the same target again after a hit has been reduced from
+300ms to 225ms." So a projectile can hit the same enemy again 225 ms after hitting it, while
+it still overlaps the enemy, and again on the way back (poedb's tutorial line: it "returns
+back to the player, potentially hitting an enemy a second time"). PoB counts one hit. How
+many hits a boss takes depends on projectile speed, boss size and range; no cap was found in
+readable sources (2026-12-06). A Spectral Throw build is under-counted by PoB unless the author
+adjusted it.
+
+**PoE2, general projectile rule (0.5, poe2db).** "only one Projectile in the group can hit
+each target unless otherwise specified." Exceptions named on the same page: Freezing Shards
+("Multiple Projectiles can hit the same enemy"), Ethereal Knives ("multiple of which can Hit
+the same target"), Whirling Blades ("Multiple knives can hit the same target"). Chain:
+"Enemies cannot be targeted more than once in the same Chain." Whether a pierced or returning
+projectile can hit the same enemy again is not stated there (2026-12-06).
+
+**PoE2 skills whose hit-limit text PoB-PoE2 0.23.1 does not calculate** (from the gem data;
+re-run the check on the current version, the list changes):
+
+| Skill | Line or stat PoB ignores |
+|---|---|
+| Spark, Twister | Projectiles (Twisters) fired at the same time can Hit the same target no more than once every 0.66 seconds |
+| Hailstorm Rounds | Impact: Can Hit each enemy only once every 0.2 seconds |
+| Tornado Shot | `tornado_shot_number_of_hits_allowed=8` (hidden) |
+| Herald of Thunder | `herald_of_thunder_storm_max_hits=3` (hidden) |
+| Eye of Winter | Each use deals 900% more damage with its first Hit against each enemy |
+| Fulmination | Additional Hits deal 71% less damage |
+| Freezing Salvo | Modifiers to number of Projectiles apply to the number of Repeats |
+| Unleash | Empowered Spell Repeats 2 times |
+| Apocalypse | Crash Lightning pulses 3 times before final strike |
+| Walking Calamity, The Stars Answer | Large meteors/stars can target one enemy only once every 2 seconds |
+| Shockchain Arrow | Chains 3 additional times on first hitting a Shocked or Electrocuted enemy |
+| Glacial Lance, Lightning Spear | `projectiles_cannot_return=1` (hidden) |
+
+For each, decide whether PoB's number is too high or too low for the content, from the
+line's meaning, and say so.

@@ -215,6 +215,10 @@ Record **two numbers** at each stage and compare each with the matching yardstic
   reference build, which use their authors' configs. Comparing a zeroed config with an
   author's config overstates the gap; comparing the other way round hides it.
 
+Both are PoB's one-hit-per-use numbers. If `pob audit` → `main_skill_unmodelled` shows re-hit,
+repeat or hit-limit mechanics, add the hits-per-use estimate and its assumptions next to them
+(`knowledge/principles/hit-counts.md`), and tell the person which number is which.
+
 ## 8. Benchmark gate
 
 Compare the realistic numbers with `knowledge/<game>/benchmarks.md` (and with the reference's

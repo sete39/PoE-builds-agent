@@ -1,11 +1,16 @@
 ---
 game: poe2
-game_version: "0.5.5 (1.0 launches 2026-12-11)"
+game_version: "0.5.5h (1.0 launches 2026-12-11)"
 leagues: "Runes of Aldur (0.5 league), Forbidden Rites (0.5.5 event); next: Conquerors of Wraeclast (1.0)"
 pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release; likely partial for 0.5.5; no 1.0 support yet"
-last_verified: 2026-12-05
+last_verified: 2026-12-06
 expires: 2026-12-11
 sources:
+  - https://www.pathofexile.com/forum/view-thread/4016665 (0.5.5h patch notes, 2026-11-17, latest official patch thread on 2026-12-06; tier 1)
+  - https://poe2db.tw/us/Conquerors_of_Wraeclast_league (tier 2, fetched 2026-12-06)
+  - https://www.keengamer.com/articles/news/path-of-exile-2-adds-the-shadow-and-conquerors-of-wraeclast-league-at-its-december-11-launch (2026-11-07; tier 4)
+  - https://mixed-news.com/en/path-of-exile-2-1-0-shadow-duelist-acts-reveal/ (2026-11-07; tier 4)
+  - https://geekyinc.com/path-of-exile-2-best-league-starter-builds-1-0/ (2026-11-08; tier 4, pre-launch opinion citing Maxroll)
   - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05 to confirm the 0.5 bullets)
   - PoB-PoE2 0.23.1 data (CHANGELOG.md release date; TreeData/0_5 ascendancies; Mageblood unique exists) and poe-agent version-check 2026-12-05 (v0.23.1 is the latest tag)
   - https://www.notebookcheck.net/Path-of-Exile-2-Return-of-the-Ancients-brings-forth-complete-endgame-overhaul-and-the-iconic-Mageblood-belt.1291769.0.html (tier 3/4)
@@ -43,6 +48,26 @@ the league name and the bullets below]
 - 0.5.5 **Forbidden Rites** event (2026-09-04): Ritual in the campaign, Trial of Chaos
   overhaul, Wildwood. poe.ninja indexes both Forbidden Rites and Runes of Aldur
   economies (both returned data on 2026-12-05).
+
+## Status on 2026-12-06 (checked by research agents; quotes in the sources above)
+
+- **The full 1.0 patch notes are not published.** The latest official patch thread is
+  0.5.5h (2026-11-17). Until they are, every 1.0 change below is pre-launch reporting.
+- **PoB-PoE2 has no 1.0 release** (latest v0.23.1, 2026-07-28). PoB numbers for 1.0 builds
+  will be unreliable until it does: advise qualitatively and say so.
+- League mechanic (poe2db, tier 2): "Reforge items by replacing modifiers with locked, random
+  fractured ones"; tier 4 coverage adds army battles, factions and a stronghold.
+- Classes: 1.0 brings "10 of the planned 12" (KeenGamer, tier 4). Conflicts: KeenGamer says
+  the final two classes come after launch; poe2db labels Shadow ascendancies (Assassin,
+  Infiltrator) "On release" and Duelist ones (Knight, Master-at-Arms) "In 1.0"; guide sites
+  disagree on whether Master-at-Arms ships at launch.
+- The reported reworks of Mercenary, Infernalist, Blood Mage and Acolyte of Chayula are
+  **not confirmed** by any official or datamined source.
+- Early Access character migration: not found in official sources.
+- Pre-launch starter picks (Geeky Inc, tier 4, attributing tiers to Maxroll, unverified):
+  Disciple of Varashta Djinn minions, Hollow Form Whirling Assault (Martial Artist), Twister
+  Gemling Legionnaire ("carries the most 1.0 risk"), Grim Pillars spell totem Oracle, Twister
+  Spirit Walker, Ice Shot Deadeye. Expect these to change once the notes are out.
 
 ## 1.0 "Conquerors of Wraeclast" (2026-12-11), as reported before launch (tier 4 unless noted)
 

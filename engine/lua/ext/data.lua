@@ -167,6 +167,33 @@ local function levelFields(ge, level)
 	return f
 end
 
+-- Stats with no tooltip line and no PoB handler: game mechanics the gem has that PoB neither shows
+-- nor calculates (e.g. Spectral Throw's spectral_throw_forget_hit_list_time_override, which lets a
+-- projectile hit the same enemy again). Stat ids only; the meaning must come from a source.
+-- Animation, aiming, targeting and display stats: no effect on damage or defence.
+local cosmeticPatterns = { "visual", "^display_", "display_statset", "^console_", "^quality_display_",
+	"cursor", "contact_", "aiming", "animation", "^check_for_targets", "^has_modular_projectiles",
+	"while_performing_action", "action_distance", "^cannot_cancel", "^melee_defer", "step_distance",
+	"pathing", "collide_with", "^base_is_projectile$", "^is_area_damage$", "effect_index", "^totemified_",
+	"^skill_can_add_multiple_charges_per_action$", "enabled_while_mounted", "offset_distance", "turn_angle",
+	"^projectiles_fire_at_ground$", "custom_range", "hide_" }
+local function isCosmeticStat(stat)
+	for _, pat in ipairs(cosmeticPatterns) do if stat:find(pat) then return true end end
+	return false
+end
+
+local function hiddenStats(stats, scope, statMap)
+	local out = {}
+	for stat, value in pairs(stats) do
+		if not ((statMap and statMap[stat]) or D().skillStatMap[stat] or isCosmeticStat(stat)) then
+			local ok, desc = pcall(describe, { [stat] = value }, scope)
+			if ok and (desc == nil or #desc == 0) then out[#out + 1] = stat .. "=" .. tostring(value) end
+		end
+	end
+	table.sort(out)
+	return #out > 0 and out or nil
+end
+
 -- Stat lines (as PoB renders them) of one granted effect for a skill instance.
 local function effectStatSets(ge, inst)
 	local sets = {}
@@ -176,7 +203,7 @@ local function effectStatSets(ge, inst)
 		for _, line in ipairs(descriptions) do
 			local stat = lineMap[line]
 			lines[#lines + 1] = cleanText(line)
-			if not ((statMap and statMap[stat]) or D().skillStatMap[stat]) then unmodelled[#unmodelled + 1] = cleanText(line) end
+			if not ((statMap and statMap[stat]) or D().skillStatMap[stat] or isCosmeticStat(stat)) then unmodelled[#unmodelled + 1] = cleanText(line) end
 		end
 		return lines, unmodelled
 	end
@@ -184,9 +211,10 @@ local function effectStatSets(ge, inst)
 		for i, set in ipairs(ge.statSets) do
 			local stats = calcLib.buildSkillInstanceStats(inst, ge, set, false)
 			local lines, unmodelled = render(stats, set.statDescriptionScope, set.statMap)
+			local hidden = hiddenStats(stats, set.statDescriptionScope, set.statMap)
 			local sl = set.levels[inst.level] or set.levels[1] or {}
 			local entry = { label = set.label ~= "" and set.label or nil, lines = lines,
-				unmodelled = #unmodelled > 0 and unmodelled or nil }
+				unmodelled = #unmodelled > 0 and unmodelled or nil, hidden_unmodelled = hidden }
 			if sl.critChance then entry.crit_chance_pct = sl.critChance end
 			if sl.baseMultiplier then entry.attack_damage_pct_of_base = sl.baseMultiplier * 100 end
 			if sl.damageEffectiveness then entry.damage_effectiveness_pct = sl.damageEffectiveness * 100 end
@@ -195,7 +223,8 @@ local function effectStatSets(ge, inst)
 	else
 		local stats = calcLib.buildSkillInstanceStats(inst, ge)
 		local lines, unmodelled = render(stats, ge.statDescriptionScope, ge.statMap)
-		sets[1] = { lines = lines, unmodelled = #unmodelled > 0 and unmodelled or nil }
+		sets[1] = { lines = lines, unmodelled = #unmodelled > 0 and unmodelled or nil,
+			hidden_unmodelled = hiddenStats(stats, ge.statDescriptionScope, ge.statMap) }
 	end
 	return sets
 end

@@ -34,7 +34,7 @@ Detailed game-specific lists are in `knowledge/<game>/pob-pitfalls.md`. The fami
 | **Config toggles** | Enemy shocked 50%, "killed recently" on a boss, max charges with no generator | `pob audit`; keep only what the build reliably maintains in the target content |
 | **Boss preset** | Enemy set to "None"/Standard Boss (PoB's default is Pinnacle in both games, so this is the author's choice) | Quote Pinnacle (and Uber when relevant) |
 | **Uptime fantasies** | Vaal skills, long-cooldown buffs, all flasks, ramping stacks at max | Report sustained and burst separately; flasks-off number |
-| **Count/overlap** | Projectiles overlapping 5x, 8 spikes overlapping, 20 minions all hitting | Use realistic counts for the target's size and the user's play |
+| **Count/overlap** | Projectiles overlapping 5x, 8 spikes overlapping, 20 minions all hitting | Use realistic counts for the target's size and the user's play. The opposite also happens: skills that re-hit (Spectral Throw) are under-counted by PoB (`hit-counts.md`) |
 | **Full DPS double counting** | Same skill twice, swap sets, skills that can't run together | Inspect `full_dps_skills` |
 | **Custom modifiers** | Free text in the config "custom mods" box | Justify or remove |
 | **Fantasy gear** | Perfect-roll mirror rares, double corrupts, legacy uniques | Price it; flag legacy/league-only power |
