@@ -15,6 +15,8 @@
   --good:#62c46c;--bad:#e2604f;--warn:#e0b04a;--info:#6fa8dc;
   --r-normal:#c8c8c8;--r-magic:#8888ff;--r-rare:#ffff77;--r-unique:#af6025;--r-gem:#1ba29b;--r-relic:#82ad6a;
   --crafted:#b8daf1;--fractured:#a29160;--corrupt:#e03030;--enchant:#b8daf1;
+  --scourge:#ff6e25;--crucible:#ffa500;--mutated:#cd2285;--desecrated:#82ad6a;--custom:#5cf0bb;
+  --t-ws1:#ff8a5c;--t-ws2:#5cb8ff;--t-power:#d27cff;
   --life:#e05030;--es:#88ffff;--mana:#7a7aff;--spirit:#e7d9a8;--ward:#d6b26a;
   --fire:#e8743c;--cold:#6a9ae8;--light:#e0d454;--chaos:#d55ab0;--phys:#c8c8c8;
   --armour:#c9a882;--evasion:#7fd08a;--g-red:#d65a4a;--g-green:#6cc46a;--g-blue:#6f8ef0;--g-white:#d8d8d8;
@@ -33,6 +35,8 @@
   --good:#23863a;--bad:#c2341f;--warn:#9a6a00;--info:#2d6aa8;
   --r-normal:#4d4d4d;--r-magic:#3d3dc4;--r-rare:#857000;--r-unique:#9a4f17;--r-gem:#11756f;--r-relic:#4c7a34;
   --crafted:#2a6c98;--fractured:#7b6a32;--corrupt:#b81c1c;--enchant:#2a6c98;
+  --scourge:#b8460c;--crucible:#9a6200;--mutated:#a01866;--desecrated:#3f7a2c;--custom:#13805a;
+  --t-ws1:#c84a14;--t-ws2:#1f6fc0;--t-power:#8a2fc0;
   --life:#c0391c;--es:#0f8585;--mana:#3d3dc4;--spirit:#8a6d10;--ward:#8a6420;
   --fire:#b9531c;--cold:#2f5fae;--light:#857a00;--chaos:#a8207a;--phys:#555;
   --armour:#8a6236;--evasion:#2f7d3a;--g-red:#b8382a;--g-green:#2f8a35;--g-blue:#3550c0;--g-white:#777;
@@ -49,6 +53,8 @@
     --good:#23863a;--bad:#c2341f;--warn:#9a6a00;--info:#2d6aa8;
     --r-normal:#4d4d4d;--r-magic:#3d3dc4;--r-rare:#857000;--r-unique:#9a4f17;--r-gem:#11756f;--r-relic:#4c7a34;
     --crafted:#2a6c98;--fractured:#7b6a32;--corrupt:#b81c1c;--enchant:#2a6c98;
+    --scourge:#b8460c;--crucible:#9a6200;--mutated:#a01866;--desecrated:#3f7a2c;--custom:#13805a;
+    --t-ws1:#c84a14;--t-ws2:#1f6fc0;--t-power:#8a2fc0;
     --life:#c0391c;--es:#0f8585;--mana:#3d3dc4;--spirit:#8a6d10;--ward:#8a6420;
     --fire:#b9531c;--cold:#2f5fae;--light:#857a00;--chaos:#a8207a;--phys:#555;
     --armour:#8a6236;--evasion:#2f7d3a;--g-red:#b8382a;--g-green:#2f8a35;--g-blue:#3550c0;--g-white:#777;
@@ -218,6 +224,11 @@ h3.sub{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 .icard .mod{color:var(--r-magic);margin:1px 0}
 .icard .mod.crafted,.icard .mod.enchant{color:var(--crafted)}
 .icard .mod.fractured{color:var(--fractured)}
+.icard .mod.k-enchant,.icard .mod.k-rune,.icard .mod.k-crafted,.icard .mod.k-crafted-implicit{color:var(--crafted)}
+.icard .mod.k-fractured{color:var(--fractured)}.icard .mod.k-scourge{color:var(--scourge)}.icard .mod.k-crucible{color:var(--crucible)}
+.icard .mod.k-mutated{color:var(--mutated)}.icard .mod.k-desecrated{color:var(--desecrated)}.icard .mod.k-custom{color:var(--custom)}
+.icard .mod .mk{font-size:10px;color:var(--dim);margin-left:5px;text-transform:uppercase;letter-spacing:.05em}
+.icard .flag.corrupt{font-weight:600}
 .icard .mod.unsup{color:var(--dim);font-style:italic}
 .icard .mod.unsup::after{content:" (not supported by PoB)";font-size:10px;color:var(--bad);font-style:normal}
 .icard .flag{color:var(--muted);font-size:12px}
@@ -305,6 +316,54 @@ details.more>summary{cursor:pointer;color:var(--muted);margin:6px 0;font-size:12
 .boot-msg{max-width:560px;margin:12vh auto;width:calc(100% - 24px);padding:22px 26px;background:var(--bg2);border:1px solid var(--line2);border-radius:6px}
 .boot-msg h1{font-family:var(--f-title);font-variant:small-caps;color:var(--accent2);font-size:22px;margin:0 0 10px}
 .boot-msg code{font-family:var(--f-mono);background:var(--bg4);padding:1px 5px;border-radius:3px}
+/* sets, weapon sets */
+.setsw{display:inline-flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+.setsw>label{font-size:11px;color:var(--muted);white-space:nowrap}
+.setsw select{max-width:170px}
+.setsw input[type=text]{width:140px}
+.setsw .cf{font-size:12px;color:var(--warn)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:3px;overflow:hidden;flex:none}
+.seg button{background:var(--bg3);border:0;border-left:1px solid var(--line2);padding:2px 8px;min-height:24px;cursor:pointer;font-size:12px;color:var(--muted)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg button:disabled{cursor:not-allowed;opacity:.6}
+.wsl{font-size:11px;color:var(--muted);white-space:nowrap}
+.tag.ws1{border-color:var(--t-ws1);color:var(--t-ws1)}.tag.ws2{border-color:var(--t-ws2);color:var(--t-ws2)}
+.tag.stale{border-color:var(--warn);color:var(--warn)}
+.slot.inact{opacity:.55}
+.slot .wt{flex:none;font-size:10px}
+/* tree overlays: mastery picker, power panel */
+.mpick{position:absolute;z-index:6;width:min(360px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;box-shadow:var(--shadow);padding:8px 10px}
+.mpick .mh{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mpick .mh b{font-family:var(--f-title);font-variant:small-caps;color:var(--accent2);font-size:14px;flex:1;min-width:0}
+.mpick .eff{display:block;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--line);border-radius:3px;padding:5px 8px;margin:0 0 4px;cursor:pointer;color:var(--r-magic)}
+.mpick .eff:hover:not(:disabled){border-color:var(--accent)}
+.mpick .eff.sel{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.mpick .eff:disabled{cursor:not-allowed;opacity:.5}
+.mpick .eff small{display:block;color:var(--muted);font-size:11px}
+.power{position:absolute;left:8px;top:8px;z-index:4;width:min(340px,calc(100% - 56px));max-height:calc(100% - 52px);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;box-shadow:var(--shadow)}
+.power .ph{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.power .ph b{font-family:var(--f-title);font-variant:small-caps;color:var(--accent2);font-size:14px;flex:1}
+.power .pc{display:flex;gap:6px;padding:6px 8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.power .pl{overflow:auto;min-height:0}
+.power .pr{display:grid;grid-template-columns:22px 1fr auto;gap:0 6px;align-items:center;padding:4px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.power .pr:hover,.power .pr.on{background:var(--bg4)}
+.power .pr .rk{color:var(--t-power);font-weight:700;font-variant-numeric:tabular-nums}
+.power .pr .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.power .pr .pg{font-variant-numeric:tabular-nums;color:var(--good);white-space:nowrap;text-align:right}
+.power .pr .ps{grid-column:2/4;font-size:11px;color:var(--dim)}
+.power .pm{padding:8px;font-size:12px;color:var(--muted)}
+.power,.mpick{touch-action:auto;cursor:default}
+.prog{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.prog .spin{visibility:visible}
+/* checks, what-if */
+.ub{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:12px}
+.ub>span:nth-child(odd){color:var(--muted)}
+.wi{margin-top:10px;background:var(--bg2);border:1px solid var(--line2);border-radius:4px;padding:8px 10px}
+.wi .wh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.wi table.tbl{border:0}
+.gswap{display:flex;gap:6px;align-items:center;padding:4px 6px;background:var(--bg3)}
+.gswap input{flex:1;min-width:0}
 /* responsive */
 @media (max-width:860px){
   #side{width:236px}
@@ -335,6 +394,7 @@ details.more>summary{cursor:pointer;color:var(--muted);margin:6px 0;font-size:12
   .cfg-cols{columns:1}
   .bars{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
   .tree-bar input[type=search]{flex:1 1 120px;width:auto}
+  .setsw select{max-width:120px}
   .cfg-bar{top:34px}
 }
 </style>
@@ -432,7 +492,22 @@ const S = {
   changes: [], seq: 0, viewSeq: 0, code: null, xml: null, delta: {}, deltaSrc: '',
   requests: [], tab: store('tab') || 'tree', busy: 0, selSlot: null, cfgQ: '', cfgChanged: false,
   online: true, dirty: new Set(), sessionInfo: [],
+  // read-only analysis results, each tagged with the view.build_rev it was computed at
+  auditRev: null, validate: null, validateState: 'idle', validateRev: null, underbuilt: null,
+  power: null, powerState: 'idle', powerRev: null, powerOpen: false, powerOpts: { metric: 'both', kind: 'major' }, powerSel: null,
+  whatif: null, whatifState: 'idle', whatifRev: null, setEdit: null, swapOpen: null, allocWs: 0,
 };
+// Per-session fields reset by switchSession.
+const SESSION_FIELDS = () => ({ view: null, tree: null, config: null, audit: null, auditState: 'idle', findings: null, changes: [], seq: 0, viewSeq: 0, code: null, xml: null, delta: {}, selSlot: null,
+  auditRev: null, validate: null, validateState: 'idle', validateRev: null, underbuilt: null, power: null, powerState: 'idle', powerRev: null, powerSel: null,
+  whatif: null, whatifState: 'idle', whatifRev: null, setEdit: null, swapOpen: null, allocWs: 0 });
+const rev = () => S.view ? S.view.build_rev : undefined;
+// stale: a result computed at another build_rev than the current view
+const stale = r => r != null && rev() != null && r !== rev();
+// elapsed-time ticker for slow calls: <span data-since="ms">
+setInterval(() => { document.querySelectorAll('[data-since]').forEach(e => { e.textContent = Math.round((Date.now() - +e.dataset.since) / 1000) + ' s'; }); }, 500);
+const progress = (since, text) => h('span', { class: 'prog' }, h('span', { class: 'spin' }), text, h('span', { 'data-since': since, class: 'num', text: Math.round((Date.now() - since) / 1000) + ' s' }));
+const staleTag = (what, rerun) => h('span', { class: 'tag stale', title: 'The build changed since this ' + what + ' was computed' + (rerun ? '; re-run it' : '') }, 'stale, re-run');
 const TABS = [['tree', 'Tree'], ['skills', 'Skills'], ['items', 'Items'], ['config', 'Config'], ['reality', 'Reality check'], ['changes', 'Changes'], ['export', 'Export']];
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'tree';
 
@@ -772,6 +847,7 @@ function showTab(id) {
   renderTabs();
   if (S.dirty.has(id) || !panel(id).firstChild) renderPanel(id);
   if (id === 'tree') Tree.onShow();
+  if (id === 'reality' && LIVE && S.validateState === 'idle') loadValidate();
   if (id === 'reality' && LIVE && S.auditState === 'idle') loadAudit();
   const tb = $('#tab-' + id); if (tb && tb.scrollIntoView) try { tb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { }
 }
@@ -898,48 +974,87 @@ const Tree = (() => {
   let W = 0, H = 0, dpr = 1, vs = 0.05, vx = 0, vy = 0, fitted = false, raf = 0, hover = null;
   let touchMode = false, alloc = new Set(), curAsc = null, matches = new Set(), missing = 0, pal = {}, query = '';
 
+  // Base layout (static per tree version) + a cluster-jewel overlay from the view (compose()).
+  let B = null, clusterSig = null;
+  function mkNode(n, extra) {
+    const t = R[n.t] ? n.t : 'n';
+    const sd = Array.isArray(n.sd) ? n.sd.map(String) : [];
+    return Object.assign({ id: n.id, x: n.x, y: n.y, n: n.n ? String(n.n) : '', t, sd, g: n.g, o: n.o, asc: n.asc || null, cls: n.cls, r: R[t], dim: false,
+      me: Array.isArray(n.me) && n.me.length ? n.me : null, lc: ((n.n || '') + '\n' + sd.join('\n')).toLowerCase() }, extra || {});
+  }
   function setData(tree) {
-    T = null; fitted = false; hover = null; matches = new Set();
+    T = null; B = null; clusterSig = null; fitted = false; hover = null; matches = new Set();
     if (!tree || !Array.isArray(tree.nodes)) { schedule(); return; }
-    const nodes = [], byId = new Map();
-    for (const n of tree.nodes) {
-      if (!n || !isNum(n.x) || !isNum(n.y)) continue;
-      const t = R[n.t] ? n.t : 'n';
-      const sd = Array.isArray(n.sd) ? n.sd.map(String) : [];
-      const o = { id: n.id, x: n.x, y: n.y, n: n.n ? String(n.n) : '', t, sd, g: n.g, o: n.o, asc: n.asc || null, cls: n.cls, r: R[t], dim: false, lc: ((n.n || '') + '\n' + sd.join('\n')).toLowerCase() };
-      nodes.push(o); byId.set(o.id, o);
-    }
-    const radii = Array.isArray(tree.orbit_radii) ? tree.orbit_radii : [], groups = tree.groups || {};
-    const edges = [];
-    for (const e of tree.edges || []) {
-      const a = byId.get(e[0]), b = byId.get(e[1]); if (!a || !b) continue;
-      const ed = { a, b, arc: null };
-      if (e[2] === 1 && a.g === b.g && a.o === b.o && a.o > 0) {
-        const gr = groups[a.g], r = radii[a.o]; // orbit index o maps straight to orbit_radii[o]
-        if (gr && isNum(r) && r > 0) {
-          const a1 = Math.atan2(a.y - gr.y, a.x - gr.x), a2 = Math.atan2(b.y - gr.y, b.x - gr.x);
-          let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-          ed.arc = { cx: gr.x, cy: gr.y, r, a1, a2, ccw: d < 0 };
-        }
-      }
-      edges.push(ed);
-    }
-    const grid = new Map();
-    for (const n of nodes) { const k = gk(Math.floor(n.x / CELL), Math.floor(n.y / CELL)); let c = grid.get(k); if (!c) grid.set(k, c = []); c.push(n); }
+    const nodes = [];
+    // proxy nodes are cluster-jewel placeholders PoB hides; the view's cluster_nodes replace them
+    for (const n of tree.nodes) if (n && isNum(n.x) && isNum(n.y) && !n.proxy) nodes.push(mkNode(n));
     let bounds = tree.bounds;
     if (!Array.isArray(bounds) || bounds.length < 4) {
       bounds = [Infinity, Infinity, -Infinity, -Infinity];
       for (const n of nodes) { bounds[0] = Math.min(bounds[0], n.x); bounds[1] = Math.min(bounds[1], n.y); bounds[2] = Math.max(bounds[2], n.x); bounds[3] = Math.max(bounds[3], n.y); }
     }
-    T = { nodes, byId, edges, grid, bounds, classes: tree.classes || [] };
-    if (query) runSearch(query);
+    B = { nodes, edges: Array.isArray(tree.edges) ? tree.edges : [], groups: tree.groups || {}, radii: Array.isArray(tree.orbit_radii) ? tree.orbit_radii : [], bounds, classes: tree.classes || [] };
+    compose(true);
+  }
+  function arcFor(a, b, gr, r) {
+    if (!gr || !isNum(r) || r <= 0) return null;
+    const a1 = Math.atan2(a.y - gr.y, a.x - gr.x), a2 = Math.atan2(b.y - gr.y, b.x - gr.x);
+    let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    return { cx: gr.x, cy: gr.y, r, a1, a2, ccw: d < 0 };
+  }
+  function compose(force) {
+    if (!B) return;
+    const v = S.view || {};
+    const cn = Array.isArray(v.cluster_nodes) ? v.cluster_nodes : [], ce = Array.isArray(v.cluster_edges) ? v.cluster_edges : [];
+    const cg = v.cluster_groups && typeof v.cluster_groups === 'object' ? v.cluster_groups : {};
+    const sig = JSON.stringify([cn.map(n => [n.id, n.x, n.y, n.n, n.t]), ce, Object.keys(cg).map(k => [k, cg[k] && cg[k].jewel])]);
+    if (!force && sig === clusterSig) return;
+    clusterSig = sig;
+    const over = new Map();
+    for (const n of cn) {
+      if (!n || !isNum(n.x) || !isNum(n.y)) continue;
+      if (n.t === 'M' && !(Array.isArray(n.sd) && n.sd.length)) continue; // decorative cluster centre
+      const gr = cg[String(n.g)];
+      over.set(n.id, mkNode(n, { cl: true, socket: n.socket, cost: n.path_cost, jewelName: gr && gr.jewel ? String(gr.jewel) : '' }));
+    }
+    const nodes = B.nodes.filter(n => !over.has(n.id)).concat([...over.values()]);
+    const byId = new Map(); for (const n of nodes) byId.set(n.id, n);
+    const edges = [];
+    for (const e of B.edges) {
+      const a = byId.get(e[0]), b = byId.get(e[1]); if (!a || !b) continue;
+      const ed = { a, b, arc: null };
+      if (e[2] === 1 && !a.cl && !b.cl && a.g === b.g && a.o === b.o && a.o > 0) ed.arc = arcFor(a, b, B.groups[a.g], B.radii[a.o]); // orbit index o maps straight to orbit_radii[o]
+      edges.push(ed);
+    }
+    for (const e of ce) {
+      if (!Array.isArray(e)) continue;
+      const a = byId.get(e[0]), b = byId.get(e[1]); if (!a || !b) continue;
+      const ed = { a, b, arc: null };
+      if (e[2] === 1 && a.o === b.o && a.o > 0) ed.arc = arcFor(a, b, cg[String(a.g)], B.radii[a.o]);
+      edges.push(ed);
+    }
+    const grid = new Map();
+    for (const n of nodes) { const k = gk(Math.floor(n.x / CELL), Math.floor(n.y / CELL)); let c = grid.get(k); if (!c) grid.set(k, c = []); c.push(n); }
+    const labels = [];
+    for (const k in cg) { const gr = cg[k]; if (gr && isNum(gr.x) && isNum(gr.y) && gr.jewel) labels.push({ x: gr.x, y: gr.y, text: String(gr.jewel).replace(/,.*$/, '') }); }
+    T = { nodes, byId, edges, grid, bounds: B.bounds, classes: B.classes, labels };
+    if (hover) hover = byId.get(hover.id) || null;
+    if (query) runSearch(query, true);
   }
 
+  let wsNodes = new Map(), mastSel = new Map(), powerRank = new Map(), specEl, wsEl, powerEl, mpickEl, mpick = null;
   function update() {
     const v = S.view || {};
+    compose();
     alloc = new Set(Array.isArray(v.allocated) ? v.allocated : []);
     curAsc = v.ascendancy || null;
     missing = 0;
+    wsNodes = new Map();
+    const ws = v.weapon_sets || {};
+    if (ws.passives && ws.nodes) for (const k of ['1', '2']) for (const id of ws.nodes[k] || []) wsNodes.set(id, +k);
+    mastSel = new Map(); for (const m of Array.isArray(v.masteries) ? v.masteries : []) if (m && m.id != null) mastSel.set(m.id, m);
+    powerRank = new Map();
+    if (S.power && Array.isArray(S.power.results) && S.powerOpen) S.power.results.forEach((r, i) => { if (r && r.id != null && !alloc.has(r.id)) powerRank.set(r.id, i + 1); });
     if (T) {
       for (const id of alloc) if (!T.byId.has(id)) missing++;
       for (const n of T.nodes) n.dim = !!n.asc && n.asc !== curAsc;
@@ -949,9 +1064,25 @@ const Tree = (() => {
       clear(ptsEl);
       const of = (u, m) => (isNum(u) ? u : '—') + (isNum(m) ? ' / ' + m : '');
       ptsEl.append('Passives ', h('b', { text: of(v.points_used, v.points_max), style: isNum(v.points_max) && v.points_used > v.points_max ? 'color:var(--bad)' : '' }), ' · Ascendancy ', h('b', { text: of(v.ascendancy_points_used, v.ascendancy_points_max) }));
-      ptsEl.title = 'Points used. The page does not know the point total for this level yet.';
-      if (missing) ptsEl.append(h('span', { class: 'dim', text: ' · ' + missing + ' cluster-jewel nodes not drawn', title: 'Nodes added by cluster jewels are not part of the tree layout' }));
+      if (ws.passives && Array.isArray(ws.points_used)) {
+        ws.points_used.forEach((u, i) => ptsEl.append(' · ', h('span', { style: 'color:var(--t-ws' + (i + 1) + ')', text: 'Set ' + (i + 1) + ' ' }), h('b', { text: of(u, ws.points_max), style: isNum(ws.points_max) && u > ws.points_max ? 'color:var(--bad)' : '' })));
+      }
+      ptsEl.title = 'Points used / available at this level (PoB\'s budget' + (v.points_source ? ', ' + v.points_source : '') + ')' + (ws.passives ? '. Weapon-set passives count separately (Set 1 / Set 2).' : '');
+      if (missing) ptsEl.append(h('span', { class: 'dim', text: ' · ' + missing + ' allocated nodes not drawn', title: 'Allocated node ids missing from the tree layout' }));
     }
+    if (specEl) { const sw = setSwitcher('spec'); clear(specEl); if (sw) specEl.append(sw); }
+    if (wsEl) {
+      clear(wsEl);
+      if (ws.passives) {
+        wsEl.append(h('span', { class: 'wsl', text: 'Weapon set' }), weaponSetSeg());
+        const am = h('select', { 'aria-label': 'Allocate new passives to', title: 'Where clicks allocate passives: the normal tree or a weapon set', class: 'free', onchange: e => { S.allocWs = +e.target.value; } });
+        [['0', 'Alloc: normal'], ['1', 'Alloc: set 1'], ['2', 'Alloc: set 2']].forEach(([val, t]) => am.append(h('option', { value: val, text: t, selected: String(S.allocWs) === val })));
+        wsEl.append(am);
+      }
+      wsEl.hidden = !ws.passives;
+    }
+    if (powerEl) renderPower(powerEl);
+    if (mpick && mpickEl) renderMpick();
     if (ascBtn) ascBtn.hidden = !(T && curAsc && T.nodes.some(n => n.asc === curAsc));
     if (noTree) noTree.hidden = !!T || !S.view;
     if (T && !fitted && W) { fitted = true; fitBuild(); }
@@ -959,7 +1090,9 @@ const Tree = (() => {
     if (legend) {
       clear(legend);
       legend.append(h('span', null, h('i', { style: 'background:var(--t-alloc)' }), 'Allocated'));
+      if (wsNodes.size) legend.append(h('span', null, h('i', { style: 'background:var(--t-ws1)' }), 'Set 1'), h('span', null, h('i', { style: 'background:var(--t-ws2)' }), 'Set 2'));
       if (matches.size) legend.append(h('span', null, h('i', { style: 'background:var(--t-search)' }), 'Search match'));
+      if (powerRank.size) legend.append(h('span', null, h('i', { style: 'background:var(--t-power)' }), 'Power top ' + powerRank.size));
       if (!LIVE) legend.append(h('span', null, h('i', { style: 'background:var(--t-queue)' }), 'Requested'));
       legend.append(h('span', { class: 'dim', text: LIVE ? 'Click a node to allocate / deallocate' : 'Click a node to request a change' }));
     }
@@ -969,7 +1102,7 @@ const Tree = (() => {
   function palette() {
     const cs = getComputedStyle(document.documentElement);
     const g = k => cs.getPropertyValue('--t-' + k).trim();
-    pal = { bg: g('bg'), edge: g('edge'), edgeOn: g('edge-alloc'), node: g('node'), line: g('node-line'), alloc: g('alloc'), notable: g('notable'), key: g('key'), mastery: g('mastery'), jewel: g('jewel'), search: g('search'), hover: g('hover'), queue: g('queue'), unqueue: g('unqueue'), dimA: parseFloat(g('dimalpha')) || 0.15, label: g('label'), font: cs.getPropertyValue('--f-ui') };
+    pal = { bg: g('bg'), edge: g('edge'), edgeOn: g('edge-alloc'), node: g('node'), line: g('node-line'), alloc: g('alloc'), notable: g('notable'), key: g('key'), mastery: g('mastery'), jewel: g('jewel'), search: g('search'), hover: g('hover'), queue: g('queue'), unqueue: g('unqueue'), dimA: parseFloat(g('dimalpha')) || 0.15, label: g('label'), ws1: g('ws1'), ws2: g('ws2'), power: g('power'), font: cs.getPropertyValue('--f-ui') };
     schedule();
   }
   const schedule = () => { if (!raf && cv) raf = requestAnimationFrame(draw); };
@@ -1050,8 +1183,30 @@ const Tree = (() => {
       for (const r of S.requests) if (r.key.slice(0, 5) === 'node:') { const n = T.byId.get(+r.key.slice(5)); if (n) (r.cmd === 'dealloc_nodes' ? qd : qa).push(n); }
       ctx.setLineDash([5 * px, 3 * px]); ring(qa, pal.queue, 3, 3); ring(qd, pal.unqueue, 3, 3); ctx.setLineDash([]);
     }
+    if (wsNodes.size) {
+      const l1 = [], l2 = [];
+      for (const [id, k] of wsNodes) { const n = T.byId.get(id); if (n && vis(n.x, n.y)) (k === 1 ? l1 : l2).push(n); }
+      ring(l1, pal.ws1, 2.6, 2); ring(l2, pal.ws2, 2.6, 2);
+    }
+    const pl = [];
+    if (powerRank.size) { for (const id of powerRank.keys()) { const n = T.byId.get(id); if (n && vis(n.x, n.y)) pl.push(n); } ring(pl, pal.power, 3, 5); }
+    if (S.powerSel != null) { const n = T.byId.get(S.powerSel); if (n) { ctx.setLineDash([4 * px, 3 * px]); ring([n], pal.power, 2, 10); ctx.setLineDash([]); } }
     if (hover) ring([hover], pal.hover, 1.6, 1.5);
     // labels (screen space)
+    if (pl.length || (T.labels.length && vs >= 0.1)) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 12px ' + (pal.font || 'sans-serif');
+      for (const n of pl) {
+        const sx = n.x * vs + vx + (rr(n) * vs + 12), sy = n.y * vs + vy - (rr(n) * vs + 6);
+        ctx.lineWidth = 3; ctx.strokeStyle = pal.bg; ctx.strokeText(String(powerRank.get(n.id)), sx, sy);
+        ctx.fillStyle = pal.power; ctx.fillText(String(powerRank.get(n.id)), sx, sy);
+      }
+      if (vs >= 0.1) {
+        ctx.font = 'italic 11px ' + (pal.font || 'sans-serif');
+        for (const l of T.labels) { if (!vis(l.x, l.y)) continue; const sx = l.x * vs + vx, sy = l.y * vs + vy; ctx.lineWidth = 3; ctx.strokeStyle = pal.bg; ctx.strokeText(l.text, sx, sy); ctx.fillStyle = pal.jewel; ctx.fillText(l.text, sx, sy); }
+      }
+    }
     if (lab.length) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
@@ -1090,7 +1245,8 @@ const Tree = (() => {
     if (list.length <= 1) {
       const v = S.view || {};
       const ci = T.classes.find(c => c.name === v.class);
-      const start = list[0] || T.nodes.find(n => n.t === 'C' && ci && n.cls === ci.index);
+      // classes[].start_node works for both games (PoE2 start nodes serve two classes: cls is an array there)
+      const start = list[0] || (ci && T.byId.get(ci.start_node)) || T.nodes.find(n => n.t === 'C' && ci && (Array.isArray(n.cls) ? n.cls.indexOf(ci.index) >= 0 : n.cls === ci.index));
       if (start) list = [start];
     }
     fitTo(list, 2600);
@@ -1123,15 +1279,25 @@ const Tree = (() => {
     tipAt = { x: sx, y: sy };
     clear(tip);
     tip.append(h('div', { class: 'tn', text: n.n || 'Node ' + n.id }), h('div', { class: 'tt', text: TYPE[n.t] + (n.asc ? ' · ' + n.asc : '') + ' · #' + n.id }));
-    for (const l of n.sd) tip.append(h('div', { class: 'sd', text: l }));
+    const ms = n.me ? mastSel.get(n.id) : null;
+    if (n.me) {
+      if (ms && Array.isArray(ms.stats)) ms.stats.forEach(l => tip.append(h('div', { class: 'sd', text: String(l) })));
+      else tip.append(h('div', { class: 'dim', text: n.me.length + ' effects to choose from' }));
+    } else for (const l of n.sd) tip.append(h('div', { class: 'sd', text: l }));
+    if (n.cl) tip.append(h('div', { class: 'dim', style: 'font-size:11px', text: 'Cluster jewel' + (n.jewelName ? ': ' + n.jewelName : '') }));
     if (n.t === 'J') { const j = jewelIn(n.id); if (j) tip.append(h('div', { class: 'sd rar-' + (j.rarity || 'NORMAL'), text: 'Socketed: ' + (j.name || j.base) })); }
-    if (n.t === 'M' && !n.sd.length) tip.append(h('div', { class: 'dim', text: 'Mastery effect choice is not shown here.' }));
+    const wsk = wsNodes.get(n.id);
+    if (wsk) tip.append(h('div', { style: 'color:var(--t-ws' + wsk + ');font-size:11px', text: 'Weapon set ' + wsk + ' passive' }));
+    const pr = powerRank.get(n.id);
+    if (pr && S.power) { const r = S.power.results[pr - 1]; if (r) tip.append(h('div', { style: 'color:var(--t-power);font-size:11px', text: 'Power #' + pr + ': ' + signed(r.gain, 2) + '% for ' + r.cost + ' point' + (r.cost === 1 ? '' : 's') })); }
     const on = alloc.has(n.id);
     const req = !LIVE && hasRequest('node:' + n.id);
     let st;
     if (n.t === 'C' || n.t === 'A') st = on ? 'Your start' : 'Start node';
-    else if (req) st = 'Requested: ' + (req.cmd === 'dealloc_nodes' ? 'deallocate' : 'allocate') + ' (click to undo)';
-    else st = (on ? 'Allocated · ' : 'Not allocated · ') + (touchMode ? 'tap again to ' : 'click to ') + (LIVE ? '' : 'request to ') + (on ? 'deallocate' : 'allocate');
+    else if (n.t === 'M' && !n.me) st = 'Cluster centre';
+    else if (req) st = 'Requested: ' + (req.cmd === 'dealloc_nodes' ? 'deallocate' : req.cmd === 'set_mastery' ? 'mastery effect' : 'allocate') + ' (click to change)';
+    else if (n.me) st = (on ? 'Allocated · ' : 'Not allocated · ') + (touchMode ? 'tap again to ' : 'click to ') + (on ? 'change the effect or deallocate' : 'choose an effect');
+    else st = (on ? 'Allocated · ' : 'Not allocated' + (isNum(n.cost) ? ' (' + n.cost + ' point' + (n.cost === 1 ? '' : 's') + ')' : '') + ' · ') + (touchMode ? 'tap again to ' : 'click to ') + (LIVE ? '' : 'request to ') + (on ? 'deallocate' : 'allocate');
     tip.append(h('div', { class: 'st' + (on ? ' on' : ''), text: st }));
     tip.hidden = false;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -1141,28 +1307,95 @@ const Tree = (() => {
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
   function hideTip() { if (tip) tip.hidden = true; }
-  function clickNode(n) {
-    if (n.t === 'C' || n.t === 'A') { toast('Start nodes follow the class / ascendancy (change them in the sidebar).'); return; }
-    if (n.dim) return;
-    if (n.t === 'M' && !alloc.has(n.id)) { toast('Masteries need an effect choice, which the engine cannot set yet. Pick it in Path of Building, or ask the agent.'); return; }
-    const on = alloc.has(n.id), nm = n.n || 'node ' + n.id;
-    if (LIVE) { runCmd(on ? 'dealloc_nodes' : 'alloc_nodes', { nodes: [n.id] }, (on ? 'Deallocate ' : 'Allocate ') + nm); return; }
-    const k = 'node:' + n.id;
+  function allocArgs(id) {
+    const a = { nodes: [id] };
+    const ws = (S.view && S.view.weapon_sets) || {};
+    if (ws.passives && S.allocWs) a.weapon_set = S.allocWs;
+    return a;
+  }
+  function allocNode(id, nm, on) {
+    const a = on ? { nodes: [id] } : allocArgs(id);
+    const where = a.weapon_set ? ' (weapon set ' + a.weapon_set + ')' : '';
+    if (LIVE) return runCmd(on ? 'dealloc_nodes' : 'alloc_nodes', a, (on ? 'Deallocate ' : 'Allocate ') + nm + where);
+    const k = 'node:' + id;
     if (hasRequest(k)) { request(k, null); toast('Removed request: ' + nm); }
     else {
-      request(k, on ? 'Deallocate passive "' + nm + '" (node ' + n.id + ')' : 'Allocate passive "' + nm + '" (node ' + n.id + ') and the path to it', on ? 'dealloc_nodes' : 'alloc_nodes', { nodes: [n.id] });
+      request(k, on ? 'Deallocate passive "' + nm + '" (node ' + id + ')' : 'Allocate passive "' + nm + '" (node ' + id + ') and the path to it' + where, on ? 'dealloc_nodes' : 'alloc_nodes', a);
       toast((on ? 'Requested deallocation: ' : 'Requested allocation: ') + nm);
     }
     schedule();
+    return Promise.resolve(null);
+  }
+  function clickNode(n, sx, sy) {
+    if (n.t === 'C' || n.t === 'A') { toast('Start nodes follow the class / ascendancy (change them in the sidebar).'); return; }
+    if (n.dim) return;
+    if (n.t === 'M' && !n.me) return; // decorative
+    if (n.me) { openMpick(n, sx, sy); return; }
+    allocNode(n.id, n.n || 'node ' + n.id, alloc.has(n.id));
   }
 
+  /* mastery effect picker */
+  function openMpick(n, sx, sy) {
+    mpick = { id: n.id, x: sx, y: sy, opts: null, loading: LIVE };
+    renderMpick();
+    if (LIVE) {
+      api('/api/mastery?node=' + n.id).then(r => { if (mpick && mpick.id === n.id) { mpick.opts = r; mpick.loading = false; renderMpick(); } })
+        .catch(e => { if (mpick && mpick.id === n.id) { mpick.loading = false; mpick.err = e.message; renderMpick(); } });
+    }
+  }
+  function closeMpick() { mpick = null; if (mpickEl) { mpickEl.remove(); mpickEl = null; } }
+  // Choices from the tree layout (me) minus effects chosen on other masteries (view.masteries);
+  // in live mode the engine's mastery_options (with taken_by and reachable) replaces this.
+  function localChoices(n) {
+    const takenBy = new Map(); for (const [id, m] of mastSel) if (id !== n.id) takenBy.set(m.effect, id);
+    const sel = mastSel.get(n.id);
+    return { id: n.id, name: n.n, allocated: alloc.has(n.id), selected: sel ? sel.effect : null,
+      effects: n.me.map(e => ({ id: e.id, stats: e.sd || [], selected: sel && sel.effect === e.id, taken_by: takenBy.get(e.id) })) };
+  }
+  function renderMpick() {
+    if (!T || !mpick || !wrap) return;
+    const n = T.byId.get(mpick.id); if (!n || !n.me) { closeMpick(); return; }
+    if (!mpickEl) { mpickEl = h('div', { class: 'mpick', role: 'dialog', 'aria-label': 'Mastery effects' }); wrap.append(mpickEl); }
+    const o = mpick.opts || localChoices(n);
+    const on = alloc.has(n.id);
+    const nm = n.n || 'Mastery';
+    clear(mpickEl).append(h('div', { class: 'mh' }, h('b', { text: nm }), h('button', { class: 'btn sm icon', title: 'Close', 'aria-label': 'Close', text: '✕', onclick: closeMpick })));
+    if (mpick.loading) mpickEl.append(h('div', { class: 'dim', style: 'font-size:11px;margin-bottom:4px', text: 'Checking choices with the engine…' }));
+    if (mpick.err) mpickEl.append(h('div', { style: 'color:var(--bad);font-size:11px;margin-bottom:4px', text: mpick.err }));
+    if (o.reachable === false && !on) mpickEl.append(h('div', { style: 'color:var(--warn);font-size:12px;margin-bottom:6px', text: 'Not reachable yet: allocate a notable in this mastery\'s group first.' }));
+    else if (!on) mpickEl.append(h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:6px', text: 'Pick an effect to allocate this mastery' + (LIVE ? '.' : ' (added to requested changes).') }));
+    for (const e of o.effects || []) {
+      const tb = e.taken_by != null ? (T.byId.get(e.taken_by) || {}).n || ('mastery ' + e.taken_by) : null;
+      const isSel = !!e.selected || (on && o.selected === e.id);
+      const b = h('button', { class: 'eff' + (isSel ? ' sel' : ''), disabled: tb != null || (isSel && on), title: tb ? 'Already chosen on ' + tb + ' (an effect can be chosen once per tree)' : '' },
+        (e.stats || []).map(l => h('div', { text: String(l) })), tb ? h('small', { text: 'Taken by ' + tb }) : isSel ? h('small', { text: 'Current effect' }) : null);
+      b.addEventListener('click', () => {
+        const txt = (e.stats || []).join(' / ');
+        closeMpick();
+        if (LIVE) runCmd('set_mastery', { node: n.id, effect: e.id }, (on ? 'Change ' : 'Allocate ') + nm + ': ' + txt);
+        else { request('node:' + n.id, (on ? 'Change mastery "' : 'Allocate mastery "') + nm + '" (node ' + n.id + ') with effect ' + e.id + ': ' + txt, 'set_mastery', { node: n.id, effect: e.id }); toast('Requested mastery: ' + txt); schedule(); }
+      });
+      mpickEl.append(b);
+    }
+    if (on) mpickEl.append(h('div', { class: 'row', style: 'margin-top:4px' }, h('span', { class: 'grow' }),
+      h('button', { class: 'btn sm danger', text: LIVE ? 'Deallocate' : 'Request deallocation', onclick: () => { closeMpick(); allocNode(n.id, nm, true); } })));
+    const tw = mpickEl.offsetWidth, th = mpickEl.offsetHeight;
+    let x = mpick.x + 14, y = mpick.y - 20;
+    if (x + tw > W - 8) x = Math.max(8, mpick.x - tw - 14);
+    if (y + th > H - 8) y = Math.max(8, H - th - 8);
+    mpickEl.style.left = Math.max(8, x) + 'px'; mpickEl.style.top = Math.max(8, y) + 'px';
+  }
+
+  /* weapon set switch (shared with the Items tab) */
+  function weaponSetSeg() { return weaponSetButtons(); }
+
   /* search */
-  function runSearch(q) {
+  function runSearch(q, noUpdate) {
     query = q; matches = new Set();
     const s = q.trim().toLowerCase();
     if (T && s.length >= 2) for (const n of T.nodes) if (!n.dim && n.lc.indexOf(s) >= 0) matches.add(n.id);
     if (sCnt) sCnt.textContent = s.length >= 2 ? matches.size + ' match' + (matches.size === 1 ? '' : 'es') : '';
-    update();
+    if (!noUpdate) update();
   }
 
   /* DOM */
@@ -1174,7 +1407,10 @@ const Tree = (() => {
       onkeydown: e => { if (e.key !== 'Enter') return; clearTimeout(st); runSearch(e.target.value); if (matches.size) fitTo([...matches].map(id => T.byId.get(id)), 900); } });
     sCnt = h('span', { class: 'muted', style: 'font-size:12px;white-space:nowrap' });
     ptsEl = h('span', { class: 'pts' });
-    const bar = h('div', { class: 'tree-bar' }, sIn, sCnt, ptsEl);
+    specEl = h('span', { class: 'setsw-wrap' });
+    wsEl = h('span', { class: 'row', style: 'gap:4px;flex-wrap:nowrap' });
+    const pbtn = h('button', { class: 'btn sm', text: 'Power', title: 'Rank unallocated passives by DPS / eHP gain (PoB\'s calculator)', 'aria-pressed': String(S.powerOpen), onclick: () => { S.powerOpen = !S.powerOpen; pbtn.setAttribute('aria-pressed', String(S.powerOpen)); update(); } });
+    const bar = h('div', { class: 'tree-bar' }, specEl, sIn, sCnt, wsEl, pbtn, ptsEl);
     cv = h('canvas', { 'aria-label': 'Passive skill tree', role: 'img' });
     ctx = cv.getContext('2d');
     tip = h('div', { class: 'tip', hidden: true });
@@ -1185,7 +1421,8 @@ const Tree = (() => {
       h('button', { class: 'btn', title: 'Fit allocated nodes', 'aria-label': 'Fit allocated nodes', text: '⌖', onclick: fitBuild }),
       h('button', { class: 'btn', title: 'Whole tree', 'aria-label': 'Whole tree', text: '⤢', onclick: fitAll }), ascBtn);
     legend = h('div', { class: 'tree-legend' });
-    wrap = h('div', { class: 'tree-wrap' }, cv, zoom, legend, tip);
+    powerEl = h('div', { class: 'power', hidden: true });
+    wrap = h('div', { class: 'tree-wrap' }, cv, zoom, legend, tip, powerEl);
     clear(p).append(bar, wrap);
     noTree = h('div', { class: 'empty', style: 'position:absolute;inset:30% 10% auto;', text: 'No tree layout available for this build.', hidden: true });
     wrap.append(noTree);
@@ -1229,8 +1466,8 @@ const Tree = (() => {
         if (!moved && e.type === 'pointerup' && ds) {
           const n = pick(l.x, l.y);
           if (e.pointerType === 'touch' && n !== hover) { hover = n; if (n) showTip(n, l.x, l.y); else hideTip(); schedule(); }
-          else if (n) { clickNode(n); hover = n; showTip(n, l.x, l.y); }
-          else { hover = null; hideTip(); schedule(); }
+          else if (n) { clickNode(n, l.x, l.y); hover = n; if (n.me) hideTip(); else showTip(n, l.x, l.y); }
+          else { hover = null; hideTip(); closeMpick(); schedule(); }
         }
         ds = null; pinch = null; wrap.classList.remove('drag');
       } else if (ptrs.size === 1) { const r = [...ptrs.values()][0]; ds = { x: r.x, y: r.y, vx, vy }; pinch = null; }
@@ -1244,6 +1481,7 @@ const Tree = (() => {
     }, { passive: false });
     if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
     // test hook: screen position of a node
+    cv.__focus = id => focusNode(id);
     cv.__nodeScreen = id => { const n = T && T.byId.get(id); if (!n) return null; const r = cv.getBoundingClientRect(); return { x: r.left + n.x * vs + vx, y: r.top + n.y * vs + vy }; };
     palette();
   }
@@ -1265,7 +1503,8 @@ const Tree = (() => {
   }
   function onShow() { if (built) { resize(); schedule(); } }
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => palette()); } catch (e) { }
-  return { setData, render, onShow, palette, update, refit: () => { fitted = false; resize(); } };
+  function focusNode(id) { const n = T && T.byId.get(id); if (n) fitTo([n], 1400); }
+  return { setData, render, onShow, palette, update, focusNode, allocNode, refit: () => { fitted = false; resize(); } };
 })();
 RENDER.tree = p => Tree.render(p);
 
@@ -1273,6 +1512,129 @@ RENDER.tree = p => Tree.render(p);
 const emptyBox = (...kids) => h('div', { class: 'empty' }, kids);
 const cmdCode = t => h('code', { text: t });
 const cleanLabel = l => String(l || '').replace(/[:?]\s*$/, '');
+
+/* ---------- sets (tree specs, item / skill / config sets) ---------- */
+const SET_KEY = { spec: 'tree_specs', item_set: 'item_sets', skill_set: 'skill_sets', config_set: 'config_sets' };
+const SET_LABEL = { spec: 'Tree', item_set: 'Item set', skill_set: 'Skill set', config_set: 'Config set' };
+const SET_NOUN = { spec: 'tree spec', item_set: 'item set', skill_set: 'skill set', config_set: 'config set' };
+function rerenderSets() { S.dirty.add('items'); S.dirty.add('skills'); S.dirty.add('config'); if (S.tab === 'tree') Tree.update(); else renderPanel(S.tab); }
+// A PoB-style set dropdown with new / rename / delete. Rename, new and delete confirm inline
+// (no prompt()/confirm(): sandboxed pages block them).
+function setSwitcher(kind) {
+  const v = S.view || {}, sets = v[SET_KEY[kind]];
+  const list = sets && Array.isArray(sets.list) ? sets.list : [];
+  if (!list.length) return null;
+  const act = list.find(x => x.index === sets.active) || list[0];
+  const title = x => String((x && x.title) || 'Default');
+  const noun = SET_NOUN[kind];
+  const box = h('span', { class: 'setsw', 'data-set': kind });
+  const ed = S.setEdit && S.setEdit.kind === kind ? S.setEdit : null;
+  const done = () => { S.setEdit = null; rerenderSets(); };
+  box.append(h('label', { text: SET_LABEL[kind] }));
+  if (ed && (ed.mode === 'rename' || ed.mode === 'new')) {
+    const inp = h('input', { type: 'text', class: 'free', 'aria-label': (ed.mode === 'new' ? 'Title of the new ' : 'New title of ') + noun, 'data-draft': 'set:' + kind + ':' + ed.mode,
+      placeholder: ed.mode === 'new' ? title(act) + ' (Copy)' : title(act), value: ed.mode === 'rename' ? title(act) : '' });
+    const go = async () => {
+      const t = inp.value.trim();
+      if (ed.mode === 'rename') {
+        if (!t) { toast('Type a title first', 'err'); return; }
+        S.setEdit = null; clearDraft('set:' + kind + ':rename');
+        await edit('rename_set', { kind, index: act.index, title: t }, 'Rename ' + noun + ' "' + title(act) + '" to "' + t + '"', 'set:' + kind + ':rename:' + act.index);
+      } else {
+        const a = { kind }; if (t) a.title = t;
+        S.setEdit = null; clearDraft('set:' + kind + ':new');
+        await edit('new_set', a, 'New ' + noun + (t ? ' "' + t + '"' : '') + ' (copy of "' + title(act) + '") and switch to it', 'set:' + kind + ':new:' + (t || Date.now()));
+      }
+      rerenderSets();
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); else if (e.key === 'Escape') done(); });
+    if (!ed.focused) setTimeout(() => { if (document.contains(inp) && !ed.focused) { ed.focused = true; inp.focus(); inp.select(); } }, 0);
+    box.append(inp, h('button', { class: 'btn sm primary', text: ed.mode === 'new' ? 'Create' : 'Save', onclick: go }), h('button', { class: 'btn sm', text: 'Cancel', onclick: done }));
+    return box;
+  }
+  if (ed && ed.mode === 'delete') {
+    box.append(h('span', { class: 'cf', text: 'Delete "' + title(act) + '"?' }),
+      h('button', { class: 'btn sm danger', text: 'Delete', onclick: async () => { S.setEdit = null; await edit('delete_set', { kind, index: act.index }, 'Delete ' + noun + ' "' + title(act) + '"', 'set:' + kind + ':del:' + act.index); rerenderSets(); } }),
+      h('button', { class: 'btn sm', text: 'Cancel', onclick: done }));
+    return box;
+  }
+  const sel = h('select', { 'aria-label': SET_LABEL[kind], title: 'Active ' + noun, onchange: e => {
+    const x = list.find(y => String(y.index) === e.target.value); if (!x) return;
+    edit('use_set', { kind, index: x.index }, 'Switch ' + noun + ' to "' + title(x) + '"', 'set:' + kind + ':use');
+  } });
+  for (const x of list) sel.append(h('option', { value: x.index, selected: x.index === act.index, text: title(x) + (kind === 'spec' && isNum(x.points_used) ? ' (' + x.points_used + ')' : '') }));
+  const req = !LIVE && S.requests.find(r => r.key.indexOf('set:' + kind + ':') === 0);
+  box.append(sel,
+    h('button', { class: 'btn sm icon', text: '+', title: 'New ' + noun + ' (copy of the active one)', 'aria-label': 'New ' + noun, onclick: () => { S.setEdit = { kind, mode: 'new' }; rerenderSets(); } }),
+    h('button', { class: 'btn sm icon', text: '✎', title: 'Rename this ' + noun, 'aria-label': 'Rename ' + noun, onclick: () => { S.setEdit = { kind, mode: 'rename' }; rerenderSets(); } }),
+    h('button', { class: 'btn sm icon danger', text: '🗑', title: list.length > 1 ? 'Delete this ' + noun : 'The last ' + noun + ' cannot be deleted', 'aria-label': 'Delete ' + noun, disabled: list.length <= 1, onclick: () => { S.setEdit = { kind, mode: 'delete' }; rerenderSets(); } }));
+  if (req) box.append(h('span', { class: 'tag', style: 'color:var(--t-queue);border-color:var(--t-queue)', text: 'requested', title: req.text }));
+  return box;
+}
+
+/* ---------- weapon sets ---------- */
+function weaponSetButtons() {
+  const v = S.view || {}, ws = v.weapon_sets || {};
+  const cur = ws.active === 2 ? 2 : 1;
+  const seg = h('span', { class: 'seg', role: 'group', 'aria-label': v.game === 'poe2' ? 'Active weapon set' : 'Weapon swap' });
+  for (const k of [1, 2]) seg.append(h('button', { text: String(k), 'aria-pressed': String(cur === k), title: (v.game === 'poe2' ? 'Weapon set ' : 'Weapon swap: set ') + k + (cur === k ? ' (active)' : ''), onclick: () => {
+    if (k === cur) return;
+    edit('set_weapon_set', { set: k }, 'Switch to weapon set ' + k, 'weapon-set');
+  } }));
+  return seg;
+}
+
+/* ---------- node power (read-only, live engine) ---------- */
+const POWER_METRIC = [['both', 'DPS + eHP'], ['dps', 'DPS'], ['ehp', 'eHP']];
+const POWER_KIND = [['major', 'Notables + keystones'], ['notable', 'Notables'], ['keystone', 'Keystones'], ['all', 'All within 6 points']];
+async function runPower() {
+  if (!LIVE || S.powerState === 'loading') return;
+  const o = S.powerOpts, at = rev();
+  S.powerState = 'loading'; S.powerSince = Date.now(); S.powerErr = null; Tree.update();
+  busy(1);
+  try { S.power = await api('/api/power?metric=' + encodeURIComponent(o.metric) + '&kind=' + encodeURIComponent(o.kind) + '&top=15'); S.powerRev = at; S.powerState = 'done'; }
+  catch (e) { S.powerState = 'error'; S.powerErr = e.message; }
+  finally { busy(-1); }
+  Tree.update();
+}
+function renderPower(el) {
+  el.hidden = !S.powerOpen;
+  if (!S.powerOpen) return;
+  const keep = el.querySelector('.pl'); const sc = keep ? keep.scrollTop : 0;
+  clear(el);
+  el.append(h('div', { class: 'ph' }, h('b', { text: 'Node power' }), S.power && stale(S.powerRev) ? staleTag('ranking', true) : null,
+    h('button', { class: 'btn sm icon', title: 'Close', 'aria-label': 'Close node power', text: '✕', onclick: () => { S.powerOpen = false; const b = document.querySelector('.tree-bar button[aria-pressed]'); if (b) b.setAttribute('aria-pressed', 'false'); Tree.update(); } })));
+  const canRun = LIVE;
+  const msel = h('select', { class: 'free', 'aria-label': 'Power metric', disabled: !canRun, onchange: e => { S.powerOpts.metric = e.target.value; } });
+  POWER_METRIC.forEach(([k, t]) => msel.append(h('option', { value: k, text: t, selected: S.powerOpts.metric === k })));
+  const ksel = h('select', { class: 'free', 'aria-label': 'Nodes to rank', disabled: !canRun, onchange: e => { S.powerOpts.kind = e.target.value; } });
+  POWER_KIND.forEach(([k, t]) => ksel.append(h('option', { value: k, text: t, selected: S.powerOpts.kind === k })));
+  const pc = h('div', { class: 'pc' }, msel, ksel, h('button', { class: 'btn sm primary', text: S.power ? 'Re-run' : 'Run', disabled: !canRun || S.powerState === 'loading', onclick: runPower,
+    title: canRun ? 'PoB evaluates every reachable candidate with its path (a few seconds)' : 'Needs the live engine' }));
+  el.append(pc);
+  if (!LIVE && !S.power) { el.append(h('div', { class: 'pm' }, 'Node power needs the live engine, which a static report cannot reach. Open the build with ', cmdCode('poe-agent ui'), ' or ask the agent for ', cmdCode('poe-agent pob power'), '.')); return; }
+  if (S.powerState === 'loading') el.append(h('div', { class: 'pm' }, progress(S.powerSince, 'PoB is evaluating every reachable node… ')));
+  if (S.powerState === 'error') el.append(h('div', { class: 'pm', style: 'color:var(--bad)', text: 'Power failed: ' + S.powerErr }));
+  const r = S.power;
+  if (!r) { if (S.powerState !== 'loading') el.append(h('div', { class: 'pm', text: 'Ranks unallocated passives by the gain of allocating each one with its path, using Path of Building\'s own calculator. Read-only: nothing changes until you allocate.' })); return; }
+  const res = Array.isArray(r.results) ? r.results : [];
+  el.append(h('div', { class: 'pm', style: 'padding:4px 8px', text: (r.score || '') + ', per point · ' + (isNum(r.evaluated) ? r.evaluated + ' candidates' : '') + (isNum(r.seconds) ? ' · ' + r.seconds.toFixed(1) + ' s' : '') + (!LIVE ? ' · from the report' : '') }));
+  const pl = h('div', { class: 'pl' });
+  const al = new Set((S.view && S.view.allocated) || []);
+  res.forEach((x, i) => {
+    if (!x) return;
+    const nm = String(x.name || 'node ' + x.id), done = al.has(x.id);
+    const row = h('div', { class: 'pr' + (S.powerSel === x.id ? ' on' : ''), title: (Array.isArray(x.node_stats) ? x.node_stats.join('\n') : '') + '\nClick to show it on the tree', onclick: () => { S.powerSel = x.id; Tree.focusNode(x.id); Tree.update(); } },
+      h('span', { class: 'rk', text: String(i + 1) }), h('span', { class: 'pn', text: nm, style: done ? 'text-decoration:line-through;color:var(--dim)' : '' }),
+      h('span', { class: 'pg', text: signed(x.gain, 2) + '%' }),
+      h('span', { class: 'ps' }, x.cost + ' pt' + (x.cost === 1 ? '' : 's') + ' · ' + signed(x.gain_per_point, 2) + '%/pt · DPS ' + signed(x.dps_pct, 1) + '% · eHP ' + signed(x.ehp_pct, 1) + '% ',
+        done ? h('span', { class: 'dim', text: '(allocated)' }) : h('button', { class: 'btn sm', style: 'min-height:18px;padding:0 6px;margin-left:4px', text: LIVE ? 'Allocate' : 'Request', title: 'Allocate ' + nm + ' and its path (' + x.cost + ' points)', onclick: e => { e.stopPropagation(); Tree.allocNode(x.id, nm, false); } })));
+    pl.append(row);
+  });
+  if (!res.length) pl.append(h('div', { class: 'pm', text: 'No candidates.' }));
+  el.append(pl);
+  pl.scrollTop = sc;
+}
 
 /* ---------- skills ---------- */
 const GEM_COLOR = { 1: 'g-red', 2: 'g-green', 3: 'g-blue', 4: 'g-white' };
@@ -1285,7 +1647,20 @@ function groupCard(g) {
   if (isMain) r1.append(h('span', { class: 'tag main', text: 'Main' }));
   else r1.append(h('button', { class: 'btn sm', text: 'Set main', title: 'Make this the main skill', onclick: () => edit('set_main_skill', { group_index: gi, active_index: 1 }, 'Set main skill to group #' + gi + ' (' + title + ')', 'main') }));
   r1.append(h('button', { class: 'btn sm icon danger', title: 'Remove group', 'aria-label': 'Remove group ' + gi, text: '✕', onclick: () => edit('remove_skill_group', { group_index: gi }, 'Remove socket group #' + gi + ' (' + title + ')', 'grp-rm:' + gi) }));
-  const r2 = h('div', { class: 'r2' }, h('span', { class: 'slotn', text: g.slot ? 'Socketed in ' + g.slot : 'No item slot' }),
+  const v = S.view || {};
+  const slotSel = h('select', { class: 'slotsel', 'aria-label': 'Item slot of group ' + gi, title: 'Item slot the group is socketed in' + (v.game === 'poe2' ? ' (Weapon 1 Swap / Weapon 2 Swap = weapon set 2 skills)' : ''), style: 'max-width:150px', onchange: e => {
+    const sl = e.target.value;
+    edit('set_group_slot', { group_index: gi, slot: sl }, 'Socket group #' + gi + ' (' + title + '): slot ' + (g.slot || 'none') + ' → ' + (sl || 'none'), 'grp-slot:' + gi);
+  } });
+  const slotNames = new Set(CORE_SLOTS.concat(['Weapon 1 Swap', 'Weapon 2 Swap'])); for (const it of v.items || []) if (it && it.slot && !/^Jewel|^Flask|^Charm/.test(it.slot)) slotNames.add(it.slot);
+  if (g.slot) slotNames.add(g.slot);
+  slotSel.append(h('option', { value: '', text: 'No slot', selected: !g.slot }));
+  for (const sn of [...slotNames].sort((a, b) => SLOT_ORDER.indexOf(a) - SLOT_ORDER.indexOf(b))) slotSel.append(h('option', { value: sn, text: sn, selected: sn === g.slot }));
+  const slotBox = h('span', { class: 'slotn' }, slotSel);
+  if (g.weapon_set) slotBox.append(' ', h('span', { class: 'tag ws' + g.weapon_set, text: 'Set ' + g.weapon_set, title: 'Bound to weapon set ' + g.weapon_set }));
+  if (g.slot_enabled === false) slotBox.append(' ', h('span', { class: 'tag', style: 'color:var(--warn);border-color:var(--warn)', text: 'inactive set', title: 'Socketed in the inactive weapon set: not used until you switch sets (PoB still calculates the main skill group)' }));
+  if (g.slot_enabled === false) card.classList.add('off');
+  const r2 = h('div', { class: 'r2' }, slotBox,
     h('label', { class: 'chk', title: 'Group enabled' }, h('input', { type: 'checkbox', checked: g.enabled !== false, onchange: e => edit('set_group', { group_index: gi, enabled: e.target.checked }, (e.target.checked ? 'Enable' : 'Disable') + ' socket group #' + gi + ' (' + title + ')', 'grp-en:' + gi) }), 'Enabled'),
     h('label', { class: 'chk', title: 'Include in Full DPS' }, h('input', { type: 'checkbox', checked: !!g.include_full_dps, onchange: e => edit('set_group', { group_index: gi, include_full_dps: e.target.checked }, (e.target.checked ? 'Include' : 'Exclude') + ' group #' + gi + ' (' + title + ') in Full DPS', 'grp-fd:' + gi) }), 'Full DPS'));
   const hd = h('div', { class: 'grp-h' }, r1, r2);
@@ -1305,8 +1680,21 @@ function groupCard(g) {
       const n = Math.max(0, Math.min(max, Math.round(+e.target.value || 0)));
       edit('set_gem', { group_index: gi, gem_index: gem.index, [field]: n }, nm + ' (group #' + gi + '): ' + field + ' ' + (isNum(val) ? val : '?') + ' → ' + n, k + field);
     } });
+    const sk = gi + ':' + gem.index;
+    el.append(h('button', { class: 'btn sm swapb', text: '⇄', title: 'Swap ' + nm + ' for another gem (keeps its socket)', 'aria-label': 'Swap ' + nm, style: 'min-height:18px;padding:0 4px;margin-left:auto', onclick: () => { S.swapOpen = S.swapOpen === sk ? null : sk; S.swapFocus = true; renderPanel('skills'); } }));
     tb.append(h('tr', null, h('td', { class: 'n' }, el), h('td', null, num('level', gem.level, 40)), h('td', null, num('quality', gem.quality, 50)),
       h('td', null, h('input', { type: 'checkbox', checked: gem.enabled !== false, 'aria-label': nm + ' enabled', onchange: e => edit('set_gem', { group_index: gi, gem_index: gem.index, enabled: e.target.checked }, (e.target.checked ? 'Enable ' : 'Disable ') + nm + ' (group #' + gi + ')', k + 'en') }))));
+    if (S.swapOpen === sk) {
+      const inp = h('input', { type: 'text', class: 'free', placeholder: 'New gem name, e.g. ' + (gem.support ? 'Added Fire Damage Support' : 'Fireball'), 'aria-label': 'Gem to put in place of ' + nm, 'data-draft': 'swap:' + sk });
+      const go = async () => {
+        const t = inp.value.trim(); if (!t) { toast('Type a gem name first', 'err'); return; }
+        const r = await edit('set_gem', { group_index: gi, gem_index: gem.index, name: t }, 'Swap ' + nm + ' (group #' + gi + ') for ' + t, k + 'name');
+        if (r || !LIVE) { S.swapOpen = null; clearDraft('swap:' + sk); renderPanel('skills'); }
+      };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); else if (e.key === 'Escape') { S.swapOpen = null; renderPanel('skills'); } });
+      if (S.swapFocus) { S.swapFocus = false; setTimeout(() => { if (document.contains(inp)) inp.focus(); }, 0); }
+      tb.append(h('tr', null, h('td', { colSpan: 4, style: 'padding:0' }, h('div', { class: 'gswap' }, inp, h('button', { class: 'btn sm primary', text: LIVE ? 'Swap' : 'Request swap', onclick: go }), h('button', { class: 'btn sm', text: 'Cancel', onclick: () => { S.swapOpen = null; renderPanel('skills'); } })))));
+    }
   }
   card.append(tb);
   return card;
@@ -1315,7 +1703,7 @@ RENDER.skills = p => {
   clear(p);
   const v = S.view || {}, groups = Array.isArray(v.skills) ? v.skills : [];
   p.append(staticNote() || '');
-  p.append(h('h2', { class: 'sec' }, 'Socket groups', h('span', { class: 'r', text: groups.length + (groups.length === 1 ? ' group' : ' groups') })));
+  p.append(h('h2', { class: 'sec' }, 'Socket groups', h('span', { class: 'r' }, setSwitcher('skill_set'), h('span', { text: groups.length + (groups.length === 1 ? ' group' : ' groups') }))));
   if (!groups.length) p.append(emptyBox('No skill gems in this build yet. Add a group below.'));
   else { const grid = h('div', { class: 'groups' }); for (const g of groups) grid.append(groupCard(g)); p.append(grid); }
   const ta = h('textarea', { rows: 4, placeholder: 'One gem per line, e.g.\nCyclone 20/20\nMelee Physical Damage Support 20/0', 'aria-label': 'Gems for the new group', 'data-draft': 'addgrp' });
@@ -1394,6 +1782,21 @@ function slotLabel(slot) {
   if (m) { const id = +m[1]; if (id >= 65536) return 'Cluster socket'; const n = nodeName(id) || ''; const m2 = /^(Large|Medium|Small)\b/i.exec(n); return (m2 ? m2[1] : 'Jewel') + ' ' + id; }
   return slot;
 }
+// view.items[].mods carry PoB's line kind; sections like PoB's tooltip: enchants/runes, implicits, explicits.
+const MOD_SECTION = { enchant: 0, rune: 0, scourge: 0, crucible: 0, implicit: 1, synthesised: 1, eater: 1, exarch: 1, 'crafted-implicit': 1 };
+const MOD_NOTE = { synthesised: 'synthesised', eater: 'eater', exarch: 'exarch', scourge: 'scourge', crucible: 'crucible', fractured: 'fractured', desecrated: 'desecrated', mutated: 'foulborn', custom: 'custom', rune: 'rune' };
+function itemModSections(it) {
+  const mods = Array.isArray(it.mods) ? it.mods : [];
+  if (!mods.length || !mods.some(m => m && m.kind)) return null;
+  const secs = [[], [], []];
+  for (const m of mods) {
+    if (!m || m.inactive) continue;
+    const kind = /^[a-z-]+$/.test(m.kind || '') ? m.kind : 'explicit';
+    const sec = MOD_SECTION[kind] != null ? MOD_SECTION[kind] : 2;
+    String(m.line || '').split(/\n/).forEach(l => { if (l.trim()) secs[sec].push({ line: l, kind, anoint: !!m.anoint, unsupported: !!m.unsupported, full: String(m.line || '') }); });
+  }
+  return secs;
+}
 function itemCard(it, slot) {
   const p = parseItem(it);
   const rc = 'rar-' + (/^(NORMAL|MAGIC|RARE|UNIQUE|RELIC)$/.test(p.rarity) ? p.rarity : 'NORMAL');
@@ -1410,11 +1813,30 @@ function itemCard(it, slot) {
       body.append(h('div', { class: 'prop' }, 'Sockets: ', s));
     } else body.append(h('div', { class: 'prop' }, k + ': ', h('b', { text: k === 'Quality' ? '+' + val + '%' : val })));
   }
-  const modEl = m => h('div', { class: 'mod ' + m.kind + (unsup.has(m.line) ? ' unsup' : ''), text: m.line });
-  if (p.impl.length) { body.append(h('div', { class: 'sep' })); p.impl.forEach(m => body.append(modEl(m))); }
-  if (p.expl.length) { body.append(h('div', { class: 'sep' })); p.expl.forEach(m => body.append(modEl(m))); }
-  if (p.flags.length) { body.append(h('div', { class: 'sep' })); p.flags.forEach(f => body.append(h('div', { class: 'flag' + (f === 'Corrupted' ? ' corrupt' : ''), text: f }))); }
-  if (!p.impl.length && !p.expl.length) body.append(h('div', { class: 'dim', style: 'margin-top:6px', text: 'No modifiers' }));
+  const secs = itemModSections(it);
+  let nmods = 0;
+  if (secs) {
+    for (const sec of secs) {
+      if (!sec.length) continue;
+      body.append(h('div', { class: 'sep' }));
+      for (const m of sec) {
+        nmods++;
+        const el = h('div', { class: 'mod k-' + m.kind + (m.unsupported || unsup.has(m.full) || unsup.has(m.line) ? ' unsup' : ''), title: m.anoint ? 'Anoint' : m.kind }, m.line);
+        const note = m.anoint ? 'anoint' : MOD_NOTE[m.kind];
+        if (note) el.append(h('span', { class: 'mk', text: note }));
+        body.append(el);
+      }
+    }
+  } else {
+    const modEl = m => h('div', { class: 'mod ' + m.kind + (unsup.has(m.line) ? ' unsup' : ''), text: m.line });
+    if (p.impl.length) { body.append(h('div', { class: 'sep' })); p.impl.forEach(m => body.append(modEl(m))); }
+    if (p.expl.length) { body.append(h('div', { class: 'sep' })); p.expl.forEach(m => body.append(modEl(m))); }
+    nmods = p.impl.length + p.expl.length;
+  }
+  const flags = p.flags.slice();
+  if (it.corrupted && flags.indexOf('Corrupted') < 0) flags.push('Corrupted');
+  if (flags.length) { body.append(h('div', { class: 'sep' })); flags.forEach(f => body.append(h('div', { class: 'flag' + (f === 'Corrupted' ? ' corrupt' : ''), text: f }))); }
+  if (!nmods) body.append(h('div', { class: 'dim', style: 'margin-top:6px', text: 'No modifiers' }));
   card.append(body);
   card.append(h('div', { class: 'iact' },
     h('button', { class: 'btn sm', text: 'Copy item text', onclick: () => copyText(String(it.raw || it.name || '')) }),
@@ -1432,9 +1854,13 @@ RENDER.items = p => {
   const slots = [...all].sort((a, b) => order(a) - order(b) || slotLabel(a).localeCompare(slotLabel(b)));
   if (!S.selSlot || !all.has(S.selSlot)) S.selSlot = slots.find(s => bySlot.has(s)) || slots[0];
   p.append(staticNote() || '');
-  p.append(h('h2', { class: 'sec' }, 'Items', h('span', { class: 'r', text: items.length + ' equipped' })));
+  const wsInfo = v.weapon_sets || {};
+  const hasSwap = items.some(it => it && /Swap$/.test(it.slot));
+  p.append(h('h2', { class: 'sec' }, 'Items', h('span', { class: 'r' }, setSwitcher('item_set'),
+    (v.game === 'poe2' || hasSwap) ? h('span', { class: 'row', style: 'gap:4px' }, h('span', { class: 'wsl', text: v.game === 'poe2' ? 'Weapon set' : 'Weapon swap' }), weaponSetButtons()) : null,
+    h('span', { text: items.length + ' equipped' }))));
   const list = h('div', { class: 'slots', role: 'listbox', 'aria-label': 'Item slots' });
-  const sec = s => /^Jewel/.test(s) ? 'Jewels' : /Swap$/.test(s) ? 'Weapon swap' : /^(Flask|Charm)/.test(s) ? 'Flasks' : 'Equipment';
+  const sec = s => /^Jewel/.test(s) ? 'Jewels' : /Swap$/.test(s) ? (v.game === 'poe2' ? 'Weapon set 2' : 'Weapon swap') : /^(Flask|Charm)/.test(s) ? 'Flasks' : 'Equipment';
   let last = null;
   const narrow = window.matchMedia && matchMedia('(max-width: 860px)').matches;
   const cur = bySlot.get(S.selSlot);
@@ -1442,8 +1868,11 @@ RENDER.items = p => {
   for (const s of slots) {
     const g = sec(s); if (g !== last) { list.append(h('div', { class: 'slot-hd', text: g })); last = g; }
     const it = bySlot.get(s);
-    const btn = h('button', { class: 'slot', role: 'option', 'aria-selected': String(s === S.selSlot), onclick: () => { S.selSlot = s; renderPanel('items'); } },
+    const wsn = it && it.weapon_set ? it.weapon_set : null;
+    const inact = it && it.active === false;
+    const btn = h('button', { class: 'slot' + (inact ? ' inact' : ''), role: 'option', 'aria-selected': String(s === S.selSlot), title: inact ? 'Weapon set ' + wsn + ' is not active' : null, onclick: () => { S.selSlot = s; renderPanel('items'); } },
       h('span', { class: 'sl', text: slotLabel(s), title: s }),
+      wsn && (wsInfo.passives || hasSwap) ? h('span', { class: 'tag wt ws' + wsn, text: 'Set ' + wsn + (it.active ? '' : ' · off') }) : null,
       it ? h('span', { class: 'si rar-' + String(it.rarity || 'NORMAL').toUpperCase(), text: it.name || it.base || '?', title: it.name || '' }) : h('span', { class: 'si empty-s', text: 'Empty' }),
       it && unsupSlots.has(s) ? h('span', { class: 'wf', text: '⚑', title: 'Has lines PoB does not support' }) : null);
     list.append(btn);
@@ -1458,17 +1887,75 @@ RENDER.items = p => {
   const sel = h('select', { 'aria-label': 'Target slot', class: 'free' });
   sel.append(h('option', { value: '', text: 'Auto slot' }));
   for (const s of slots) sel.append(h('option', { value: s, text: slotLabel(s), selected: s === S.selSlot }));
-  right.append(h('div', { class: 'paste' }, h('h3', { class: 'sub', text: 'Equip an item' }), ta,
-    h('div', { class: 'row', style: 'margin-top:6px' }, h('label', { class: 'muted', text: 'Slot' }), sel, h('span', { class: 'grow' }),
+  const equip = async (t, slot) => {
+    const args = { text: t }; if (slot) args.slot = slot;
+    const first = t.split(/\n/).filter(l => l && !/^(Item Class|Rarity):/i.test(l)).slice(0, 2).join(', ');
+    const r = await edit('add_item', args, 'Equip item "' + first + '"' + (slot ? ' in ' + slot : '') + ':\n' + t, 'equip:' + (slot || first));
+    if (r || !LIVE) { clearDraft('item'); S.whatif = null; S.whatifState = 'idle'; if (!LIVE) renderPanel('items'); }
+    return r;
+  };
+  const wiBtn = h('button', { class: 'btn', text: 'What-if', disabled: !LIVE || S.whatifState === 'loading',
+    title: LIVE ? 'Show what this item would change without equipping it (PoB\'s calculator; read-only)' : 'What-if needs the live engine (poe-agent ui); a static report cannot recalculate',
+    onclick: async () => {
+      const t = ta.value.trim(); if (!t) { toast('Paste the item text first', 'err'); return; }
+      const body = { kind: 'item', text: t }; if (sel.value) body.slot = sel.value;
+      const at = rev();
+      S.whatifState = 'loading'; S.whatifSince = Date.now(); S.whatifErr = null; renderPanel('items');
+      busy(1);
+      try { S.whatif = Object.assign(await api('/api/whatif', body), { _text: t }); S.whatifRev = at; S.whatifState = 'done'; }
+      catch (e) { S.whatifState = 'error'; S.whatifErr = e.message; }
+      finally { busy(-1); }
+      S.dirty.add('items'); if (S.tab === 'items') renderPanel('items');
+    } });
+  const paste = h('div', { class: 'paste' }, h('h3', { class: 'sub', text: 'Equip an item' }), ta,
+    h('div', { class: 'row', style: 'margin-top:6px' }, h('label', { class: 'muted', text: 'Slot' }), sel, h('span', { class: 'grow' }), wiBtn,
       h('button', { class: 'btn primary', text: LIVE ? 'Equip' : 'Request equip', onclick: async () => {
         const t = ta.value.trim(); if (!t) { toast('Paste the item text first', 'err'); return; }
-        const args = { text: t }; if (sel.value) args.slot = sel.value;
-        const first = t.split(/\n/).filter(l => l && !/^(Item Class|Rarity):/i.test(l)).slice(0, 2).join(', ');
-        const r = await edit('add_item', args, 'Equip item "' + first + '"' + (sel.value ? ' in ' + sel.value : '') + ':\n' + t, 'equip:' + (sel.value || first));
-        if (r || !LIVE) clearDraft('item');
-      } }))));
+        await equip(t, sel.value);
+      } })));
+  if (!LIVE) paste.append(h('div', { class: 'muted', style: 'font-size:12px;margin-top:4px', text: 'What-if (the item\'s effect without equipping it) needs the live engine: open the build with poe-agent ui.' }));
+  const wb = whatifBox(equip); if (wb) paste.append(wb);
+  right.append(paste);
   p.append(h('div', { class: 'items' }, list, right));
 };
+
+// Key stats first (sidebar order), then the rest.
+function deltaRows(delta) {
+  const keys = Object.keys(delta || {});
+  const order = Object.keys(STAT_DEF);
+  keys.sort((a, b) => { const i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j) || a.localeCompare(b); });
+  return keys.map(k => ({ k, d: delta[k] })).filter(r => r.d && (isNum(r.d.before) || isNum(r.d.after)));
+}
+function deltaTable(delta, limit) {
+  const rows = deltaRows(delta);
+  if (!rows.length) return emptyBox('No change to any stat PoB reports.');
+  const mk = list => { const t = h('table', { class: 'tbl' }, h('tr', null, h('th', { text: 'Stat' }), h('th', { class: 'r', text: 'Now' }), h('th', { class: 'r', text: 'With it' }), h('th', { class: 'r', text: 'Δ' })));
+    for (const { k, d } of list) { const di = deltaInfo(k, d.before, d.after);
+      t.append(h('tr', null, h('td', { text: statLabel(k) }), h('td', { class: 'r', text: fmtStat(k, d.before, {}) }), h('td', { class: 'r', text: fmtStat(k, d.after, {}) }), h('td', { class: 'r' }, di ? h('span', { class: 'd ' + di.cls, text: di.txt }) : ''))); }
+    return h('div', { style: 'overflow-x:auto' }, t); };
+  const key = rows.filter(r => STAT_DEF[r.k]), rest = rows.filter(r => !STAT_DEF[r.k]);
+  const box = h('div', null, mk(key.length ? key.slice(0, limit || 40) : rest.slice(0, 12)));
+  if (key.length && rest.length) box.append(h('details', { class: 'more' }, h('summary', { text: 'Other stats (' + rest.length + ')' }), mk(rest)));
+  return box;
+}
+function whatifBox(equip) {
+  if (S.whatifState === 'loading') return h('div', { class: 'wi' }, progress(S.whatifSince, 'PoB is calculating the item… '));
+  if (S.whatifState === 'error') return h('div', { class: 'wi', style: 'color:var(--bad)', text: 'What-if failed: ' + S.whatifErr });
+  const r = S.whatif; if (!r) return null;
+  const box = h('div', { class: 'wi' });
+  box.append(h('div', { class: 'wh' }, h('b', { text: 'What-if: ' + (r.item || 'item') }), h('span', { class: 'muted', text: 'in ' + (r.slot || '?') + (r.replaces ? ', replacing ' + r.replaces : ', slot is empty') }),
+    stale(S.whatifRev) ? staleTag('what-if', true) : null, h('span', { class: 'grow' }),
+    h('button', { class: 'btn primary sm', text: 'Equip in ' + (r.slot || 'slot'), onclick: () => equip(r._text, r.slot) }),
+    h('button', { class: 'btn sm', text: 'Dismiss', onclick: () => { S.whatif = null; S.whatifState = 'idle'; renderPanel('items'); } })));
+  const un = Array.isArray(r.unsupported_lines) ? r.unsupported_lines : [];
+  if (un.length) box.append(h('div', { style: 'color:var(--warn);font-size:12px;margin-bottom:4px', text: 'PoB ignores: ' + un.join(' · ') }));
+  const wsv = (S.view && S.view.weapon_sets) || {}, sws = /^Weapon [12] Swap$/.test(r.slot || '') ? 2 : /^Weapon [12]$/.test(r.slot || '') ? 1 : 0;
+  if (sws && wsv.active && sws !== wsv.active) box.append(h('div', { style: 'color:var(--warn);font-size:12px;margin-bottom:4px', text: r.slot + ' belongs to weapon set ' + sws + ', which is not active: its stats only count after you switch weapon sets.' }));
+  for (const n of Array.isArray(r.notes) ? r.notes : []) box.append(h('div', { class: 'muted', style: 'font-size:12px', text: String(n) }));
+  box.append(deltaTable(r.delta, 16));
+  box.append(h('div', { class: 'dim', style: 'font-size:11px;margin-top:4px', text: 'Read-only: computed with PoB\'s calculator; nothing was equipped.' }));
+  return box;
+}
 
 /* ---------- config ---------- */
 function optValue(o) { return o.value !== undefined ? o.value : o.default; }
@@ -1515,7 +2002,7 @@ RENDER.config = p => {
   const search = h('input', { type: 'search', class: 'free', placeholder: 'Search options…', value: S.cfgQ, 'aria-label': 'Search config options', oninput: e => { S.cfgQ = e.target.value; filter(); } });
   const chg = h('input', { type: 'checkbox', class: 'free', checked: S.cfgChanged, onchange: e => { S.cfgChanged = e.target.checked; filter(); } });
   p.append(staticNote() || '');
-  p.append(h('div', { class: 'cfg-bar' }, search, h('label', { class: 'chk' }, chg, 'Changed only'), cnt));
+  p.append(h('div', { class: 'cfg-bar' }, setSwitcher('config_set'), search, h('label', { class: 'chk' }, chg, 'Changed only'), cnt));
   if (!full) p.append(h('div', { class: 'muted', style: 'margin-bottom:8px', text: 'Only the options set in this build are available (the full option list was not included).' }));
   if (!opts.length) { p.append(emptyBox('No configuration options set.')); return; }
   const secs = [], byName = new Map(); let setN = 0;
@@ -1543,11 +2030,63 @@ RENDER.config = p => {
 const SEV_ORDER = { high: 0, medium: 1, low: 2, info: 3 };
 async function loadAudit() {
   if (!LIVE) return;
-  S.auditState = 'loading'; S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality');
-  try { S.audit = await api('/api/audit'); S.auditState = 'done'; }
+  const at = rev();
+  S.auditState = 'loading'; S.auditSince = Date.now(); S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality');
+  try { S.audit = await api('/api/audit'); S.auditRev = at; S.auditState = 'done'; }
   catch (e) { S.auditState = 'error'; S.auditErr = e.message; }
   S.dirty.add('reality'); S.dirty.add('items');
   if (S.tab === 'reality' || S.tab === 'items') renderPanel(S.tab);
+}
+// validate (fast) and underbuilt (fast) together; audit (slow) carries underbuilt too
+async function loadValidate() {
+  if (!LIVE) return;
+  const at = rev();
+  S.validateState = 'loading'; S.validateSince = Date.now(); S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality');
+  try {
+    const [va, ub] = await Promise.all([api('/api/validate'), api('/api/underbuilt').catch(() => null)]);
+    S.validate = va; S.underbuilt = ub; S.validateRev = at; S.validateState = 'done';
+  } catch (e) { S.validateState = 'error'; S.validateErr = e.message; }
+  S.dirty.add('reality'); if (S.tab === 'reality') renderPanel('reality');
+}
+const SEV_LABEL = { pob: 'PoB' };
+function renderChecks(p) {
+  const hd = h('h2', { class: 'sec', style: 'margin-top:18px' }, 'Build checks');
+  const r = h('span', { class: 'r' });
+  if (S.validate && stale(S.validateRev)) r.append(staleTag('check', LIVE));
+  if (LIVE) r.append(h('button', { class: 'btn sm', text: S.validate ? 'Re-check' : 'Check', disabled: S.validateState === 'loading', onclick: loadValidate }));
+  hd.append(r); p.append(hd);
+  if (S.validateState === 'loading' && !S.validate) { p.append(emptyBox(progress(S.validateSince, 'Checking resists, attributes, reservation, mana and triggers… '))); return; }
+  if (S.validateState === 'error') p.append(emptyBox('Check failed: ' + (S.validateErr || 'unknown error')));
+  const va = S.validate;
+  if (va && typeof va === 'object') {
+    const issues = (Array.isArray(va.issues) ? va.issues : []).filter(Boolean).slice().sort((a, b) => (SEV_ORDER[a.severity] ?? 3.5) - (SEV_ORDER[b.severity] ?? 3.5));
+    if (issues.length) {
+      const fl = h('div', { class: 'flist', 'data-check': 'validate' });
+      for (const x of issues) {
+        const sev = SEV_ORDER[x.severity] != null ? x.severity : 'info';
+        fl.append(h('div', { class: 'find' }, h('span', { class: 'sev ' + sev, text: SEV_LABEL[x.severity] || sev, title: x.severity === 'pob' ? 'Reported by Path of Building itself' : '' }), h('div', { class: 'ft', style: 'font-weight:400', text: String(x.message || '') })));
+      }
+      p.append(fl);
+    } else p.append(emptyBox('No issues found by the validity check.'));
+  } else if (!LIVE) p.append(emptyBox('No validity check in this report.'));
+  const ub = S.underbuilt || (S.audit && S.audit.underbuilt);
+  if (ub && typeof ub === 'object' && !ub.error) {
+    p.append(h('h3', { class: 'sub', text: 'Under-built gear' }));
+    const flags = Array.isArray(ub.flags) ? ub.flags : [];
+    if (flags.length) p.append(h('div', { class: 'warns', style: 'margin:0 0 6px', 'data-check': 'underbuilt' }, flags.map(f => h('div', { text: '⚠ ' + f }))));
+    const g = h('div', { class: 'ub' });
+    const row = (k, val, bad) => g.append(h('span', { text: k }), h('span', { text: val, style: bad ? 'color:var(--warn)' : '' }));
+    const es = Array.isArray(ub.empty_slots) ? ub.empty_slots : [];
+    row('Empty gear slots', es.length ? es.join(', ') : 'none', es.length);
+    if (isNum(ub.jewel_sockets_allocated)) row('Jewel sockets', (ub.jewel_sockets_allocated - (ub.empty_jewel_sockets || 0)) + ' of ' + ub.jewel_sockets_allocated + ' allocated sockets filled', ub.empty_jewel_sockets > 0);
+    if (isNum(ub.flask_slots) && ub.flask_slots) row('Flasks', ub.flasks + ' / ' + ub.flask_slots, !ub.flasks);
+    if ('anoint' in ub) row('Anoint', ub.anoint ? String(ub.anoint) : 'none', ub.anoint === false);
+    const w = ub.weapon;
+    if (w && typeof w === 'object') row('Weapon 1', (w.name || w.base || '') + ': ' + fmtBig(w.total_dps) + ' DPS (phys ' + fmtBig(w.physical_dps) + ', ele ' + fmtBig(w.elemental_dps) + (w.chaos_dps ? ', chaos ' + fmtBig(w.chaos_dps) : '') + ')' + (isNum(w.aps) ? ', ' + w.aps.toFixed(2) + ' APS' : '') + (isNum(w.crit) ? ', ' + w.crit.toFixed(2) + '% crit' : ''));
+    else if (ub.main_skill_is_attack) row('Weapon 1', 'none (attack main skill)', true);
+    if (ub.main_skill) row('Main skill', String(ub.main_skill) + (ub.main_skill_is_attack ? ' (attack)' : ''));
+    p.append(g);
+  }
 }
 function bar(cls, pct, maxAbs, txt) {
   const w = maxAbs > 0 ? Math.min(100, Math.abs(pct) / maxAbs * 100) : 0;
@@ -1656,10 +2195,14 @@ function renderAudit(p, a) {
 RENDER.reality = p => {
   clear(p);
   renderFindings(p, S.findings);
+  renderChecks(p);
   const hd = h('h2', { class: 'sec', style: 'margin-top:18px' }, 'PoB audit');
-  if (LIVE) hd.append(h('span', { class: 'r' }, h('button', { class: 'btn sm', text: S.audit ? 'Re-run audit' : 'Run audit', disabled: S.auditState === 'loading', onclick: loadAudit })));
+  const hr = h('span', { class: 'r' });
+  if (S.audit && S.auditState !== 'loading' && stale(S.auditRev)) hr.append(staleTag('audit', LIVE));
+  if (LIVE) hr.append(h('button', { class: 'btn sm', text: S.audit ? 'Re-run audit' : 'Run audit', disabled: S.auditState === 'loading', onclick: loadAudit }));
+  hd.append(hr);
   p.append(hd);
-  if (S.auditState === 'loading') p.append(emptyBox(h('span', { class: 'spin', style: 'visibility:visible;display:inline-block;vertical-align:-2px;margin-right:8px' }), 'Running the audit (toggles each config assumption in PoB; a few seconds)…'));
+  if (S.auditState === 'loading') p.append(emptyBox(progress(S.auditSince || Date.now(), 'Running the audit (toggles each config assumption in PoB)… ')));
   else if (S.auditState === 'error') p.append(emptyBox('Audit failed: ' + (S.auditErr || 'unknown error')));
   else if (!S.audit) p.append(emptyBox(LIVE ? 'Run the audit to see how much each config assumption is worth.' : 'No audit in this report. Create it with ', LIVE ? null : cmdCode('poe-agent pob report'), LIVE ? null : ' after the agent runs the audit.'));
   else renderAudit(p, S.audit);
@@ -1779,7 +2322,7 @@ async function switchSession(name) {
   if (!name || name === S.session) return;
   S.session = name;
   try { const u = new URL(location.href); u.searchParams.set('session', name); history.replaceState(null, '', u); } catch (e) { }
-  Object.assign(S, { view: null, tree: null, config: null, audit: null, auditState: 'idle', findings: null, changes: [], seq: 0, viewSeq: 0, code: null, xml: null, delta: {}, selSlot: null });
+  Object.assign(S, SESSION_FIELDS());
   await bootLive();
 }
 function bootRaw() {
@@ -1801,6 +2344,8 @@ function boot() {
   if (MODE === 'static') {
     S.view = BOOT.view || null; S.tree = BOOT.tree || null; S.config = Array.isArray(BOOT.config) ? BOOT.config : null;
     S.audit = BOOT.audit || null; S.auditState = S.audit ? 'done' : 'none'; S.findings = BOOT.findings || null;
+    S.validate = BOOT.validate || null; S.validateState = S.validate ? 'done' : 'none'; S.power = BOOT.power || null; S.powerState = S.power ? 'done' : 'idle';
+    const r0 = S.view ? S.view.build_rev : null; S.auditRev = S.validateRev = S.powerRev = r0;
     S.changes = Array.isArray(BOOT.changes) ? BOOT.changes : []; S.code = BOOT.code || '';
     syncConfigFromView(); Tree.setData(S.tree); markAll(); renderAll();
     if (!S.view) banner('This report contains no build data.');

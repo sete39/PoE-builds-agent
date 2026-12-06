@@ -12,13 +12,15 @@
 //! method, 411/413 body problems.
 
 use anyhow::{Result, anyhow, bail};
+use clap::ValueEnum;
 use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::io::{BufRead, Read, Write};
 use std::net::TcpStream;
 
 use crate::changelog::UI_COMMANDS;
-use crate::daemon::{Daemon, is_internal, token_eq, valid_session};
+use crate::cmd_whatif::{self, Kind, Metric, Sort};
+use crate::daemon::{Daemon, State, is_internal, token_eq, valid_session};
 
 /// The front end, embedded at build time.
 pub const APP_HTML: &str = include_str!("../ui/app.html");
@@ -279,10 +281,13 @@ fn route(req: &Request, d: &Daemon) -> Result<Reply, Routed> {
     let wrong_method = |want: &str| http(405, &format!("use {want}"));
 
     match endpoint {
-        "sessions" | "view" | "tree" | "config" | "audit" | "validate" | "export" | "changes" | "findings" if !get => {
+        "sessions" | "view" | "tree" | "config" | "audit" | "validate" | "export" | "changes" | "findings" | "power"
+        | "mastery" | "underbuilt"
+            if !get =>
+        {
             Err(wrong_method("GET"))
         }
-        "cmd" | "undo" | "note" | "load" if !post => Err(wrong_method("POST")),
+        "cmd" | "undo" | "note" | "load" | "whatif" if !post => Err(wrong_method("POST")),
         "sessions" => {
             let st = d.state();
             let mut list: Vec<Value> = st
@@ -312,6 +317,26 @@ fn route(req: &Request, d: &Daemon) -> Result<Reply, Routed> {
             Ok(Reply::Json(d.state().changes(s, since)))
         }
         "findings" => Ok(Reply::Json(d.state().findings(s))),
+        // Read-only analysis (never logged, never in UI_COMMANDS; see `guarded`).
+        "power" => {
+            let p = power_params(&req.query)?;
+            let started = std::time::Instant::now();
+            let mut st = d.state();
+            let raw = guarded(&mut st, s, "whatif_power", json!({ "kind": p.kind_name, "max_cost": p.max_cost }))?;
+            drop(st);
+            Ok(Reply::Json(power_result(&raw, &p, started.elapsed().as_secs_f64())))
+        }
+        "whatif" => {
+            let (cmd, args) = whatif_call(&body_json(req)?)?;
+            let mut res = guarded(&mut d.state(), s, cmd, args)?;
+            res["delta"] = cmd_whatif::stat_delta(&res["before"], &res["after"]);
+            Ok(Reply::Json(res))
+        }
+        "mastery" => {
+            let node = req.query.get("node").filter(|n| !n.is_empty()).ok_or_else(|| anyhow!("node required (mastery id or name)"))?;
+            Ok(Reply::Json(d.state().call(s, None, "mastery_options", json!({ "node": node }))?))
+        }
+        "underbuilt" => Ok(Reply::Json(d.state().call(s, None, "underbuilt", json!({}))?)),
         "cmd" => {
             let body = body_json(req)?;
             let cmd = body["cmd"].as_str().ok_or_else(|| anyhow!("cmd required"))?;
@@ -355,10 +380,182 @@ fn route(req: &Request, d: &Daemon) -> Result<Reply, Routed> {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Read-only analysis: node power and what-if (the bridge side is ext/whatif.lua)
+// ---------------------------------------------------------------------------
+
+/// Run a read-only bridge command under one lock and prove it left the build as found: the same
+/// saved XML and full stat output before and after, and every `restored` proof from the bridge
+/// true (the daemon-side twin of `cmd_whatif::guarded`, which is a CLI client).
+fn guarded(st: &mut State, s: &str, cmd: &str, args: Value) -> Result<Value> {
+    let snapshot = |st: &mut State| -> Result<(Value, Value)> {
+        let xml = st.call(s, None, "save_xml", json!({}))?["xml"].clone();
+        Ok((xml, st.call(s, None, "stats", json!({ "all": true }))?))
+    };
+    let before = snapshot(st)?;
+    let mut res = st.call(s, None, cmd, args).map_err(|e| anyhow!(cmd_whatif::clean_error(&format!("{e:#}"))))?;
+    let unchanged = before == snapshot(st)?;
+    let proofs_ok = res["restored"].as_object().is_none_or(|o| o.values().all(|v| v == &json!(true)));
+    if !unchanged || !proofs_ok {
+        bail!("internal error: {cmd} did not leave the build as found (restored: {}); please report this", res["restored"]);
+    }
+    if let Value::Object(o) = &mut res {
+        o.retain(|k, _| !k.starts_with('_'));
+    }
+    res["build_unchanged"] = json!(true);
+    Ok(res)
+}
+
+pub struct PowerParams {
+    metric: Metric,
+    kind_name: String,
+    sort: Sort,
+    top: usize,
+    max_cost: Option<u32>,
+}
+
+fn enum_arg<T: ValueEnum>(q: &HashMap<String, String>, key: &str, default: &str) -> Result<T> {
+    let v = q.get(key).map(String::as_str).filter(|v| !v.is_empty()).unwrap_or(default);
+    T::from_str(v, true).map_err(|_| {
+        let ok: Vec<String> = T::value_variants().iter().filter_map(|x| x.to_possible_value()).map(|p| p.get_name().to_string()).collect();
+        anyhow!("{key} must be one of: {}", ok.join(", "))
+    })
+}
+
+/// `GET /api/power` query → parameters, with the CLI's defaults (`pob power`).
+pub fn power_params(q: &HashMap<String, String>) -> Result<PowerParams> {
+    let metric = enum_arg::<Metric>(q, "metric", "both")?;
+    let kind = enum_arg::<Kind>(q, "kind", "major")?;
+    let sort = enum_arg::<Sort>(q, "sort", "per-point")?;
+    let num = |k: &str| -> Result<Option<u64>> {
+        q.get(k).filter(|v| !v.is_empty()).map(|v| v.parse::<u64>().map_err(|_| anyhow!("{k} must be a non-negative integer"))).transpose()
+    };
+    let top = num("top")?.unwrap_or(15).clamp(1, 200) as usize;
+    let max_cost = num("max_cost")?.map(|c| c.clamp(1, 200) as u32).or(if kind == Kind::All { Some(6) } else { None });
+    let kind_name = kind.to_possible_value().map(|v| v.get_name().to_string()).unwrap_or_default();
+    Ok(PowerParams { metric, kind_name, sort, top, max_cost })
+}
+
+/// Rank the bridge's candidates the way `pob power` does (same output shape, without `verify`).
+pub fn power_result(raw: &Value, p: &PowerParams, seconds: f64) -> Value {
+    let full = raw["dps_stat"].as_str() == Some("FullDPS");
+    let mut ranked = cmd_whatif::rank(&raw["base"], raw["candidates"].as_array().map(Vec::as_slice).unwrap_or(&[]), p.metric, p.sort, full, p.top);
+    for r in &mut ranked {
+        if let Value::Object(o) = r {
+            o.remove("after");
+        }
+    }
+    json!({
+        "metric": format!("{:?}", p.metric).to_lowercase(),
+        "score": match p.metric {
+            Metric::Dps => "DPS gain in %",
+            Metric::Ehp => "TotalEHP gain in %",
+            Metric::Both => "DPS gain % + TotalEHP gain %",
+        },
+        "dps_stat": raw["dps_stat"], "sort": format!("{:?}", p.sort), "kind": p.kind_name, "max_cost": p.max_cost,
+        "base": raw["base"], "results": ranked, "evaluated": raw["evaluated"], "skipped": raw["skipped"],
+        "calc_seconds": raw["seconds"], "method": raw["method"], "build_unchanged": raw["build_unchanged"], "seconds": seconds,
+    })
+}
+
+/// `POST /api/whatif` body → (bridge command, args). `kind` picks from a fixed table, so no
+/// caller-supplied command name ever reaches the bridge.
+pub fn whatif_call(body: &Value) -> Result<(&'static str, Value)> {
+    let opt_num = |k: &str| -> Result<Value> {
+        match &body[k] {
+            Value::Null => Ok(Value::Null),
+            v if v.as_f64().is_some_and(|n| n >= 0.0) => Ok(v.clone()),
+            _ => bail!("{k} must be a non-negative number"),
+        }
+    };
+    let nodes = || -> Result<Value> {
+        let list = body["nodes"].as_array().filter(|a| !a.is_empty()).ok_or_else(|| anyhow!("nodes required (ids or exact names)"))?;
+        let refs: Result<Vec<String>> = list
+            .iter()
+            .map(|n| match n {
+                Value::String(s) if !s.is_empty() => Ok(s.clone()),
+                Value::Number(x) => Ok(x.to_string()),
+                _ => bail!("nodes must be ids or names"),
+            })
+            .collect();
+        Ok(json!({ "nodes": refs? }))
+    };
+    match body["kind"].as_str().unwrap_or("") {
+        "item" => {
+            let text = body["text"].as_str().filter(|t| !t.trim().is_empty()).ok_or_else(|| anyhow!("text required (item text as copied in game)"))?;
+            let slot = body["slot"].as_str().filter(|s| !s.is_empty());
+            Ok(("whatif_item", json!({ "text": text, "slot": slot })))
+        }
+        "alloc" => Ok(("whatif_alloc", nodes()?)),
+        "dealloc" => Ok(("whatif_dealloc", nodes()?)),
+        "gem" => {
+            let (g, n) = (opt_num("group_index")?, opt_num("gem_index")?);
+            if g.is_null() || n.is_null() {
+                bail!("group_index and gem_index required");
+            }
+            let name = match &body["name"] {
+                Value::Null => Value::Null,
+                Value::String(s) if !s.trim().is_empty() => json!(s.trim()),
+                _ => bail!("name must be a gem name"),
+            };
+            let enabled = match &body["enabled"] {
+                Value::Null => Value::Null,
+                Value::Bool(b) => json!(b),
+                _ => bail!("enabled must be true or false"),
+            };
+            Ok(("whatif_gem", json!({ "group_index": g, "gem_index": n, "level": opt_num("level")?, "quality": opt_num("quality")?,
+                "enabled": enabled, "name": name })))
+        }
+        "config" => {
+            let values = body["values"].as_object().filter(|o| !o.is_empty()).ok_or_else(|| anyhow!("values required ({{ var: value or null }})"))?;
+            let mut set = serde_json::Map::new();
+            let mut reset = Vec::new();
+            for (k, v) in values {
+                if v.is_null() { reset.push(json!(k)) } else { set.insert(k.clone(), v.clone()); }
+            }
+            Ok(("whatif_config", json!({ "values": set, "reset": reset })))
+        }
+        other => bail!("kind must be item, alloc, dealloc, gem or config (got '{other}')"),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::io::Cursor;
+
+    #[test]
+    fn whatif_bodies() {
+        let (c, a) = whatif_call(&json!({ "kind": "item", "text": "Rarity: RARE\nX\nGold Ring", "slot": "" })).unwrap();
+        assert_eq!((c, a["slot"].clone()), ("whatif_item", Value::Null));
+        let (c, a) = whatif_call(&json!({ "kind": "alloc", "nodes": [65898, "Repeater"] })).unwrap();
+        assert_eq!((c, a), ("whatif_alloc", json!({ "nodes": ["65898", "Repeater"] })));
+        assert_eq!(whatif_call(&json!({ "kind": "dealloc", "nodes": [1] })).unwrap().0, "whatif_dealloc");
+        let (c, a) = whatif_call(&json!({ "kind": "gem", "group_index": 1, "gem_index": 2, "name": " Fireball " })).unwrap();
+        assert_eq!((c, a["name"].clone(), a["level"].clone()), ("whatif_gem", json!("Fireball"), Value::Null));
+        let (c, a) = whatif_call(&json!({ "kind": "config", "values": { "a": true, "b": null } })).unwrap();
+        assert_eq!((c, a), ("whatif_config", json!({ "values": { "a": true }, "reset": ["b"] })));
+        for bad in [json!({}), json!({ "kind": "lua", "code": "os.exit()" }), json!({ "kind": "item" }), json!({ "kind": "alloc", "nodes": [] }),
+            json!({ "kind": "gem", "group_index": 1 }), json!({ "kind": "gem", "group_index": 1, "gem_index": -1 }), json!({ "kind": "config", "values": {} })] {
+            assert!(whatif_call(&bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn power_query() {
+        let q = |s: &str| parse_query(s);
+        let p = power_params(&q("")).unwrap();
+        assert_eq!((p.metric, p.kind_name.as_str(), p.sort, p.top, p.max_cost), (Metric::Both, "major", Sort::PerPoint, 15, None));
+        let p = power_params(&q("metric=dps&kind=all&top=500&sort=total")).unwrap();
+        assert_eq!((p.metric, p.kind_name.as_str(), p.sort, p.top, p.max_cost), (Metric::Dps, "all", Sort::Total, 200, Some(6)));
+        assert_eq!(power_params(&q("kind=notable&max_cost=3")).unwrap().max_cost, Some(3));
+        assert!(power_params(&q("metric=life")).is_err() && power_params(&q("top=-1")).is_err());
+        let raw = json!({ "dps_stat": "CombinedDPS", "base": { "CombinedDPS": 100.0, "TotalEHP": 10.0 },
+            "candidates": [{ "id": 1, "cost": 1, "after": { "CombinedDPS": 110.0, "TotalEHP": 10.0 } }] });
+        let r = power_result(&raw, &power_params(&q("metric=dps")).unwrap(), 1.0);
+        assert_eq!(r["results"][0]["gain"], json!(10.0));
+        assert!(r["results"][0].get("after").is_none());
+    }
 
     fn parse(raw: &str) -> Result<Request, HttpError> {
         let mut r = Cursor::new(raw.as_bytes().to_vec());
