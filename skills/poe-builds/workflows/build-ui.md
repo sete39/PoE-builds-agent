@@ -34,6 +34,10 @@ someone who asked a quick question.
    refreshes on its own.
 5. Re-post findings when your verdict changes.
 
+Newer versions of the page may add panels for node power and what-if (trying an item, node or
+gem without applying it). If the person uses them, their results come from the same engine
+commands you use (`pob power`, `pob what-if`); check `pob changes` to see what they applied.
+
 ## Report (static page)
 
 `pob report` writes one self-contained HTML file with the whole build, your findings, the audit

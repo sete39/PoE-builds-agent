@@ -47,10 +47,11 @@ Knowledge (read what the task needs, not everything):
 
 - Shared principles (`knowledge/principles/`): `build-evaluation.md` (**always for reviews**),
   `defence-layers.md`, `damage-scaling.md`, `playability-qol.md`, `budget-progression.md`,
-  `ladder-data.md` (reading poe.ninja/ladders), `data-access.md`, `source-reliability.md`
+  `ladder-data.md` (reading poe.ninja/ladders), `data-access.md`, `source-reliability.md`,
+  `item-text.md` (item text the engine parses)
 - Per game (`knowledge/poe1/`, `knowledge/poe2/`): `pob-pitfalls.md` (**always for
-  reviews**), `mechanics.md`, `benchmarks.md`, `archetypes.md`, `current.md` (patch notes,
-  league, meta, prices; the most volatile)
+  reviews**), `benchmarks.md` and `gear.md` (**always when creating**), `mechanics.md`,
+  `archetypes.md`, `current.md` (patch notes, league, meta, prices; the most volatile)
 - User-local learned notes: `poe-agent notes show --game <g>` (research saved in earlier
   sessions; tier 3–4 entries are unverified)
 
@@ -65,7 +66,11 @@ poe-agent summary <code|url|file>            # offline: class, skills, items, co
 poe-agent pob load <code|url|file> [-s name] # load into a session (game auto-detected)
 poe-agent pob info | stats [--fields A,B] [--all]
 poe-agent pob audit                          # reality check: per-assumption DPS/EHP effect, flasks, boss presets
-poe-agent pob validate                       # resists, attributes, reservation, mana, PoB warnings, unparsed mods
+poe-agent pob validate                       # resists, attributes, reservation, mana sustain, broken triggers, PoB warnings
+poe-agent pob underbuilt                     # empty slots/jewel sockets, no flasks/anoint, weapon DPS (also in audit)
+poe-agent pob power [--metric dps|ehp|both --kind all --max-cost K]   # rank unallocated nodes by gain per point
+poe-agent pob what-if item <file> --slot S | alloc <node> | gem --group G --gem N --name X | config k=v   # delta, build unchanged
+poe-agent pob trade-query --slot S [--max-price N]   # PoB-weighted trade search URL (built locally)
 poe-agent pob config [key=value ...]         # list non-default config / set (e.g. enemyIsBoss=Pinnacle)
 poe-agent pob new --game poe1|poe2 --class X [--ascendancy Y]
 poe-agent pob find-nodes "<name or stat>" | alloc <id|name>... | dealloc ...
@@ -74,7 +79,7 @@ poe-agent pob clusters                       # nodes of socketed cluster jewels 
 poe-agent pob specs | item-sets | skill-sets | config-sets       # list; edit with spec|item-set|... use|new|rename|delete
 poe-agent pob weapon-set [1|2] | alloc <node> --weapon-set 2 | group-slot <group> "Weapon 1 Swap"   # PoE2 weapon sets
 poe-agent pob add-skill <file|->  [--main]   # lines like "Lightning Arrow 20/20 1"
-poe-agent pob add-item <file|-> [--slot "Body Armour"]   # in-game item text
+poe-agent pob add-item <file|-> [--slot "Body Armour"]   # item text: knowledge/principles/item-text.md
 poe-agent pob main-skill <group> | level <n> | class --ascendancy X | unequip <slot>
 poe-agent pob data "<query>" --kind gem|unique|base [--game g] [--full]
 poe-agent pob gem "<gem>" [--level L --quality Q --levels 1,20,21] [--game g]   # stats/costs/quality from PoB
