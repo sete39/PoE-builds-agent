@@ -110,7 +110,8 @@ does no damage). Two builds with more than 9 gem groups triggered PoB's group-li
 43 maxroll PoE2 guides with planner data (0.5.4/0.5.5, all by maxroll's named authors), which
 the person extracted and gave us. The engine converted each planner profile to a PoB build
 (tree, attribute choices, weapon-set passives, gems, items) and measured it with PoB-PoE2
-0.23.1. **Read the numbers as floors, not as what the build does:**
+0.23.1. **Read the numbers as rough floors, not as what the build does** (where Spirit is
+over-reserved, the DPS may count a buff the character can't run alongside the others):
 
 - **Default config, no jewels.** The extract has no jewel items, so allocated jewel sockets are
   empty, and nodes reached only through a jewel (radius or another class's start) are
@@ -146,7 +147,7 @@ is, not how strong the build is.
 | B | [disciple of varashta minion](https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide) | helmbreaker | Disciple of Varashta | Ruzhan, the Blazing Sword | Late Fire and Sand | 77k | 1/10385 | 27k | 67/75/75 | 6/133 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 67%) |
 | B | [disciple of varashta plant](https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide) | goratha | Disciple of Varashta | Thrashing Vines | CI Late Game Swap | 127k | 1/8511 | 22k | 58/75/75 | 8/146 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 58%); Spirit over-reserved |
 | B | [falling thunder martial artist](https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide) | milkybk | Martial Artist | Falling Thunder | Endgame (CI) | 79k | 1/3828 | 20k | 61/61/61 | planner gear leaves resists uncapped (lowest 61%) |
-| B | [flameblast oil grenade gemling](https://maxroll.gg/poe2/build-guides/flameblast-oil-grenade-gemling-build-guide) | cptngarbage | Tactician | Flameblast | Min-Max | 73k | 1825/166 | 5k | -50/-50/-50 | planner gear leaves resists uncapped (lowest -50%); Spirit over-reserved |
+| B | [flameblast oil grenade gemling](https://maxroll.gg/poe2/build-guides/flameblast-oil-grenade-gemling-build-guide) | cptngarbage | Gemling Legionnaire | Flameblast | Min-Max | 73k | 1825/166 | 5k | -50/-50/-50 | planner gear leaves resists uncapped (lowest -50%); Spirit over-reserved |
 | B | [frostbolt cast on crit comet disciple of varashta](https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-disciple-of-varashta-build-guide) | zen_m | Disciple of Varashta | Comet | Min Maxed | 285k | 1/9155 | 22k | 75/75/38 | 8/152 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 38%); Spirit over-reserved; Comet at its own cast rate (PoB 0.23.1 applies no Cast on Critical rate) |
 | B | [frostbolt cast on crit comet oracle](https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-oracle) | zen_m | Oracle | Comet | Min Maxed | 600k | 1/4998 | 13k | 75/75/50 | planner gear leaves resists uncapped (lowest 50%); Spirit over-reserved; Comet at its own cast rate (PoB 0.23.1 applies no Cast on Critical rate) |
 | B | [gemling legionnaire twister](https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide) | goratha | Gemling Legionnaire | Twister | Minmax | 19k | 2129/591 | 16k | 80/80/61 | planner gear leaves resists uncapped (lowest 61%); Spirit over-reserved; PoB skill options at default raise DPS: twisterCold ×1.7, twisterFire ×1.7, twisterLightning ×1.7, whirlwindStages ×1.9 |

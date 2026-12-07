@@ -51,5 +51,22 @@ Output in `<work_dir>`: `specs/` (one compact spec per profile), `xml/` (PoB bui
   skill options left at default (`main_skill_options_at_default`).
 - Stats with no PoB description are reported as `dropped_stats`, and lines PoB doesn't
   support as `unsupported` per item.
-- Planner gear is a template: resistances and attributes are often short. That is the
-  planner, not the converter.
+- Planner gear is a template: resistances are often uncapped on the planned items (checked
+  against the raw stats: the items carry few resist mods, and every item loads). Attribute
+  shortfalls were partly the converter until unchosen attribute nodes were filled; 29 of 40
+  endgame profiles still miss one.
+
+## Grading and the knowledge tables
+
+`grade/` regenerates the planner tables in `reference-builds.md` and the 2026-12-07
+research README. Run from `<work_dir>` after `run.py`:
+
+```
+GUIDES_DIR=<guides_dir> python3 -I ../grade/table.py   # per-profile table.json
+python3 -I ../grade/top_audit.py                         # skill options of each endgame-most profile
+GUIDES_DIR=<guides_dir> python3 -I ../grade/grade.py     # grades.json
+python3 -I ../grade/gen_md.py                            # rewrites the tables in the repo
+```
+
+(adjust the paths to where `grade/` is.) `main_overrides.json` here is the set used on
+2026-12-07.
