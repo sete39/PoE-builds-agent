@@ -28,6 +28,12 @@ Output in `<work_dir>`: `specs/` (one compact spec per profile), `xml/` (PoB bui
 - Class and ascendancy from the ascendancy internal id (`tree.internalAscendNameMap`).
 - Passives: the last variant's history replayed (add/remove steps or a flat list), weapon-set
   passives (`set` 1/2), attribute choices (0/1/2 = Str/Dex/Int).
+- Attribute nodes the planner left unchosen (no entry, or an all-zero set, which is how some
+  planners store "unset") are filled greedily towards the largest attribute requirement gap,
+  5 per node; the rest go to the highest requirement (`attributes_assumed`,
+  `attribute_choices_ignored` in the report).
+- Level: raised when the tree has more points than the planner's level allows (from
+  `pob validate`; `level_raised_from` in the report).
 - Gems by metadata id (PoB's `gameId`), names as fallback.
 - Items: base name from RePoE; every stat block (implicit, explicit, rune, enchant, crafted,
   fractured, desecrated) turned into text with PoB's own `describeStats`; "Allocates <id>"

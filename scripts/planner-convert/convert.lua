@@ -19,9 +19,20 @@ for _, nv in ipairs(spec.nodes) do
 	if not tree.nodes[id] then warn("node not in tree: " .. id) end
 end
 spec2:ImportFromNodeList(nil, entry.classId, entry.ascendClassId, 0, hashList, weaponSets, {}, {})
-for idStr, choice in pairs(spec.attributes or {}) do
-	local id = tonumber(idStr)
-	if spec2.allocNodes[id] then spec2:SwitchAttributeNode(id, tonumber(choice) + 1) end
+-- Attribute choices: 0/1/2 = Str/Dex/Int. Some planners store 0 for every node (a Monk with
+-- all-Strength attributes, for example): treat an all-zero set as "not chosen".
+local attrCount, attrNonZero = 0, 0
+for _, choice in pairs(spec.attributes or {}) do
+	attrCount = attrCount + 1
+	if tonumber(choice) ~= 0 then attrNonZero = attrNonZero + 1 end
+end
+if attrCount > 3 and attrNonZero == 0 then
+	report.attribute_choices_ignored = "all " .. attrCount .. " choices were 0"
+else
+	for idStr, choice in pairs(spec.attributes or {}) do
+		local id = tonumber(idStr)
+		if spec2.allocNodes[id] then spec2:SwitchAttributeNode(id, tonumber(choice) + 1) end
+	end
 end
 spec2:BuildAllDependsAndPaths()
 build.characterLevel = spec.level or 90
@@ -128,6 +139,59 @@ for gi, gems in ipairs(spec.groups) do
 end
 build.buildFlag = true
 build.modFlag = true
+-- Attribute nodes the planner left without a choice: give them to the attribute short of its
+-- requirement (largest gap first, 5 per node as PoE2 attribute nodes give), the rest to the
+-- attribute with the highest requirement. Recorded in the report as an assumption.
+do
+	local open = {}
+	for id, node in pairs(spec2.allocNodes) do
+		local tn = tree.nodes[id]
+		if tn and tn.isAttribute and not spec2.hashOverrides[id] then open[#open + 1] = id end
+	end
+	table.sort(open)
+	if #open > 0 then
+		commands.set_config({ values = {} })
+		local o = build.calcsTab.mainOutput or {}
+		local attrs = { "Str", "Dex", "Int" }
+		local gap, req = {}, {}
+		for i, a in ipairs(attrs) do
+			req[i] = o["Req" .. a] or 0
+			gap[i] = math.max(0, req[i] - (o[a] or 0))
+		end
+		local chosen = { 0, 0, 0 }
+		for _, id in ipairs(open) do
+			local bi, bg = nil, 0
+			for i = 1, 3 do if gap[i] > bg then bi, bg = i, gap[i] end end
+			if not bi then
+				bi = 1
+				for i = 2, 3 do if req[i] > req[bi] then bi = i end end
+			end
+			spec2:SwitchAttributeNode(id, bi)
+			gap[bi] = math.max(0, gap[bi] - 5)
+			chosen[bi] = chosen[bi] + 1
+		end
+		spec2:BuildAllDependsAndPaths()
+		commands.set_config({ values = {} })
+		report.attributes_assumed = { nodes = #open, str = chosen[1], dex = chosen[2], int = chosen[3] }
+	end
+end
+-- Level: raise it until the allocated passive points fit the level's budget.
+do
+	for _ = 1, 10 do
+		local ok, v = pcall(commands.validate, {})
+		if not ok then break end
+		local used, lvl, budget
+		for _, i in ipairs(v.issues or {}) do
+			local u, l, b2 = tostring(i.message):match("^(%d+) passive points allocated; a level (%d+) character has (%d+)")
+			if u then used, lvl, budget = tonumber(u), tonumber(l), tonumber(b2) end
+		end
+		if not used or build.characterLevel >= 100 then break end
+		report.level_raised_from = report.level_raised_from or build.characterLevel
+		commands.set_level({ level = math.min(100, build.characterLevel + (used - budget)) })
+	end
+	report.level = build.characterLevel
+end
+
 -- choose the main skill: an override (active skill name), else the slug match, else the highest DPS
 local slug = spec.guide:lower()
 local best, bestDps, named = nil, -1, nil

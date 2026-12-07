@@ -115,9 +115,9 @@ audit` measures each setting on the actual build; this file says what's realisti
   the meta gem and shows 0 DPS. Pick the triggered skill with `pob main-skill <group>
   --active 2` (active skills count in gem order, supports skipped; the reply names the skill
   chosen). PoB-PoE2 0.23.1 then shows the spell **as if you cast it yourself** (a 0.5.5 Comet
-  Oracle: 0.72 uses/s, 0.84M average hit, 0.60M DPS). Its output had no `SkillTriggerRate`
-  and the skill was not flagged as triggered, so no trigger rate was applied (checked
-  2026-12-07). The real rate is set by crits per second and the energy each trigger needs:
+  Oracle: 0.72 uses/s, 0.84M average hit, 0.60M DPS). A copy of the group without the meta
+  gem gave the same 0.72 uses/s, so the rate is Comet's own cast rate, not a trigger rate
+  (checked 2026-12-07). The real rate is set by crits per second and the energy each trigger needs:
   work it out from `pob gem "Cast on Critical"` and the build's crit rate, and label it an
   estimate.
 - **Damage PoB doesn't put in a group.** Companion builds, Infernal Legion builds (damage from
