@@ -6,6 +6,7 @@ expires: 2026-12-11 (support gem rebalance, tree overhaul and ascendancy reworks
 sources:
   - Expert knowledge of PoE2 design patterns; mid-0.5 usage from https://timesaver.gg/blog/poe2-0-5-4-best-builds-tier-list (tier 4, low confidence)
   - PoB-PoE2 0.23.1 data (poison stack limit 1, Culmination II combo values, ascendancy names; checked 2026-12-05). Needs a full 1.0 pass.
+  - "How 0.5 guide builds are put together" (added 2026-12-07): 119 maxroll PoE2 guides (76 text guides read by extraction with quotes checked against the source, 43 planners converted and measured by the engine). Tier 3: the authors' designs and claims, not verified mechanics.
   - "Weapon-skill scaling" section (added 2026-12-06): Lightning Arrow per-level values from poe-agent pob gem --game poe2; advice is expert judgement.
 ---
 
@@ -37,3 +38,58 @@ lot for attacks**: PoB-PoE2 0.23.1 lists Lightning Arrow at 80% of base attack d
 1, 250% at 20 and 262% at 21 (about +5% for the 21st level). So "+# to Level of all
 Projectile/Melee Skills" on weapon, amulet, gloves and quiver ranks with weapon damage, not
 behind it. Check a skill with `pob gem "<skill>" --levels 1,20,21 --game poe2`.
+
+## How 0.5 guide builds are put together (maxroll, tier 3)
+
+From 119 maxroll PoE2 guides (2026-12-07): 76 text guides (21 for 0.5.5, 5 for 0.5.4, the
+rest 0.1-0.4 or undated) and 43 planners for 0.5.4/0.5.5. Patterns that repeat across
+authors, in our words. They are designs and claims, not verified numbers; 1.0 changes much of
+this (`current.md`).
+
+**Defence by family.** The same few packages recur:
+- *Casters (Stormweaver, Lich, Oracle, Blood Mage)*: energy shield, moving to Chaos
+  Inoculation once the ES pool is large (one minion guide gives "about 5-6k ES" for the
+  switch); Convalescence or similar for ES recovery; resists capped at 75%. Blood Mage replaces
+  this with life, Life Remnants and leech.
+- *Rangers and Monks (Deadeye, Pathfinder, Amazon, Acolyte of Chayula)*: evasion/ES hybrid
+  bases, Wind Dancer for evasion, Ghost Dance for ES recovery when hit, a high-ES helmet
+  (Subterfuge Mask), deflection from the tree. Two 0.5.5 guides say their deflection setup
+  was still untested, so check it in PoB rather than trust the guide.
+- *Warriors (Titan, Warbringer, Smith of Kitava)*: life from Strength, armour, and block
+  near 75% with a shield (two guides name The Surrender); Warbringer guides lean on block.
+- *Minions (Infernalist, Lich, Shaman, Spirit Walker, Acolyte)*: ES with a shield for block,
+  a Loyalty-supported minion for 10% less damage taken, Pain Offering for damage, curses
+  (Despair, Elemental Weakness) on bosses.
+
+**Damage engines that repeat:**
+- *Setup and payoff with Remnants or Infusions*: Sorceress builds make Cold or Lightning
+  Infusions (Frost Bomb, Snap, Spell Cascade, Living Bomb) that a main spell consumes for more
+  damage or extra projectiles.
+- *Cast on Critical Comet*: Frostbolt or Spark crits fill the meta gem's energy and Comet is
+  the boss damage. In PoB the group's first skill is the meta gem; pick Comet as the active
+  skill or the group shows 0 DPS.
+- *Detonations*: grenades or gas clouds detonated by Explosive Shot or Explosive Grenade
+  (Mercenary); Earthshatter spikes detonated by a warcry (Warrior); Ice Crystals detonated by a
+  projectile (Frostbolt, Glacial Bolt).
+- *Poison spread (Pathfinder, Acolyte)*: Poisonburst or Gas Arrow applies poison, Herald of
+  Plague or similar spreads and explodes it through packs; poison is scaled by the hit's
+  damage type, as several guides stress.
+- *Minion gas arrows on ignited enemies*: Volcano or Flame Wall ignites, the Skeletal
+  Snipers' command arrow explodes on ignited targets; later Spectres (Gelid Zealot, Powered
+  Zealot, wasps) or Wolf Pack carry the damage.
+- *Rage and Glory (Shaman, Warrior)*: build Rage, spend Glory on a big skill (Walking
+  Calamity, warcries).
+
+**Progression.** Planners almost always have Campaign → Maps → Endgame → Aspirational or
+Min-Max profiles. Between profiles the support links and the main skill change less than the
+gear does. The PoB DPS step from an "Endgame" to an "Aspirational"/"Min-Max" profile ranged
+from 0.4× to 7.5× across the 8 guides that have both (median about 2×; the biggest drop, a Glacial Lance profile, leans on
+jewels the extract lacks).
+For comparison against a person's build, use the profile that matches their gear, not the top
+one.
+
+**What the guides leave out.** Many text guides give defence as a list of stats with no
+targets: only a minority state resist, life or ES targets. The planner items often have
+resists uncapped (`reference-builds.md`). When you use a guide as a reference, measure its
+defences in the engine instead of copying its list.
+

@@ -103,3 +103,24 @@ audit` measures each setting on the actual build; this file says what's realisti
   fight damage is higher than these numbers". Say which number you quote and what it omits.
 - Gem lines PoB doesn't calculate (re-hit limits, repeats, pulses, first-hit bonuses) are
   listed by `pob audit` → `main_skill_unmodelled`; see `knowledge/principles/hit-counts.md`.
+
+## Picking the skill PoB measures (found converting 43 maxroll planners, 2026-12-07)
+
+- **Skill options default to off.** Some skills only show their damage with PoB's skill
+  options set. Twister: elements picked up and Whirlwind stages (the stages belong to
+  Whirling Slash, in another group). One Twister Deadeye profile read 14k by default and 110k
+  with three stages and two elements. `pob audit` → `main_skill_options_at_default` lists them
+  with the DPS each adds; set the ones the build gets in play, and say so.
+- **Meta gems.** In a Cast on Critical (or other meta gem) group, the first active skill is
+  the meta gem and shows 0 DPS. Pick the triggered skill with `pob main-skill <group>
+  --active 2` (active skills count in gem order, supports skipped; the reply names the skill
+  chosen). PoB-PoE2 0.23.1 then shows the spell **as if you cast it yourself** (a 0.5.5 Comet
+  Oracle: 0.72 uses/s, 0.84M average hit, 0.60M DPS). Its output had no `SkillTriggerRate`
+  and the skill was not flagged as triggered, so no trigger rate was applied (checked
+  2026-12-07). The real rate is set by crits per second and the energy each trigger needs:
+  work it out from `pob gem "Cast on Critical"` and the build's crit rate, and label it an
+  estimate.
+- **Damage PoB doesn't put in a group.** Companion builds, Infernal Legion builds (damage from
+  burning your own minions) and curse/aura support builds can show 0 or a tiny number for
+  every group. Don't call those builds weak from PoB; say the main damage isn't measured.
+

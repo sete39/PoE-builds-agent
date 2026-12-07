@@ -5,6 +5,7 @@ last_verified: 2026-12-06
 sources:
   - Official forum build threads, https://www.pathofexile.com/forum (PoE1 class forums; PoE2 Builds forum 2216), collected 2026-12-06
   - poe-vault.com build guides (PoE1 only; its PoE2 guide pages failed to render), collected 2026-12-06
+  - maxroll.gg PoE2 planner guides (tier 3), extracted by the person 2026-12, converted and measured by the engine 2026-12-07
   - Each build's own pobb.in page (code and the author's numbers); numbers here recalculated by the engine (PoB-PoE2 0.23.1)
 note: Showcase builds chosen by their authors to post, so they lean well-geared. Authors' own configs (charges, ailments, custom mods) are kept; the audit columns show how much those assumptions add. Re-collect each league.
 ---
@@ -103,3 +104,82 @@ into the percentile table; with them the level 90+ representative sample is 10.
 Also measured, not usable as references: an Iron Ward Chronomancer (forum 4005038; the saved
 main group does no damage, the guide gives no DPS) and a Tawhoa's totem Gemling (main group
 does no damage). Two builds with more than 9 gem groups triggered PoB's group-limit warning.
+
+## Maxroll 0.5.5 planner builds (converted, measured 2026-12-07)
+
+43 maxroll PoE2 guides with planner data (0.5.4/0.5.5, all by maxroll's named authors), which
+the person extracted and gave us. The engine converted each planner profile to a PoB build
+(tree, attribute choices, weapon-set passives, gems, items) and measured it with PoB-PoE2
+0.23.1. **Read the numbers as floors, not as what the build does:**
+
+- **Default config, no jewels.** The extract has no jewel items, so allocated jewel sockets are
+  empty, and nodes reached only through a jewel (radius or another class's start) are
+  dropped. No charges, buffs, ailments or skill options were set. DPS is the Pinnacle preset
+  (PoE2's default boss), CombinedDPS, main skill from the guide name.
+- **Not comparable with the community table above**, which uses the authors' own configs.
+- Planner gear is a template: in 25 of the 40 endgame-most profiles the items leave at least
+  one elemental resistance under 75% (column "Res"), and 39 of 40 miss some attribute
+  requirement (probably partly the missing jewels; column omitted). Guides tell readers to
+  fill resists on gear; the planner does not show it.
+
+Grade: **A** = the endgame profile converts nearly whole (jewel loss ≤6% of nodes) with
+resists capped, so its tree, links and gear are a usable reference. **B** = usable for links,
+tree areas and gear priorities, but the gaps listed matter. Grades say how complete the planner
+is, not how strong the build is.
+
+| Grade | Guide | Author | Ascendancy | Main skill | Profile | DPS (floor) | Life/ES | EHP | Res F/C/L | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | [companion spirit walker](https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide) | zizaran | Spirit Walker | Wild Protector | Ziz lvl 90 pre Sylvan | 79k | 2120/127 | 12k | 75/75/75 | 7/122 nodes need the missing jewels |
+| A | [entangle oracle](https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide) | velyna | Oracle | Entangle | Endgame | 39k | 2976/0 | 14k | 75/75/75 | Spirit over-reserved |
+| A | [essence drain lich](https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide) | havoc | Lich | Essence Drain | Aspirational | 116k | 1806/14749 | 45k | 75/75/75 | 8/155 nodes need the missing jewels |
+| A | [grim pillars spell totem oracle](https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide) | Palsteron | Oracle | Grim Pillars | Endgame+++ | 16k | 1/6386 | 15k | 75/75/75 | – |
+| A | [lightning minion acolyte of chayula](https://maxroll.gg/poe2/build-guides/lightning-minion-acolyte-of-chayula-build-guide) | helmbreaker | Acolyte of Chayula | Skeletal Storm Mage Minion | Late | 30k | 1679/7807 | 67k | 75/75/75 | – |
+| A | [minion army acolyte of chayula](https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide) | helmbreaker | Acolyte of Chayula | Wolf Pack | Late | 32k | 1679/7709 | 63k | 75/75/75 | – |
+| A | [minion army spirit walker](https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide) | helmbreaker | Spirit Walker | Wild Protector | Late | 624k | 1/6255 | 55k | 75/75/75 | – |
+| A | [shield wall titan endgame](https://maxroll.gg/poe2/build-guides/shield-wall-titan-endgame-build-guide) | carn | Titan | Shield Wall | Endgame | 40k | 3777/0 | 42k | 75/75/75 | PoB skill options at default raise DPS: bannerPlanted ×1.5 |
+| A | [shield wall warbringer](https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide) | carn | Warbringer | Shield Wall | Endgame | 24k | 3142/0 | 24k | 75/75/75 | PoB skill options at default raise DPS: bannerPlanted ×1.4 |
+| A | [storm mage lich](https://maxroll.gg/poe2/build-guides/storm-mage-lich-build-guide) | helmbreaker | Lich | Skeletal Storm Mage Minion | Late | 85k | 1862/12407 | 39k | 75/75/75 | – |
+| B | [arc stormweaver](https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide) | havoc | Stormweaver | Arc | Min-Max | 284k | 1/7599 | 18k | 67/67/67 | 12/155 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 67%); PoB skill options at default raise DPS: arcLightningInfused ×3.0 |
+| B | [disciple of varashta minion](https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide) | helmbreaker | Disciple of Varashta | Ruzhan, the Blazing Sword | Late Fire and Sand | 77k | 1/10385 | 27k | 67/75/75 | 6/133 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 67%) |
+| B | [disciple of varashta plant](https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide) | goratha | Disciple of Varashta | Thrashing Vines | CI Late Game Swap | 127k | 1/8511 | 22k | 58/75/75 | 8/146 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 58%); Spirit over-reserved |
+| B | [falling thunder martial artist](https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide) | milkybk | Martial Artist | Falling Thunder | Endgame (CI) | 79k | 1/3828 | 20k | 61/61/61 | planner gear leaves resists uncapped (lowest 61%) |
+| B | [flameblast oil grenade gemling](https://maxroll.gg/poe2/build-guides/flameblast-oil-grenade-gemling-build-guide) | cptngarbage | Tactician | Flameblast | Min-Max | 73k | 1729/166 | 4k | -50/-50/-50 | planner gear leaves resists uncapped (lowest -50%); Spirit over-reserved |
+| B | [frostbolt cast on crit comet disciple of varashta](https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-disciple-of-varashta-build-guide) | zen_m | Disciple of Varashta | Comet | Min Maxed | 285k | 1/9155 | 22k | 75/75/38 | 8/152 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 38%); Spirit over-reserved; Comet shown as self-cast (PoB 0.23.1 applies no Cast on Critical rate) |
+| B | [frostbolt cast on crit comet oracle](https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-oracle) | zen_m | Oracle | Comet | Min Maxed | 600k | 1/4998 | 13k | 75/75/50 | planner gear leaves resists uncapped (lowest 50%); Spirit over-reserved; Comet shown as self-cast (PoB 0.23.1 applies no Cast on Critical rate) |
+| B | [gemling legionnaire twister](https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide) | goratha | Gemling Legionnaire | Twister | Minmax | 19k | 2083/591 | 16k | 80/80/61 | planner gear leaves resists uncapped (lowest 61%); Spirit over-reserved; PoB skill options at default raise DPS: twisterCold ×1.7, twisterFire ×1.7, twisterLightning ×1.7, whirlwindStages ×1.9 |
+| B | [glacial lance deadeye](https://maxroll.gg/poe2/build-guides/glacial-lance-deadeye) | aer0 | Deadeye | Glacial Lance | Endgame | 106k | 2378/913 | 4k | 10/-30/-30 | planner gear leaves resists uncapped (lowest -30%); Spirit over-reserved; PoB skill options at default raise DPS: bannerPlanted ×1.3 |
+| B | [hollow focus storm wave martial artist](https://maxroll.gg/poe2/build-guides/hollow-focus-storm-wave-martial-artist-build-guide) | goratha | Martial Artist | Storm Wave | End Game | 51k | 1441/1441 | 27k | 77/75/72 | planner gear leaves resists uncapped (lowest 72%); Spirit over-reserved |
+| B | [ice shot amazon](https://maxroll.gg/poe2/build-guides/ice-shot-amazon-build-guide) | aer0 | Amazon | Ice Shot | Endgame | 96k | 1772/1276 | 9k | -40/-40/-15 | planner gear leaves resists uncapped (lowest -40%) |
+| B | [ice shot deadeye](https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide) | aer0 | Deadeye | Ice Shot | Aspirational | 167k | 2589/0 | 12k | -50/-50/-50 | planner gear leaves resists uncapped (lowest -50%) |
+| B | [lightning spear amazon](https://maxroll.gg/poe2/build-guides/lightning-spear-amazon) | Crouching_Tuna | Amazon | Lightning Spear | Aspirational | 875k | 1369/1613 | 12k | 68/-5/75 | planner gear leaves resists uncapped (lowest -5%) |
+| B | [minion army infernalist](https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide) | helmbreaker | Infernalist | Summon Infernal Hound | Late | 93k | 2091/12153 | 19k | 20/20/25 | planner gear leaves resists uncapped (lowest 20%) |
+| B | [minion army lich](https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide) | helmbreaker | Lich | Wolf Pack | Late Wasps | 75k | 1522/13397 | 23k | 20/25/20 | planner gear leaves resists uncapped (lowest 20%) |
+| B | [oil barrage martial artist](https://maxroll.gg/poe2/build-guides/oil-barrage-martial-artist-build-guide) | havoc | Martial Artist | Oil Barrage | Aspirational | 370k | 1502/3902 | 21k | 75/35/40 | planner gear leaves resists uncapped (lowest 35%) |
+| B | [oil grenade witchhunter](https://maxroll.gg/poe2/build-guides/oil-grenade-witchhunter-build-guide) | Crouching_Tuna | Witchhunter | Oil Grenade | Endgame | 30k | 2243/16 | 23k | 30/60/45 | planner gear leaves resists uncapped (lowest 30%); PoB skill options at default raise DPS: bannerPlanted ×1.3 |
+| B | [permafrost bolt witchhunter](https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide) | aer0 | Witchhunter | Permafrost Bolts | Endgame | 4k | 1531/33 | 22k | -35/-35/-35 | planner gear leaves resists uncapped (lowest -35%); Spirit over-reserved |
+| B | [poisonburst arrow acolyte of chayula](https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide) | goratha | Acolyte of Chayula | Poisonburst Arrow | Min Max | 73k | 1395/2288 | 19k | 32/11/43 | planner gear leaves resists uncapped (lowest 11%); Spirit over-reserved |
+| B | [spirit walker twisters](https://maxroll.gg/poe2/build-guides/spirit-walker-twisters) | aer0 | Spirit Walker | Twister | Crit Swap | 5k | 1851/0 | 10k | -50/-50/-30 | planner gear leaves resists uncapped (lowest -50%); Spirit over-reserved; PoB skill options at default raise DPS: bannerPlanted ×1.3, twisterCold ×1.4, twisterFire ×1.4, twisterLightning ×1.4 |
+| B | [supporting fire tactician](https://maxroll.gg/poe2/build-guides/supporting-fire-tactician-build-guide) | shayd | Tactician | Supporting Fire | Endgame | 8k | 1/5347 | 11k | -5/-5/-5 | 11/151 nodes need the missing jewels; planner gear leaves resists uncapped (lowest -5%) |
+| B | [twister deadeye](https://maxroll.gg/poe2/build-guides/twister-deadeye-build-guide) | legi | Deadeye | Twister | Crit  Aspirational | 14k | 927/4147 | 22k | 36/36/75 | 7/151 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 36%); Spirit over-reserved; PoB skill options at default raise DPS: twisterCold ×1.6, twisterFire ×1.6, twisterLightning ×1.6, whirlwindStages ×1.9 |
+| B | [whirling assault martial artist](https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide) | havoc | Martial Artist | Whirling Assault | Aspirational | 88k | 1746/7379 | 40k | 75/75/7 | planner gear leaves resists uncapped (lowest 7%) |
+
+How to use them: they give the **structure** of 0.5 builds by experienced authors (which
+supports go with which skill, how the tree is pathed, which uniques carry a build, how a
+profile progresses from Campaign to Aspirational). For numbers, load a build with its
+author's own PoB when one exists, or set the skill options `pob audit` lists under
+`main_skill_options_at_default`; for example, one Twister Deadeye profile went from 14k to
+110k with three Whirlwind stages and two elements set.
+
+**Not usable as references (C):**
+- [blasphemy-cursebot-lich-endgame-build-guide](https://maxroll.gg/poe2/build-guides/blasphemy-cursebot-lich-endgame-build-guide) (strafeous): main skill shows no damage in PoB (support/companion/ailment setup)
+- [grenade-mercenary-leveling-guide](https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide) (ZIGGYD): leveling-only guide; planner gear leaves resists uncapped (lowest 49%)
+- [hollow-form-whirling-assault-martial-artist-build-guide](https://maxroll.gg/poe2/build-guides/hollow-form-whirling-assault-martial-artist-build-guide) (manni): planner gear leaves resists uncapped (lowest 15%); main skill shows no damage in PoB (support/companion/ailment setup)
+- [infernal-legion-acolyte-of-chayula](https://maxroll.gg/poe2/build-guides/infernal-legion-acolyte-of-chayula) (shayd): main skill shows no damage in PoB (support/companion/ailment setup)
+- [lightning-minion-shaman-build-guide](https://maxroll.gg/poe2/build-guides/lightning-minion-shaman-build-guide) (helmbreaker): tree broken without jewels (125/133 nodes dropped)
+- [minion-army-shaman-build-guide](https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide) (helmbreaker): tree broken without jewels (125/133 nodes dropped)
+- [spark-comet-gemling-legionnaire-build-guide](https://maxroll.gg/poe2/build-guides/spark-comet-gemling-legionnaire-build-guide) (legi): tree broken without jewels (144/152 nodes dropped); planner gear leaves resists uncapped (lowest 7%); Spirit over-reserved
+- [spear-huntress-leveling-guide](https://maxroll.gg/poe2/build-guides/spear-huntress-leveling-guide) (ZIGGYD): leveling-only guide; planner gear leaves resists uncapped (lowest -12%)
+- [the-shapeshift-druid-leveling-guide](https://maxroll.gg/poe2/build-guides/the-shapeshift-druid-leveling-guide) (ZIGGYD): leveling-only guide; 9/146 nodes need the missing jewels; planner gear leaves resists uncapped (lowest 61%); Spirit over-reserved; main skill shows no damage in PoB (support/companion/ailment setup)
+- [infernal-legion-lich-build-guide](https://maxroll.gg/poe2/build-guides/infernal-legion-lich-build-guide) (shayd): the damage comes from Infernal Legion burning minions; no group shows it as damage in PoB (best group: a monster-explosion effect at 8k)
+
+Raw guide data is not kept with this skill. Re-check everything after 1.0 (2026-12-11): trees, supports and ascendancies change.

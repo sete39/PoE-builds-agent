@@ -31,6 +31,13 @@ the current patch is a hypothesis until you check it.
 - Maxroll, Mobalytics, poe-vault, established creators' guides and their PoB links.
 - Check the patch tag: guide sites keep archived pages from older patches.
 - Guide PoBs carry all the inflation patterns in `pob-pitfalls.md`.
+- **Build planners** (maxroll-style profiles: Campaign → Endgame → Aspirational) are
+  templates, not finished characters. In 43 maxroll PoE2 planners converted on 2026-12-07,
+  25 of 40 endgame profiles left an elemental resistance under 75% on the planned items, 39
+  of 40 missed some attribute requirement (partly because the extract had no jewels), and a few trees only work with a unique jewel
+  (some start from another class's area). Use a planner for links, tree areas and item
+  priorities; measure defences yourself, and do not compare its PoB DPS with a finished
+  build's.
 
 **Tier 4: signal only; never a fact source**
 - Reddit (r/pathofexile, r/PathOfExileBuilds, r/PathOfExile2 and its build subs),
