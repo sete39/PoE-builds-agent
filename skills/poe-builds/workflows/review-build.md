@@ -49,6 +49,11 @@ The audit gives:
 - `main_skill_unmodelled`: gem lines and hidden stats in the main group that PoB doesn't
   calculate. Hit limits, re-hits, repeats and pulses here mean PoB's DPS is one hit per use and
   may be far too low or too high; work it out with `knowledge/principles/hit-counts.md`.
+- `main_skill_options_at_default`: PoB's skill options for the main skill (and for skills in
+  other groups that feed it) still at their default, with the DPS if each is turned on alone
+  (`dps_if_on`; counts at 1: `dps_if_1`). Some skills only show their real damage with these
+  set: a PoE2 Twister build went from 14k to 110k with three Whirlwind stages and two elements
+  picked up. Set the ones the build achieves in play (say why), or call the number a floor.
 
 Then build a **realistic profile**: switch off the assumptions you judged unrealistic
 (`poe-agent pob config var=false|0|null ...`), set `enemyIsBoss` to the content target,

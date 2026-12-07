@@ -15,6 +15,9 @@ SAVED=$("$A" pob -s smoke1 save --code); [[ ${#SAVED} -gt 100 ]]
 "$A" pob -s smoke1 ascendancy Berserker | j 'assert d["tree_version"]=="3_13" and d["notable_count"]>=6, d'
 "$A" pob gem "Spectral Throw" --game poe1 | j 'assert any("spectral_throw_forget_hit_list_time_override" in h for s in d["effects"][0]["stat_sets"] for h in (s.get("hidden_unmodelled") or [])), d["effects"][0]["stat_sets"]'
 "$A" pob gem "Spark" --game poe2 | j 'assert any("same target" in l.replace(chr(10)," ") for s in d["effects"][0]["stat_sets"] for l in (s.get("unmodelled") or [])), d["effects"][0]["stat_sets"]'
+"$A" pob new --game poe2 -s smoke_tw >/dev/null
+printf 'Twister 20/0\n' | "$A" pob -s smoke_tw add-skill - --main >/dev/null
+"$A" pob -s smoke_tw audit | j 'o=d["main_skill_options_at_default"]; assert any(x["var"]=="twisterCold" and "dps_if_on" in x for x in o["options"]), o'
 
 echo "== poe1 change log / findings / static report"
 SEQ=$("$A" pob -s smoke1 changes | j 'print(d["seq"])')

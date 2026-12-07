@@ -233,6 +233,73 @@ local function mainSkillUnmodelled()
 	return out
 end
 
+-- Skill-specific config options (PoB's "Skill Options" shown only for skills in the build) that
+-- belong to the main socket group's skills and are still at their default. Some skills only reach
+-- their real damage with these set (PoE2 Twister: Whirlwind stages and elements picked up), so a
+-- default-config number can be far under what the skill does. Yes/no options are measured: the
+-- DPS change from turning each one on alone. Count options are listed for the agent to set.
+local function mainSkillOptionsAtDefault()
+	local b = B()
+	local group = b.skillsTab.socketGroupList[b.mainSocketGroup]
+	if not group then return nil end
+	local names = {}
+	for _, sk in ipairs(group.displaySkillList or {}) do
+		local ge = sk.activeEffect and sk.activeEffect.grantedEffect
+		if ge and ge.name then names[ge.name] = true end
+	end
+	for _, g in ipairs(group.gemList or {}) do
+		if g.enabled ~= false and g.gemData and g.gemData.name then names[g.gemData.name] = true end
+	end
+	-- Skills elsewhere in the build can feed the main skill (Whirling Slash's Whirlwinds feed
+	-- Twister); their options are listed only when they change the main skill's DPS.
+	local others = {}
+	for _, grp in ipairs(b.skillsTab.socketGroupList) do
+		if grp ~= group and grp.enabled ~= false then
+			for _, sk in ipairs(grp.displaySkillList or {}) do
+				local ge = sk.activeEffect and sk.activeEffect.grantedEffect
+				if ge and ge.name and not names[ge.name] then others[ge.name] = true end
+			end
+		end
+	end
+	local function matchIn(set, cond)
+		if type(cond) == "string" then return set[cond] end
+		if type(cond) == "table" then for _, c in ipairs(cond) do if set[c] then return true end end end
+		return false
+	end
+	local list = package.loaded["Modules.ConfigOptions"] or require("Modules.ConfigOptions")
+	local input = b.configTab.input
+	local function dps()
+		local out = b.calcsTab.mainOutput or {}
+		local m = out.Minion and (out.Minion.CombinedDPS or 0) or 0
+		return math.max(out.CombinedDPS or 0, m)
+	end
+	local base = dps()
+	local res = {}
+	for _, opt in ipairs(list) do
+		local own = opt.var and opt.type and opt.ifSkill and matchIn(names, opt.ifSkill)
+		local other = not own and opt.var and opt.type and opt.ifSkill and matchIn(others, opt.ifSkill)
+		if (own or other) and (input[opt.var] == nil or input[opt.var] == false or input[opt.var] == 0) then
+			local e = { var = opt.var, label = (tostring(opt.label or ""):gsub("%^x%x%x%x%x%x%x", ""):gsub("%^%d", "")), type = opt.type,
+				tooltip = type(opt.tooltip) == "string" and (opt.tooltip:gsub("%^x%x%x%x%x%x%x", ""):gsub("%^%d", "")) or nil,
+				from_other_group = other or nil }
+			local test = opt.type == "check" and true or (opt.type == "count" and 1) or nil
+			if test ~= nil then
+				local prev = input[opt.var]
+				local ok = pcall(commands.set_config, { values = { [opt.var] = test } })
+				local after = ok and dps() or nil
+				input[opt.var] = prev
+				pcall(commands.set_config, { values = {} })
+				if opt.type == "check" then e.dps_if_on = after else e.dps_if_1 = after end
+			end
+			local changed = (e.dps_if_on or e.dps_if_1) and math.abs((e.dps_if_on or e.dps_if_1) - base) > 1e-6 * math.max(1, base)
+			if own or changed then res[#res + 1] = e end
+		end
+	end
+	if #res == 0 then return nil end
+	return { dps_now = base, options = res,
+		note = "Skill options for the main skill still at PoB's default. Some skills need them to show their real damage; set the ones the build really achieves (say why), or report the number as a floor. dps_if_on is each yes/no option turned on alone, dps_if_1 a count option set to 1 alone (counts can go higher). from_other_group: the option belongs to another skill in the build that feeds the main skill." }
+end
+
 local audit = commands.audit
 function commands.audit(args)
 	local res = audit(args)
@@ -240,6 +307,8 @@ function commands.audit(args)
 	res.underbuilt = ok and ub or { error = tostring(ub) }
 	local ok2, um = pcall(mainSkillUnmodelled)
 	res.main_skill_unmodelled = ok2 and um or { error = tostring(um) }
+	local ok3, so = pcall(mainSkillOptionsAtDefault)
+	res.main_skill_options_at_default = ok3 and so or { error = tostring(so) }
 	return res
 end
 

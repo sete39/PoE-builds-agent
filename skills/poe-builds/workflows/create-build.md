@@ -217,7 +217,9 @@ Record **two numbers** at each stage and compare each with the matching yardstic
 
 Both are PoB's one-hit-per-use numbers. If `pob audit` → `main_skill_unmodelled` shows re-hit,
 repeat or hit-limit mechanics, add the hits-per-use estimate and its assumptions next to them
-(`knowledge/principles/hit-counts.md`), and tell the person which number is which.
+(`knowledge/principles/hit-counts.md`), and tell the person which number is which. If
+`main_skill_options_at_default` lists skill options your build achieves in play (stages,
+elements picked up, consumed buffs), set them before you compare, and say so.
 
 ## 8. Benchmark gate
 
