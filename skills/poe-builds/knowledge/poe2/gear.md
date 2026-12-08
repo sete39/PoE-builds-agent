@@ -3,7 +3,7 @@ game: poe2
 game_version: "0.5"
 pob_version: "0.23.1"
 last_verified: 2026-12-06
-expires: 2026-12-11 (PoE2 1.0 adds 200+ bases and rebalances supports; re-derive every table from pob mods once PoB-PoE2 supports 1.0)
+expires: 2026-12-11 (PoE2 1.0 adds over 120 new bases plus more class bases and rebalances supports; re-derive every table from pob mods once PoB-PoE2 supports 1.0)
 notes_checked: "2026-12-08 against the official 1.0.0 notes: banner added; tables are still 0.5 PoB data"
 sources:
   - PoB-PoE2 0.23.1 data through poe-agent pob mods --base ... --ilvl 82 (Helix Spear, Critical Wand, Gold Ring, Gold Amulet, Adorned Gloves, Volant Quiver, Ruby/Emerald/Sapphire, Ruby Charm, Ultimate Life Flask) and pob gem "Lightning Arrow"; read 2026-12-06. Tiers are derived by the engine; PoE2 weights are eligibility flags only.
@@ -18,13 +18,14 @@ Lower confidence than PoE1: PoE2 changes every patch, and PoB-PoE2 lags (`pob-pi
 
 > **1.0.0 item changes (official notes, 2026-12-08; `patch-1.0/items.md`).** The tables below
 > are 0.5 PoB data. In 1.0.0: caster +gem-level mods are **prefixes** with lower maximums (staff
-> +4 all spells / +5 element, wand +3 / +4, focus +1); cast speed mods lower; ring elemental and
-> amulet spell damage mods higher; martial-weapon crit is a **local increase** (57-66% at tier
-> 1, not +5% flat); gloves roll crit chance, not crit damage; two-handers ≈1.3× one-handers (was
-> 1.4×) and two-hand added damage −9%; quivers lose the Cremating, Entombing and Electrocuting
-> added-elemental attack mods and bow damage tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon-specific crit
-> damage and bleed/poison/blind/daze chance, radius jewels 30% smaller; belts give +1-2 charm
-> slots (up to 6) and new flask-charge prefixes; runes in wands and staves much stronger; item
+> +4 all spells / +5 to a specific spell tag, wand +3 / +4, focus +1); cast speed mods lower; ring fire/cold/lightning/chaos
+> damage (T1 35-40%) and amulet spell damage (T1 39-45%) mods higher; martial-weapon crit is a **local increase** (57-66% at tier
+> 1, not +5% flat); gloves roll crit chance, not crit damage; two-handed martial weapons (quarterstaves,
+> two-hand maces, crossbows) roughly 1.3× one-handers (was roughly 1.4×) and two-hand physical
+> and elemental added damage mods about 9% lower; quivers lose the Cremating, Entombing and Electrocuting
+> added-elemental attack mods and bow damage tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon- and skill-type-specific
+> crit damage and bleed/poison/blind/daze/incision chance (generic crit damage rolls on all jewels), radius jewels 30% smaller; charm slots up to 6 (was 3) but belt implicits
+> +1-2 (was +1-3), and new flask-charge prefixes; runes in wands and staves much stronger; item
 > quality cap 50%. Staff, wand and focus damage prefixes now give *more* damage
 > of their type instead of *increased*; the notes say those values are not final (generally lower,
 > mostly at high tiers) and new suffixes for these bases are still to come. Re-read the pools with `pob mods` once PoB-PoE2 supports 1.0.

@@ -53,7 +53,7 @@ from the notes' images). The notes only name the new skills:
   Trap, Scrap Collector, Shadow Assault, Shadow Extraction, Shroud, Viper's Bite, Viper Strike,
   Weaver's Trap, Whirling Blades, Whispers of the Damned.
 - Others: Molten Forge (mace), Blood Rage (spear), Spirits of Solerai (Sorceress persistent),
-  Soul Extraction (occult).
+  Soul Extraction (occult), Soul Rend (on the new Rending Staff base).
 
 **Passive tree**
 - 63 jewel sockets, now behind notables, off the attribute highways; passive-radius jewels
@@ -64,14 +64,14 @@ from the notes' images). The notes only name the new skills:
 - Flask nodes multiplied about 2× to 2.5× (most mana flask recovery nodes 25%, was 10%; life
   20%, was 10%; charge gain 0.25/s, was 0.1);
   "during flask effect" bonuses now last a fixed duration.
-- New keystones: Emergency Aid, Trarthan Ingenuity (grenades with any martial weapon, cost 10
+- New keystones: Emergency Aid, Trarthan Ingenuity (grenades with any main-hand martial weapon, cost 10
   mana flask charges), Arcane Archery (wand with a bow), Withering Disintegration, Indomitable
   Will (mana instead of ES for stun/ailment threshold), Embrace the Night (no Spirit;
   Nightguard). Pain Attunement, Unwavering Stance and Dance with Death reworked.
 
 **Ailments and debuffs**
 - Poison: base duration 4 s (was 2); new **Necrotic Poison** doesn't count towards the poison
-  limit; gas clouds apply one Necrotic Poison while you stand in them. Poison I-III supports
+  limit; gas clouds apply one Necrotic Poison that stays on the target while it is in the cloud. Poison I-III supports
   removed; poison chance gone from jewels and corruptions.
 - Bleed: magnitude 30% of pre-mitigation physical hit damage per second (was 15%); 8 s on
   monsters (was 5). Bleed I-IV supports removed; bleed chance gone from jewels and several
@@ -100,26 +100,30 @@ lost a hidden multiplier that gave extra energy. Expect crit builds and CoC loop
 to lose a lot.
 
 **Casters**: +gem-level mods are now prefixes and smaller (staff all-spell +4, was +6; staff
-element +5, was +7; wand +3/+4, was +4/+5; focus +1, was +2); cast speed mods lower. Staff, wand and
++5 to a specific spell tag, was +7; wand +3 all / +4 tag, was +4/+5; focus +1, was +2); cast speed mods lower. Staff, wand and
 focus damage prefixes now give *more* damage of their type instead of *increased*; the notes say
 those values are not final and will generally be lower, mostly at high tiers, and new suffixes for
 these bases are still to be announced. Ring
-elemental damage and amulet spell damage mods higher; runes in wands and staves much stronger.
+fire/cold/lightning/chaos damage (T1 35-40%, was 27-30%) and amulet spell damage (T1 39-45%) mods
+higher; runes in wands and staves much stronger.
 
-**Attacks**: Total Attack Time replaced by Added Attack Time (global attack speed now fully
-applies to slams and similar skills); two-handed weapons about 1.3× one-handed (was 1.4×) and
-two-hand added damage mods −9%; many base attack speeds changed; quivers can no longer roll the
+**Attacks**: Total Attack Time replaced by Added Attack Time on every skill that had it (slams,
+leaps, Escape Shot, Spiral Volley and others), so global attack speed now fully applies; two-handed
+martial weapons (quarterstaves, two-hand maces, crossbows) roughly 1.3× one-handed (was roughly
+1.4×) and two-hand physical and elemental added damage mods about 9% lower; many base attack speeds changed; quivers can no longer roll the
 Cremating, Entombing and Electrocuting added-elemental attack mods, and bow damage on quivers
-tops at 41-45% (was 51-58%); crossbow skills reworked. Spark and Twister can re-hit the same
-target once per 1 s (was 0.66 s), and Twister's damage fell (65-171%, was 80-232%). Item quality
+tops at 41-45% (was 51-58%); crossbow skills reworked. Spark projectiles (and Twisters) fired at the same
+time can hit the same target at most once per 1 s (was 0.66 s), and Twister's damage fell (65-171%, was 80-232%). Item quality
 cap 50% (was 40%).
 
 **Minions**: a bug fix cuts Spectre and Tamed Beast spell and flat-attack damage by about 25% /
-55% / 70% at gem level 10 / 20 / 30 (high-power attackers partly compensated); companions
-revive after 15 s (others 7.5 s); Archon of Undeath reworked; Infernal Hound no longer a
+55% / 70% at gem level 10 / 20 / 30 (a second fix significantly offsets it for high-power attackers:
+Quadrilla +100%, Mighty Silverfist +363% added damage); companions
+revive after 15 s (others 7.5 s); Archon of Undeath now only for Undead minions (25% more Undead
+Minion Damage); Infernal Hound no longer a
 companion.
 
-**Defence and utility**: up to 6 charm slots (was 3; belt implicits +1-2); Arcane Surge 8 s;
+**Defence and utility**: up to 6 charm slots (max was 3; belt implicits +1-2, was +1-3); Arcane Surge 8 s;
 body armour life T1 +225-250 (was 200-214); Stone runes add ailment threshold; Witchhunter's
 Sorcery Ward capped at 5,000 (was 32,000).
 
@@ -128,12 +132,14 @@ Sorcery Ward capped at 5,000 (was 32,000).
 **Ascendancies**: reworks or large changes for Infernalist (Covenants, Demon Magus, hound
 command), Blood Mage (Dominate, Exsanguinate, Blood Reservoir), Acolyte of Chayula (Keeper of
 the Flame companion, Herald of the Dreamer, Unravelling choices) and Invoker (Elemental
-Expression is an attack); Gemling Legionnaire's extra quality effects mostly cut (many halved,
-charge-saving and attack-speed effects swapped for damage or area; a few raised);
+Expression is an attack); all 78 of Gemling Legionnaire's listed quality effects changed (many
+reduced, often halved; many replaced by other effects, often damage or area, a few by attack speed;
+three raised: Frostflame Nova, Skyfall, Herald of Blood);
 Pathfinder concoctions buffed; Martial Artist and Witchhunter nerfed. `patch-1.0/ascendancies.md`.
 
-**Endgame**: the Core Atlas tree is rebuilt (75 points to fill), points only from fortress or
-quest maps; league pinnacle bosses give 3 atlas points (was 6); some maps can now be failed
+**Endgame**: the Core Atlas tree is rebuilt (75 points to fill), points only from maps with icons in
+the fortress or quest objectives; league pinnacle bosses give 3 points in their own atlas tree (was
+6; Expedition unchanged); some maps can now be failed
 (no retry on death).
 
 ## Pre-launch claims checked against the notes
@@ -147,7 +153,7 @@ quest maps; league pinnacle bosses give 3 atlas points (was 6); some maps can no
 | Poison duration "probably 6 s" | **Wrong: 4 s**. One gas-cloud poison per target and Necrotic Poison stacking freely: confirmed |
 | Gemling nerf | Confirmed in effect: most of the 78 Advanced Thaumaturgy quality effects listed were reduced or replaced with different effects; a few rose (Frostflame Nova, Skyfall, Herald of Blood) |
 | Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree: unresolved |
-| Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: smaller changes |
+| Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: Gemling's 78 quality effects changed, Witchhunter's Sorcery Ward cap 32,000 → 5,000, smaller Tactician changes |
 | Up to 6 charm slots | Confirmed |
 | Maces lose fixed attack times | Confirmed in general: Total Attack Time removed from all skills |
 | Atlas tree about 70 nodes | 75 points to fully allocate |

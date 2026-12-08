@@ -16,12 +16,15 @@ sources:
 PoE2 archetypes are built around **setup → payoff** loops and a **Spirit budget**.
 After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 builds page.
 
-> **1.0.0 (official notes, 2026-12-08) changes the scaling routes below.** Crit chance left the
-> tree and Cast on Critical energy is capped (crit and CoC loops weaker); the tree no longer
-> inflicts bleed, poison, impale or armour break and their generic supports were removed, while bleed
+> **1.0.0 (official notes, 2026-12-08) changes the scaling routes below.** Almost all increased crit
+> chance left the tree, Energy per instance is capped at the target's Power and Cast on Critical
+> lost a hidden energy multiplier (crit and CoC loops weaker); the tree no longer inflicts bleed,
+> poison, impale or armour break, and the Bleed, Poison and Armour Break supports were removed
+> (impale got new tree options instead), while bleed
 > and poison themselves got stronger (inflict them from skills, items or ascendancy); caster
-> +gem-level mods shrank; two-handers and quivers were cut; Spectres and Tamed Beasts lost
-> spell and flat-attack damage; totems pay costs and share your cooldowns; flask investment
+> +gem-level mods shrank; two-handed martial weapons and quivers were cut; Spectres and Tamed Beasts lost
+> spell and flat-attack damage (high-power attackers largely compensated); you pay the cost of
+> each skill a totem uses, and totems share your cooldowns; flask investment
 > was buffed and charm slots go up to 6. The table and the 0.5 guide patterns below are 0.5.
 > See `current.md` and `patch-1.0/`.
 
@@ -33,7 +36,7 @@ After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 buil
 | **Bow/crossbow projectile attacks** | Projectile count, chaining, ammo/grenade mechanics (crossbow) | Crit or elemental scaling, attack speed | Overlap/projectile count assumptions; ammo reload |
 | **Combo/martial (Monk-style)** | Build combo/charges → culminations/finishers | Attack speed, charge generation | Combo/charge assumptions at max; 0.5 Culmination II changes (max 10 Combo, 4% more per Combo) |
 | **Minions** | Spirit-limited minion count, minion gem levels, command skills | Spirit, +minion levels, minion defences | Revive timers; minion count vs Spirit; boss AoE |
-| **DoT / ailment (poison, bleed, ignite)** | Stack application, magnitude, duration | Hit rate, stack limit increases | 0.5: default poison stack limit 1; ramp time. 1.0.0: Necrotic Poison ignores the limit, bleed and poison supports and tree sources removed (inflict them from skills, items, ascendancy) |
+| **DoT / ailment (poison, bleed, ignite)** | Stack application, magnitude, duration | Hit rate, stack limit increases | 0.5: default poison stack limit 1; ramp time. 1.0.0: Bleed I-IV and Poison I-III supports and tree bleed/poison sources removed (inflict them from skills, items, ascendancy); poison base 4 s (was 2), bleed 30% magnitude and 8 s on monsters, ignite 5 s; Necrotic Poison ignores the poison limit |
 | **Trigger / meta gems** | Energy generation → triggered spells | Energy sources, Spirit for meta gems | Energy varies by enemy rarity; complexity |
 | **Attribute or defence stacking** (e.g. Gemling Legionnaire-style) | A stat converted into power via ascendancy/uniques | Specific items/ascendancy | Nerf-prone; item dependency |
 

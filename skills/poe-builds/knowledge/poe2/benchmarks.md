@@ -12,7 +12,7 @@ note: Intentionally no numeric defence benchmarks. 0.5 changed armour/evasion va
 ## 1.0.0 (official notes, 2026-12-08)
 
 The observed sample at the end is 0.5 and void for 1.0 numbers. Things to check on 1.0 builds:
-6 charm slots (was 3), flask investment much stronger, exposure −30% unless a source says
+up to 6 charm slots (max was 3), flask investment much stronger, exposure −30% unless a source says
 otherwise, Corrupted Blood reworked, and the maps the notes list as able to fail (no retry
 after a death; `patch-1.0/endgame-and-fixes.md`). Gather fresh HC
 medians after launch; until PoB-PoE2 supports 1.0, PoB defence numbers are 0.5 numbers.

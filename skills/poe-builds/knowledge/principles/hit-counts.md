@@ -101,9 +101,10 @@ For each, decide whether PoB's number is too high or too low for the content, fr
 line's meaning, and say so.
 
 **PoE2 1.0.0 hit-rule changes (official notes, 2026-12-08; PoB-PoE2 0.23.1 has none of them).**
-Spark and Twister re-hit timer 1 s (was 0.66 s). Molten Fissure aftershocks (Volcanic Fissure,
-Forge Hammer and others) can hit the same target several times when fissures overlap, at most
-every 0.5 s (was 0.2 s), and deal 70% less damage. Ice Tipped Arrows' Ice Fragments trigger once
+Spark and Twister re-hit timer 1 s (was 0.66 s) for projectiles fired at the same time. Molten
+Fissure aftershocks (Volcanic Fissure, Forge Hammer and others): aftershocks from several
+different fissures under a target at the same time can each hit it (branches count as one
+fissure); aftershocks happen at most every 0.5 s (was 0.2 s) and deal 70% less damage. Ice Tipped Arrows' Ice Fragments trigger once
 per enemy per skill use. Ice Shot's shards are a fixed 7 projectiles. Ancestral Boost creates 2
 Ancestors that often hit the same target, each dealing 50% less damage. Gas clouds apply one
 Necrotic Poison per target while it stays inside. Details: `knowledge/poe2/patch-1.0/skills.md`.

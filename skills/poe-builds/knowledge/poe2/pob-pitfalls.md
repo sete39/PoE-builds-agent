@@ -22,7 +22,8 @@ audit` measures each setting on the actual build; this file says what's realisti
 
 - PoB-PoE2 0.23.1 (2026-07-28) is the latest release. It likely supports 0.5 only
   partially (0.5.5 changes after it) and **will not support 1.0 at launch** (new tree,
-  jewel sockets in clusters, two new classes, support rebalance, 200+ new bases).
+  63 jewel sockets behind notables, two new classes, support rebalance, over 120 new bases plus
+  over 20 each of one-hand swords, two-hand swords, daggers and traps).
 - Always read `calc_validity`, list unparsed lines, and treat builds using new classes,
   skills or mechanics as **theorycraft** until PoB supports them. Say so in the answer.
 
@@ -30,9 +31,9 @@ audit` measures each setting on the actual build; this file says what's realisti
 
 Until a PoB-PoE2 release supports 1.0, a 1.0 build loaded in PoB is calculated with 0.5 rules.
 Known differences (details in `patch-1.0/`):
-- **Tree**: PoB has the 0.5 tree. 1.0 removed nearly all crit chance, bleed/poison/impale/armour
+- **Tree**: PoB has the 0.5 tree. 1.0 removed almost all increased crit chance, bleed/poison/impale/armour
   break/blind/daze sources (impale scaling nodes were added) and most max-charge nodes, moved jewel sockets (63, behind notables),
-  doubled flask nodes and added keystones. A 0.5 tree imported into 1.0 is refunded anyway.
+  multiplied flask nodes about 2× (life) to 2.5× (mana, charges) and added keystones. A 0.5 tree imported into 1.0 is refunded anyway.
 - **Ailments and debuffs**: PoB uses poison 2 s (now 4 s) with no Necrotic Poison, bleed 15% / 5 s
   (now 30% / 8 s on monsters), ignite 4 s (now 5 s), exposure −20% (now −30%), Critical Weakness
   on base crit with 20 stacks (now total crit, 10 stacks), Fully Broken Armour 20% (now 25%).
@@ -40,10 +41,11 @@ Known differences (details in `patch-1.0/`):
   elemental Penetration supports, Volatility…) and lacks the 82 new ones and the Duelist and
   Shadow skills. Skill numbers changed widely (`patch-1.0/skills.md`).
 - **Items**: caster +gem-level mods are prefixes with lower maximums, martial-weapon crit mods
-  are local increases, two-hand weapons and quivers were cut, base attack speeds changed, item
+  are local increases, two-handed martial weapons (about 1.3× a one-hander, was 1.4×) and quivers were cut, base attack speeds changed, item
   quality cap 50%. `pob mods` and the reference weapons in `gear.md` show 0.5 pools.
-- **Minions**: Spectres and Tamed Beasts lost about 25% / 55% / 70% spell and flat-attack damage
-  at gem level 10 / 20 / 30 (a bug fix); PoB 0.23.1 may carry the old calculation.
+- **Minions**: Spectres and Tamed Beasts lost about 25% / 55% / 70% spell damage and benefit from flat
+  added attack damage at gem level 10 / 20 / 30 (a bug fix; a second fix largely offsets it for
+  high-power attackers, e.g. Quadrilla +100%, Mighty Silverfist +363% added damage); PoB 0.23.1 may carry the old calculation.
 - **Totems** now use your skill's cooldown and you pay their costs; **Cast on Critical** energy
   is capped: base Energy per instance at most the target's Power.
 - **Uniques**: 66 new, many reworked (`patch-1.0/uniques.md`); PoB has the 0.5 versions.

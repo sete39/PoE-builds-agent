@@ -43,11 +43,11 @@ The rest of this file is 0.5 and what PoB-PoE2 0.23.1 computes. In 1.0.0, per th
 | Combo | falloff set per skill | always falls off after 6 s |
 | Companion revive | 7.5 s | 15 s (other minions 7.5 s) |
 | Energy (meta gems) | scales past the ailment threshold | % of ailment threshold capped at 100%, so max base Energy per instance = the target's Power; Cast on Critical lost a hidden energy multiplier |
-| Totems | own cooldowns, skill cost free | use your skill's cooldown and charges; you pay the cost on each use |
-| Skill cooldowns | start on use | most start when the effect begins (interrupts no longer waste them) |
+| Totems | own cooldowns, skill cost free | use your skill's cooldown and can consume your charges or infusions; you pay the cost on each use |
+| Skill cooldowns | start on use | most start when the effect begins (interrupts no longer waste them); bypassing a cooldown restarts it |
 | Attack time | some skills had Total Attack Time | all now Added Attack Time: global attack speed fully applies |
 | Dual wield | inconsistent | skills hitting with both weapons use the average attack speed |
-| Tree | crit chance; sources of bleed, poison, impale, armour break, blind, daze; max charges | all removed (impale gets new scaling nodes; max-charge +2 notables now +1); 63 jewel sockets behind notables; radius jewels 30% smaller |
+| Tree | crit chance; sources of bleed, poison, impale, armour break, blind, daze; max charges | almost all increased crit chance and all those ailment/debuff sources removed (impale gets new scaling nodes; max-charge +2 notables now +1); 63 jewel sockets behind notables; radius jewels 30% smaller |
 | Corrupted Blood | old rules | reworked: extra life loss when taking damage, capped at half maximum life |
 | New | – | Decay (chaos debuff), Opening Blows (hits above 65/80/90/95% life for normal/magic/rare/unique), Necrotic Poison, Nightguard (Embrace the Night) |
 
