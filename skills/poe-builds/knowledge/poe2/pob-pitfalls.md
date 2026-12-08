@@ -4,10 +4,12 @@ game_version: "0.5"
 pob_version: "0.23.1"
 last_verified: 2026-12-05
 expires: 2026-12-11 (PoE2 1.0); needs a full 1.0 pass once a PoB-PoE2 release supports 1.0
+notes_checked: "2026-12-08: 'What PoB 0.23.1 gets wrong for 1.0.0' compared with the official 1.0.0 notes; the rest is 0.5"
 sources:
   - PoB-PoE2 0.23.1 data (Modules/ConfigOptions.lua var names, labels, defaults and boss presets; Modules/Data.lua; Modules/CalcSetup.lua; Modules/CalcDefence.lua; Data/Misc.lua; Data/Skills/sup_dex.lua; GameVersions.lua tree list ends at 0_5), checked 2026-12-05
   - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; fetched 2026-12-05)
-  - poe-agent version-check 2026-12-05 (latest PoB-PoE2 tag v0.23.1)
+  - poe-agent version-check 2026-12-05 and 2026-12-08 (latest PoB-PoE2 tag v0.23.1)
+  - https://pathofexile2.com/news/683 (official 1.0.0 notes, 2026-12-08; tier 1)
   - Advisor review 2026-12-05 (expert knowledge, lower confidence for PoE2)
 ---
 
@@ -24,6 +26,31 @@ audit` measures each setting on the actual build; this file says what's realisti
 - Always read `calc_validity`, list unparsed lines, and treat builds using new classes,
   skills or mechanics as **theorycraft** until PoB supports them. Say so in the answer.
 
+### What PoB 0.23.1 gets wrong for 1.0.0 (official notes, 2026-12-08)
+
+Until a PoB-PoE2 release supports 1.0, a 1.0 build loaded in PoB is calculated with 0.5 rules.
+Known differences (details in `patch-1.0/`):
+- **Tree**: PoB has the 0.5 tree. 1.0 removed nearly all crit chance, bleed/poison/impale/armour
+  break/blind/daze sources (impale scaling nodes were added) and most max-charge nodes, moved jewel sockets (63, behind notables),
+  doubled flask nodes and added keystones. A 0.5 tree imported into 1.0 is refunded anyway.
+- **Ailments and debuffs**: PoB uses poison 2 s (now 4 s) with no Necrotic Poison, bleed 15% / 5 s
+  (now 30% / 8 s on monsters), ignite 4 s (now 5 s), exposure −20% (now −30%), Critical Weakness
+  on base crit with 20 stacks (now total crit, 10 stacks), Fully Broken Armour 20% (now 25%).
+- **Gems**: PoB still offers the 38 removed support entries (Bleed, Poison, Armour Break, the
+  elemental Penetration supports, Volatility…) and lacks the 82 new ones and the Duelist and
+  Shadow skills. Skill numbers changed widely (`patch-1.0/skills.md`).
+- **Items**: caster +gem-level mods are prefixes with lower maximums, martial-weapon crit mods
+  are local increases, two-hand weapons and quivers were cut, base attack speeds changed, item
+  quality cap 50%. `pob mods` and the reference weapons in `gear.md` show 0.5 pools.
+- **Minions**: Spectres and Tamed Beasts lost about 25% / 55% / 70% spell and flat-attack damage
+  at gem level 10 / 20 / 30 (a bug fix); PoB 0.23.1 may carry the old calculation.
+- **Totems** now use your skill's cooldown and you pay their costs; **Cast on Critical** energy
+  is capped per hit at the target's Power.
+- **Uniques**: 66 new, many reworked (`patch-1.0/uniques.md`); PoB has the 0.5 versions.
+
+So for 1.0 builds: compare builds with each other only loosely, never quote PoB DPS as a 1.0
+number, and state which of the above the build depends on.
+
 ## Enemy setup
 
 - **`enemyIsBoss`** ("Is the enemy a Boss?"): `None`, `Boss`, `Pinnacle`, `Uber`.
@@ -39,7 +66,7 @@ audit` measures each setting on the actual build; this file says what's realisti
   `conditionEnemyHeavyStunned`, `conditionEnemyImmobilised`, `conditionEnemyDazed`,
   `conditionEnemyBlinded`, exposure (`conditionEnemyFireExposure`,
   `conditionEnemyColdExposure`, `conditionEnemyLightningExposure`; −20% res each in
-  0.23.1, halved on bosses), critical weakness (`conditionEnemyCriticalWeakness`,
+  0.23.1, −30% in 1.0.0; halved on bosses), critical weakness (`conditionEnemyCriticalWeakness`,
   `enemyCriticalWeaknessStacks`), marks (`conditionCastMarkRecently` and skill-specific
   ones). `conditionEnemyArmourBroken` ("Is enemy Armour Broken?") assumes **fully**
   broken armour unless `multiplierArmourBreak` sets a partial break. On bosses, freeze/electrocute/stun build-up is slow and thresholds rise after each
@@ -75,7 +102,8 @@ audit` measures each setting on the actual build; this file says what's realisti
 - **Presence-limited effects** (auras, some minion/debuff effects) need you near the target.
 - **Poison/bleed**: default poison stack limit is 1 unless raised (PoB base
   `PoisonStacksMax` 1); bleed bonuses vs moving
-  or aggravated targets are situational.
+  or aggravated targets are situational. 1.0.0 adds Necrotic Poison, which ignores the limit,
+  and doubles bleed magnitude; PoB 0.23.1 models neither.
 - **Minions**: count limited by Spirit; revive timers and boss AoE make uptime < 100%.
 - **Mana**: high gem levels are costly; check cost/s against regen/leech and flask reliance.
 

@@ -3,10 +3,19 @@ game: poe2
 game_version: "0.5"
 last_verified: 2026-12-05
 expires: 2026-12-11
+notes_checked: "2026-12-08 against the official 1.0.0 notes: 1.0 section added"
 note: Intentionally no numeric defence benchmarks. 0.5 changed armour/evasion values, ES recharge and leech and added Runic Ward and Deflect; 0.5.2 reduced monster lethality; 1.0 reworks the tree and supports. Numbers written now would be wrong within days.
 ---
 
 # PoE2 benchmarks: structure only (until 1.0 settles)
+
+## 1.0.0 (official notes, 2026-12-08)
+
+The observed sample at the end is 0.5 and void for 1.0 numbers. Things to check on 1.0 builds:
+6 charm slots (was 3), flask investment much stronger, exposure −30% unless a source says
+otherwise, Corrupted Blood reworked, and the maps the notes list as able to fail (no retry
+after a death; `patch-1.0/endgame-and-fixes.md`). Gather fresh HC
+medians after launch; until PoB-PoE2 supports 1.0, PoB defence numbers are 0.5 numbers.
 
 ## How to produce numbers when needed
 

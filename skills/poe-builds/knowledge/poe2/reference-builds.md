@@ -12,6 +12,13 @@ note: Showcase builds chosen by their authors to post, so they lean well-geared.
 
 # PoE2 reference builds (community, engine-checked)
 
+> **These are 0.5 builds.** 1.0.0 (2026-12-11) refunds every passive tree, moves the jewel
+> sockets, removes 38 support entries (Bleed, Poison, Armour Break, the elemental Penetration
+> supports among them), cuts crit and Cast on Critical energy, and changes many skills and
+> uniques (`current.md`, `patch-1.0/`). Use them for structure (archetype, links, gear
+> priorities) and check each support and unique against `patch-1.0/` before copying anything.
+> Their numbers are 0.5 numbers.
+
 14 publicly posted builds, each loaded into the engine. Use this file for two things:
 
 1. **Reference for a new build** (`workflows/create-build.md` step 2): find a build in the same

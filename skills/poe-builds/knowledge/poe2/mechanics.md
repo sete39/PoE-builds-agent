@@ -4,6 +4,7 @@ game_version: "0.5"
 last_verified: 2026-12-05
 sections_checked_2026-12-06: "Skill gems bullet, Damage multi-hit bullet, Mechanics confirmed on poe2db, Numbers as PoB-PoE2 0.23.1 calculates them"
 expires: 2026-12-11 (1.0 reworks the tree, supports, several ascendancies and defences); needs a full 1.0 pass
+notes_checked: "2026-12-08: compared with the official 1.0.0 notes; differences listed in '1.0.0 changes to this sheet'. Body text and tables still describe 0.5 / PoB-PoE2 0.23.1."
 sources:
   - Expert knowledge of PoE2 design (stable concepts)
   - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05)
@@ -11,6 +12,7 @@ sources:
   - https://www.pathofexile.com/forum/view-thread/3826682 (official 0.3.0 notes; support gem copy rule removed; quotes re-fetched 2026-12-06; no later reversal found in the sources read)
   - https://www.pathofexile.com/forum/view-thread/3932540 (official 0.5.0 notes thread; Runic Ward text re-fetched 2026-12-06; deflect and leech figures from the poe2db 0.5.0 mirror and PoB code)
   - poe2db.tw /us/Monster_Power, /us/Cast_on_Critical, /us/Fully_Broken_Armour, /us/Crushing_Blows (tier 2), re-fetched 2026-12-06
+  - https://pathofexile2.com/news/683 (official 1.0.0 notes, 2026-12-08; tier 1), for the 1.0.0 section only
   - poe2db.tw /us/Projectile, /us/Chain, /us/Fork, /us/Ignite, /us/Bleeding, /us/Poison, /us/Exposure, /us/Accuracy, /us/Deflect, /us/Runic_Ward (tier 2), quotes re-fetched and checked 2026-12-06
 ---
 
@@ -18,6 +20,36 @@ sources:
 
 PoE2 is a different game from PoE1. **Never transfer a PoE1 mechanic without checking.**
 After 1.0 launches, verify each section against the 1.0 notes before relying on it.
+
+## 1.0.0 changes to this sheet (official notes, 2026-12-08)
+
+The rest of this file is 0.5 and what PoB-PoE2 0.23.1 computes. In 1.0.0, per the notes
+(details in `patch-1.0/mechanics-and-tree.md`):
+
+| Mechanic | 0.5 / PoB 0.23.1 | 1.0.0 |
+|---|---|---|
+| Poison | 2 s; limit 1 unless raised | 4 s base; **Necrotic Poison** doesn't count towards the limit; gas clouds apply one Necrotic Poison while the target stays in them |
+| Bleed | 15% of the hit per second, 5 s | 30% per second; 8 s on monsters (players and minions unchanged) |
+| Ignite | 4 s | 5 s; Wildfire-style spreading every 0.5 s (was 1 s) |
+| Exposure | −20% | −30% unless specified |
+| Critical Weakness | +1% base crit per stack, 4 s, 20 stacks | +1% **total** crit per stack (ignores % increases), 8 s, 10 stacks |
+| Fully Broken Armour / Sundered | 20% / +20% increased physical damage taken, 12 s | 25% / +25%, 15 s |
+| Impale | 60 stacks | 20 stacks, easier to apply; extracting from a poisoned target explodes |
+| Freeze, Pin consumption | once | rares twice, uniques three times before the effect ends |
+| Withered | 5% increased chaos damage taken | 5% increased damage over time taken, up to 10 stacks |
+| Charm slots | up to 3 | up to 6 |
+| Arcane Surge | 4 s | 8 s |
+| Volatility | exists | removed |
+| Combo | falloff set per skill | always falls off after 6 s |
+| Companion revive | 7.5 s | 15 s (other minions 7.5 s) |
+| Energy (meta gems) | scales past the ailment threshold | % of ailment threshold capped at 100%, so max base Energy per instance = the target's Power; Cast on Critical lost a hidden energy multiplier |
+| Totems | own cooldowns, skill cost free | use your skill's cooldown and charges; you pay the cost on each use |
+| Skill cooldowns | start on use | start when the effect begins (interrupts no longer waste them) |
+| Attack time | some skills had Total Attack Time | all now Added Attack Time: global attack speed fully applies |
+| Dual wield | inconsistent | skills hitting with both weapons use the average attack speed |
+| Tree | crit chance; sources of bleed, poison, impale, armour break, blind, daze; max charges | all removed (impale gets new scaling nodes; max-charge +2 notables now +1); 63 jewel sockets behind notables; radius jewels 30% smaller |
+| Corrupted Blood | old rules | reworked: extra life loss when taking damage, capped at half maximum life |
+| New | – | Decay (chaos debuff), Opening Blows (hits above 65/80/90/95% life for normal/magic/rare/unique), Necrotic Poison, Nightguard (Embrace the Night) |
 
 ## How PoE2 differs (concepts)
 
@@ -40,8 +72,8 @@ After 1.0 launches, verify each section against the 1.0 notes before relying on 
   freeze", "vs armour broken") are central to many builds.
 - **Charges**: power/frenzy/endurance charges often generated and consumed by specific
   skills, not passively maintained.
-- **Charms** (conditional automatic utility, e.g. against freeze/stun) and life/mana
-  flasks that recover over time.
+- **Charms** (conditional automatic utility, e.g. against freeze/stun; up to 6 slots in
+  1.0.0, was 3) and life/mana flasks that recover over time.
 - **Currency**: exalted and divine orbs are the main trade currency (chaos also used);
   poe.ninja reports rates per league.
 
@@ -131,5 +163,6 @@ Witchhunter, Gemling Legionnaire), Druid (Oracle, Shaman), Witch (Infernalist, B
 Mage, Lich; PoB also lists an Abyssal Lich variant), Sorceress (Stormweaver,
 Chronomancer, Disciple of Varashta), Monk (Martial Artist, Invoker, Acolyte of Chayula).
 0.5 added Martial Artist (Monk) and Spirit Walker (Huntress).
-**1.0 adds Shadow and Duelist** (10 classes, 26 ascendancies reported; see `current.md`).
+**1.0.0 adds Duelist** (Knight; the notes also name Master at Arms but show no tree) **and
+Shadow** (Assassin, Infiltrator): 10 classes. New nodes: `patch-1.0/new-ascendancies.md`.
 Ascendancy trials: Trial of the Sekhemas (honour), Trial of Chaos (overhauled in 0.5.5).

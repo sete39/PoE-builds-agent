@@ -59,6 +59,9 @@ Knowledge (read what the task needs, not everything):
 - Per game (`knowledge/poe1/`, `knowledge/poe2/`): `pob-pitfalls.md` (**always for
   reviews**), `benchmarks.md`, `gear.md` and `reference-builds.md` (**always when creating**), `mechanics.md`,
   `archetypes.md`, `current.md` (patch notes, league, meta, prices; the most volatile)
+- PoE2 1.0.0 patch digests (`knowledge/poe2/patch-1.0/`): skills, supports, uniques,
+  ascendancies (old and new), items, mechanics and tree, endgame and build-relevant fixes. Read
+  the files for the build's skills and items before giving 1.0 advice
 - User-local learned notes: `poe-agent notes show --game <g>` (research saved in earlier
   sessions; tier 3–4 entries are unverified)
 

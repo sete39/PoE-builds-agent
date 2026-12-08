@@ -3,6 +3,7 @@ game: poe2
 game_version: "0.5"
 last_verified: 2026-12-05
 expires: 2026-12-11 (support gem rebalance, tree overhaul and ascendancy reworks in 1.0)
+notes_checked: "2026-12-08 against the official 1.0.0 notes: the 1.0.0 banner and the DoT row were updated; the rest is 0.5"
 sources:
   - Expert knowledge of PoE2 design patterns; mid-0.5 usage from https://timesaver.gg/blog/poe2-0-5-4-best-builds-tier-list (tier 4, low confidence)
   - PoB-PoE2 0.23.1 data (poison stack limit 1, Culmination II combo values, ascendancy names; checked 2026-12-05). Needs a full 1.0 pass.
@@ -15,6 +16,15 @@ sources:
 PoE2 archetypes are built around **setup → payoff** loops and a **Spirit budget**.
 After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 builds page.
 
+> **1.0.0 (official notes, 2026-12-08) changes the scaling routes below.** Crit chance left the
+> tree and Cast on Critical energy is capped (crit and CoC loops weaker); the tree no longer
+> inflicts bleed, poison, impale or armour break and their generic supports were removed, while bleed
+> and poison themselves got stronger (inflict them from skills, items or ascendancy); caster
+> +gem-level mods shrank; two-handers and quivers were cut; Spectres and Tamed Beasts lost
+> spell and flat-attack damage; totems pay costs and share your cooldowns; flask investment
+> was buffed and charm slots go up to 6. The table and the 0.5 guide patterns below are 0.5.
+> See `current.md` and `patch-1.0/`.
+
 | Family | Loop / engine | Typical needs | Watch out for |
 |---|---|---|---|
 | **Freeze/cold payoff (spells)** | Build freeze with cold hits → consume/shatter for burst | Cast speed, cold damage, freeze build-up, ES/Spirit for buffs | Boss freeze thresholds; payoff uptime; PoB showing payoff as permanent |
@@ -23,7 +33,7 @@ After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 buil
 | **Bow/crossbow projectile attacks** | Projectile count, chaining, ammo/grenade mechanics (crossbow) | Crit or elemental scaling, attack speed | Overlap/projectile count assumptions; ammo reload |
 | **Combo/martial (Monk-style)** | Build combo/charges → culminations/finishers | Attack speed, charge generation | Combo/charge assumptions at max; 0.5 Culmination II changes (max 10 Combo, 4% more per Combo) |
 | **Minions** | Spirit-limited minion count, minion gem levels, command skills | Spirit, +minion levels, minion defences | Revive timers; minion count vs Spirit; boss AoE |
-| **DoT / ailment (poison, bleed, ignite)** | Stack application, magnitude, duration | Hit rate, stack limit increases | Default poison stack limit 1; ramp time |
+| **DoT / ailment (poison, bleed, ignite)** | Stack application, magnitude, duration | Hit rate, stack limit increases | 0.5: default poison stack limit 1; ramp time. 1.0.0: Necrotic Poison ignores the limit, bleed and poison supports and tree sources removed (inflict them from skills, items, ascendancy) |
 | **Trigger / meta gems** | Energy generation → triggered spells | Energy sources, Spirit for meta gems | Energy varies by enemy rarity; complexity |
 | **Attribute or defence stacking** (e.g. Gemling Legionnaire-style) | A stat converted into power via ascendancy/uniques | Specific items/ascendancy | Nerf-prone; item dependency |
 
@@ -40,6 +50,10 @@ Projectile/Melee Skills" on weapon, amulet, gloves and quiver ranks with weapon 
 behind it. Check a skill with `pob gem "<skill>" --levels 1,20,21 --game poe2`.
 
 ## How 0.5 guide builds are put together (maxroll, tier 3)
+
+> 0.5 patterns. Trees, supports and several ascendancies changed in 1.0.0: use these for how
+> authors structure a build, not as a 1.0 recipe. Cast on Critical Comet in particular lost
+> energy (energy per hit capped at the target's Power, a hidden multiplier removed).
 
 From 119 maxroll PoE2 guides (2026-12-07): 76 text guides (21 for 0.5.5, 5 for 0.5.4, the
 rest 0.1-0.4 or undated) and 43 planners for 0.5.4/0.5.5. Patterns that repeat across

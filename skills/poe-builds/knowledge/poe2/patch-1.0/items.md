@@ -1,0 +1,210 @@
+---
+game: poe2
+game_version: "1.0.0 (Full Release, live 2026-12-11)"
+last_verified: 2026-12-08
+sources:
+  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Condensed by extraction; every line was checked to quote the notes exactly, and numbers in each line appear in the quoted text."
+note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
+topic: "PoE2 1.0.0: item, crafting, rune and base changes"
+---
+
+# PoE2 1.0.0: item, crafting, rune and base changes
+
+Caster gem-level mods moved and shrank, two-hand weapons fell relative to one-hand, martial-weapon crit is now a local increase, jewels lost crit chance and ailment-chance mods and passive-radius jewels lost 30% radius, quality cap rose to 50%. Weapon base damage changes are not listed in the notes.
+
+## Item Changes
+
+- Staff modifiers: all-Spell-Gem level bonus now up to +4 and a prefix (was up to +6, suffix)
+- Staff modifiers: Spell Gem tag level bonus now up to +5 and a prefix (was up to +7, suffix)
+- Wand modifiers: all-Spell-Gem level bonus now up to +3 and a prefix (was up to +4, suffix)
+- Wand modifiers: Spell Gem tag level bonus now up to +4 and a prefix (was up to +5, suffix)
+- Focus modifiers: all-Spell-Gem level bonus now +1 and a prefix (was up to +2, suffix)
+- Staff, Wand and Focus damage prefixes: now grant more damage of the matching type; values not finalised, generally lower
+- Staves, Wands and Foci: new suffix modifiers coming, details not finalised
+- Soul Core of Vizoma: new Socketable added
+- Celestial Alloy on Martial Weapons: now 5-8% increased Critical Hit Chance (was 5-8% increased Attack Speed)
+- Swift Allow on Belts: no longer grants Flasks gaining 0.75-1 Charges per Second
+- Fluxes: now transform a single random modifier and cannot create multiple modifiers of the same type
+- Fracturing Orb: now only usable on Rare items with at least 4 Fracturable Modifiers (was 4 Modifiers)
+- Desecrated Modifiers: now stated as unable to be Fractured
+- Essence of the Breach: now applies +20% to Maximum Quality as a Fractured Modifier
+- Aldur's Legacy Runes: can no longer be socketed into the Unique item they came from
+- Aldur's Legacy Runes: 7 new runes added
+- Aldur's Legacy Runes: now Socket-Bound, cannot be socketed into Martial Artist Runic Meridian Tattoos
+- Legacy of Bristleboar Rune: no longer gains 10 Rage on Critical Hit; now Every Rage grants 1 Life Regeneration per second
+- Legacy of The Unleashed Rune: 20% of hit damage bypasses Energy Shield when ES is below half, now 20% (was 25%)
+- Legacy of Wanderlust Rune: now 66% reduced Slowing Potency of Debuffs on You (was Speed unaffected by Slows)
+- Legacy of Hoghunt Rune: Critical Hit Chance now +3% (was +5%)
+- Legacy of Runeseeker's Call Rune: 65% increased Effect of Socketed Runes for Wands (was 75%)
+- Legacy of Kingsguard Rune: disabled; existing items unaffected
+- Legacy of the Smiling Knight Rune: Aggravate Bleed on Critical Hit chance now 50% (was 100%)
+- Smiling Knight Rune Bonded Modifier: now 15% increased Critical Hit Chance (was 20%)
+- Legacy of Edyrn's Tusks Rune: no longer grants 50% chance to Bleed on Hit or 50% reduced Slow Potency; now +120-160 Physical Thorns Damage
+- Legacy of The Blood Thorn Rune: now adds 10 to 17 Physical Damage (was 4 to 8), no longer causes Bleeding on Hit
+- Blood Thorn Rune Bonded Modifier: now +5% Thorns Critical Hit Chance (was 10% increased Magnitude of Bleeding)
+- Legacy of Elevore Rune: now uses a random Charm when you Deflect a Hit (was Charms gain 1 charge per second and +1 Charm Slot)
+- Legacy of a Worthy Foe Rune: renamed to Legacy of Eyes of the Runefather
+- Legacy of Spiteful Floret Rune Bonded Modifier: now +10 to Strength (was 20% chance for Attacks to cause Bleeding)
+- Rune of Acrobatics: renamed Rune of Liberation, now grants +1 Charm Slot when socketed into a Weapon
+- Body Runes in Martial Weapons: now leech 5/6/7/8% of Physical Damage as Life (was 3/4/5/6%)
+- Body Runes in Wands or Staves: now +30/45/60/75 Maximum Energy Shield (was +30/40/50/60)
+- Body Runes in Armour: now +30/60/75/90 Maximum Life (was +30/45/60/75)
+- Desert Runes in Wands or Staves: now 12/14/16/18% of Damage as Extra Fire Damage (was 6/8/10/12%)
+- Glacial Runes in Wands or Staves: now 12/14/16/18% of Damage as Extra Cold Damage (was 6/8/10/12%)
+- Iron Runes in Wands or Staves: now 25/40/50/60% Increased Spell Damage (was 20/25/30/35%)
+- Iron Rune Bonded Modifier on Wands and Staves: now 15% increased Immobilisation Buildup (was Break Armour on Spell Critical Hit, 12% of Physical Damage)
+- Mind Runes in Martial Weapons: now leech 5/6/7/8% of Physical Damage as Mana (was 2/3/4/5%)
+- Stone Runes in Armour: now +50/80/110/140 to Stun and Ailment Threshold (was +50/75/100/125 to Stun Threshold only)
+- Storm Runes in Wands or Staves: now 12/14/16/18% of Damage as Extra Lightning (was 6/8/10/12)
+- Saqawal's Rune of the Sky in Wands or Staves: now 7% of Damage as Extra Damage of All Elements (was 5%)
+- Rune of Thrud's Might: items it is socketed into can no longer roll increased speed or critical modifier magnitudes
+- Astrid's Creativity Rune: now Socket-Bound
+- Vision Runes: can no longer be obtained
+- Warding Rune of Equinox: now 60% less Mana Regeneration Rate (was 40%)
+- Soul Core of Quipolatl: now Limited to 1
+- Fox Idol: no longer grants its Bonded Modifier when socketed into Body Armour
+- Idol of Thruldana in Martial Weapons: targets can be affected by +1 of your Poisons, Poisons deal 10% slower (was 25% reduced Poison Duration)
+- Idol of Maxarius in Sceptres: now +0.30 Flask Charges per Second (was +0.20)
+- Ancient Potent Liquid Melancholy Emotion: now grants Upgrades Radius to Large crafted Modifier (was Very Large)
+- Shields: split into Tower Shields, Crest Shields and Targes item classes; existing items updated
+- Targes: now grant Parry instead of Raise Shield
+- Martial Weapons: Attack Speed, Critical Hit Chance and base Damage adjusted on many weapons; base Damage changes not listed
+- Two-handed Martial Weapons: now roughly 1.3 times One-handed damage (was roughly 1.4 times)
+- Two-hand Weapon Added Damage modifiers: reduced by roughly 9%
+- Winged Spear, Runeforged Winged Spear and Soaring Spear: now 1.6 Attacks per second (was 1.7)
+- Listed War, Swift, Flying and Crossblade Spears: now 1.55 Attacks per second (was 1.6)
+- Seaglass Spear and Akoyan Spear: now 1.55 Attacks per second (was 1.6)
+- Seaglass Spear and Akoyan Spear: base Critical Hit Chance now 7.5% (was 7%)
+- Construct Hammer, Structured Hammer and Fortified Hammer: now 1.3 Attacks per second (was 1.4)
+- Plated Mace, Marching Mace, Runeforged Marching Mace and Crown Mace: now 1.35 Attacks per second (was 1.4)
+- Morning Star and Runeforged Morning Star: now 1.35 Attacks per second (was 1.45)
+- Warpick, Runeforged Warpick, Battle Pick and Strife Pick: now 1.4 Attacks per second (was 1.45)
+- Smithing Hammer, Spiked Club, Brigand Mace and other listed weapons: now 1.4 Attacks per second (was 1.45)
+- Runeforged Spiked Club: now 1.4 Attacks per second (was 1.5)
+- Slim Mace, Runeforged Slim Mace, Flared Mace and Flanged Mace: now 1.45 Attacks per second (was 1.55)
+- Felled Greatclub and its Runeforged and Runemastered versions: now 1.2 Attacks per second (was 1.1)
+- Studded Greatclub and its Runeforged and Runemastered versions: now 1.15 Attacks per second (was 1.1)
+- Forge Maul, Runeforged Forge Maul, Blacksmith Maul and Anvil Maul: now 1.1 Attacks per second (was 1.05)
+- Oak Greathammer variants and Ironwood Greathammer: now 1.05 Attacks per second (was 1)
+- Giant Maul: now 1 Attack per second (was 1.1)
+- Hefty Quarterstaff and Skullcrusher Quarterstaff: now 1.25 Attacks per second (was 1.3)
+- Barrier, Guardian and Aegis Quarterstaffs: now 1.3 Attacks per second (was 1.4)
+- Barbarous Quarterstaff: now 1.3 Attacks per second (was 1.4)
+- Barbarous Quarterstaff: base Critical Hit Chance now 13% (was 12%)
+- Long Quarterstaff and other listed Quarterstaffs: now 1.35 Attacks per second (was 1.4)
+- Crescent Quarterstaff and other listed Quarterstaffs: now 1.4 Attacks per second (was 1.5)
+- Sinister Quarterstaff: now 1.3 Attacks per second (was 1.4)
+- Sinister Quarterstaff: base Critical Hit Chance now 13% (was 12%)
+- Gothic Quarterstaff: now 1.3 Attacks per second (was 1.4)
+- Gothic Quarterstaff: base Critical Hit Chance now 13% (was 12%)
+- Runeforged Gothic Quarterstaff: base Critical Hit Chance now 13% (was 12%)
+- Runemastered Gothic Quarterstaff: now 1.5 Attacks per second (was 1.4)
+- Runemastered Gothic Quarterstaff: base Critical Hit Chance now 13% (was 12%)
+- Dyad, Twin and Gemini Crossbow implicit: now Rain Skills fire an additional Projectile (was Loads an additional Bolt)
+- Construct, Bleak and Desolate Crossbow implicit: now Loads an additional Bolt
+- Piercing and Elegant Crossbow implicit: now Bolts Pierce an additional target (was 20-30% chance to Pierce an enemy)
+- Blackfire Crossbow implicit: now 30-40% increased Ignite Magnitude
+- Blackfire Crossbow: now deals 6-36 Fire Damage
+- Trarthan Cannon Crossbow: now also has 15-25% increased Cooldown Recovery Rate for Grenade Skills implicit
+- Alloy Crossbow: now 1.65 Attacks per second (was 1.7)
+- Blackfire Crossbow: now 1.5 Attacks per second (was 1.6)
+- Bleak Crossbow: now 1.55 Attacks per second (was 1.6)
+- Bleak Crossbow: Reload Time now 1.00 second (was 0.8)
+- Bombard Crossbow: now 1.55 Attacks per second (was 1.65)
+- Cannonade Crossbow: now 1.55 Attacks per second (was 1.65)
+- Construct Crossbow: now 1.55 Attacks per second (was 1.6)
+- Dyad Crossbow: now 1.55 Attacks per second (was 1.6)
+- Dyad Crossbow: Reload Time now 0.8 second (was 1.1)
+- Desolate Crossbow: now 1.55 Attacks per second (was 1.6)
+- Desolate Crossbow: Reload Time now 1.00 second (was 0.8)
+- Elegant Crossbow: now 1.55 Attacks per second (was 1.65)
+- Elegant Crossbow: Critical Hit Chance now 8.5% (was 5%)
+- Engraved Crossbow: Reload Time now 0.6 second (was 0.8)
+- Gemini Crossbow: now 1.55 Attacks per second (was 1.6)
+- Gemini Crossbow: Reload Time now 1.1 second (was 0.8)
+- Painted Crossbow: Reload Time now 0.6 (was 0.8)
+- Piercing Crossbow: now 1.55 Attacks per second (was 1.65)
+- Piercing Crossbow: Critical Hit Chance now 8.5% (was 5%)
+- Robust Crossbow: now 1.45 Attacks per second (was 1.55)
+- Runeforged Bombard Crossbow: now 1.6 Attacks per second (was 1.65)
+- Runeforged Bombard Crossbow: Reload Time now 0.65 second (was 0.6)
+- Runeforged Dyad Crossbow: now 1.55 Attacks per second (was 1.6)
+- Runeforged Dyad Crossbow: Reload Time now 0.8 second (was 1.1)
+- Runeforged Sturdy Crossbow: Critical Hit Chance now 5% (was 7%)
+- Runemastered Dyad Crossbow: now 1.55 Attacks per second (was 1.6)
+- Runemastered Dyad Crossbow: Reload Time now 0.5 second (was 0.75)
+- Runemastered Dyad Crossbow: Critical Hit Chance now 10% (was 7%)
+- Siege Crossbow: now 1.55 Attacks per second (was 1.65)
+- Stout Crossbow: now 1.45 Attacks per second (was 1.55)
+- Sturdy Crossbow: now 1.45 Attacks per second (was 1.55)
+- Twin Crossbow: now 1.55 Attacks per second (was 1.6)
+- Twin Crossbow: Reload Time now 0.8 second (was 1.1)
+- Varnished Crossbow: Reload Time now 0.6 (was 0.8)
+- Tense Crossbow base type: level requirement now 5 (was 4)
+- Conqueror Plate, Corvus Mantle and Enlightened Robe: level requirement now 67 (was 68)
+- Listed base types incl. Blacksteel Tower Shield and Death Mask: level requirement now 61 (was 65)
+- Sanctified Staff base type: level requirement now 58 (was 56)
+- Execratus Hammer base type: level requirement now 57 (was 55)
+- Paralysing Staff base type: level requirement now 54 (was 52)
+- Stratified Targe and Voltfang Talisman: level requirement now 45 (was 46)
+- Weapons: 18 new Suffix Modifiers added
+- Spiked Club and Runeforged Spiked Club: new implicit, 25% increased Melee Strike Range
+- Plated Mace, Marching Mace and Crown Mace: new implicit, 20-25% chance for Empowered Slams to cause an Aftershock
+- Brigand Mace: new implicit, Hits Break 15-25 Armour
+- Marauding Mace: new implicit, Hits Break 150-250 Armour
+- Morning Star: new implicit, 15-20% chance to Sunder Fully Broken Armour on Hit
+- Construct Hammer and Fortified Hammer implicit: now 25% chance for Slam Skills to create Jagged Ground (was 40% chance to Daze on Hit)
+- Jade Club and Akoyan Club implicit: now Generate 1 Glory when you kill an enemy (was Always Hits)
+- Martial Weapon Critical Hit Chance modifiers: now Increased Local Critical Hit Chance, 57-66% at Tier 1 (was +4.41-5% Critical Hit Chance)
+- "of Unmaking" Modifier: now 35-40% increased Critical Hit Chance (was 35-38%)
+- Critical Damage Bonus Modifiers: can no longer roll on Gloves
+- Critical Hit Chance Modifiers: can now roll on Gloves
+- Armour Maximum Life modifiers: Body Armour now +225-250 at Tier 1 (was +200-214)
+- Most jewel modifiers: now a smaller range of possible values
+- Weapon- and skill-type-specific critical damage bonus modifiers: no longer obtainable on jewels
+- Increased Critical Damage Bonus and Ailment effect from Critical hits: can now roll on all jewel types
+- Jewels: 16 new Jewel Modifiers for Duelist, Shadow and Warrior
+- Time-Lost Jewels: 14 new Jewel Modifiers for Duelist, Shadow and Warrior
+- Poison Chance: no longer obtainable from Corruption Implicit Modifiers or Jewels
+- Passive-modifying Jewels in a radius, including Uniques: effect Radius lowered by 30%
+- Against the Darkness: Notable Passive Skills in Radius grant +6-8 to Spirit (was +8-12)
+- Ancient Liquid Despair on Emeralds: now grants increased Ailment Magnitude (was Critical Hit Chance for Attacks)
+- Ancient Liquid Despair on Sapphires: now grants Increased Skill Effect Duration (was Critical Hit Chance for Spells)
+- Concentrated Liquid Fear: now grants Critical Hit Damage on all Jewels (was Warcry Speed and Critical Hit Damage for Attacks and Spells)
+- Ancient Concentrated Liquid Fear: now grants Critical Hit Damage on all Jewels (was Warcry Speed and Critical Hit Damage for Attacks and Spells)
+- Ancient Potent Liquid Melancholy: now grants Time-lost Jewels Upgrades Radius to Large and 25% reduced effect of Small Passives (was none)
+- Ancient Potent and Ancient Liquid Contempt: +1 Prefix and +1 Suffix Allowed jewel modifiers are now Fractured Modifiers
+- Bolting Timelost Jewel Modifier: 1-2% increased damage with Crossbow attacks (was 2-3%)
+- Perforating Timelost Jewel Modifier: 1-2% increased damage with Bow attacks (was 2-3%)
+- Time-Lost Jewel Modifier for Notable Passives in Radius: regenerate 0.1-0.15% of maximum Life per second (was 0.03-0.07%)
+- Chance to inflict Bleeding on Hit modifiers: can no longer roll on Jewels, Radius Jewels, Mace Corruption Outcomes or Desecration Outcomes
+- Blind on Hit, Daze on Hit and Incision on Hit modifiers: can no longer roll on Jewels
+- Attack Speed for specific Weapon types: can no longer roll on Jewels; only general increased Attack Speed
+- Critical Hit Chance modifiers: can no longer roll on Jewels
+- Desecrated Wand Prefix: 27-38% increased Magnitude of Bleeding replaced with 74-89% increased Damage Over Time
+- Serrated Quiver implicit: now Attacks have a 15-20% chance to Maim on Hit (was 20-30% chance to cause Bleeding)
+- Chance to inflict Incision on Hit with Attacks Desecrated Modifier: can no longer roll
+- Belts: new prefix modifiers granting Flasks +0.56-0.62 Flask Charges per second at highest Tier
+- Fine Belt implicit: Flasks gain 0.25-0.33 Flask Charges per Second (was 0.17)
+- Belt implicit modifiers: now +1-2 Charm Slots (was +1-3)
+- Amulet Increased Spell Damage modifiers: now 39-45% at Tier 1 (was 27-30%)
+- Ring Increased Fire Damage modifiers: now 35-40% at Tier 1 (was 27-30%)
+- Ring Increased Cold Damage modifiers: now 35-40% at Tier 1 (was 27-30%)
+- Ring Increased Lightning Damage modifiers: now 35-40% at Tier 1 (was 27-30%)
+- Ring Increased Chaos Damage modifiers: now 35-40% at Tier 1 (was 27-30%)
+- Jewellery Increased Cast Speed modifiers: now 21-24% at Tier 1 (was 25-28%)
+- Wand and Focus Increased Cast Speed modifiers: now 28-30% at Tier 1 (was 33-35%)
+- Staff Increased Cast Speed modifiers: now 43-48% at Tier 1 (was 50-52%)
+- Cremating added Fire Damage to Attacks modifier: can no longer roll on Quivers
+- Entombing added Cold Damage to Attacks modifier: can no longer roll on Quivers
+- Electrocuting added Lightning Damage to Attacks modifier: can no longer roll on Quivers
+- Quiver Increased Projectile Speed modifiers: now 36-40% at Tier 1 (was 42-46%)
+- Quiver Increased Damage with Bow Skills modifiers: now 41-45% at Tier 1 (was 51-58%)
+- Toxic Quiver implicit: now 15-25% increased Magnitude of Poisons you Inflict (was 20-30% chance to Poison on Hit with Attacks)
+- of Amanamu Gloves modifier: chance to Daze on Hit can no longer roll
+- Lament, Portent, Absent and Corona Amulets: no longer always generate as Normal Rarity when created from The Genesis Tree
+- Rawhide Belt implicit: now 30-40% increased Life recovery from Flasks (was 20-30%)
+- Linen Belt implicit: now 30-40% increased Mana recovery from Flasks (was 20-30%)
+- Medved's Tending soul modifiers on Body Armour: now 1–15% increased Life, Mana or Spirit (was 1–20%)
+- Sword Spear base type: renamed to Bladed Spear
+- Item quality hard cap: now 50% (was 40%)

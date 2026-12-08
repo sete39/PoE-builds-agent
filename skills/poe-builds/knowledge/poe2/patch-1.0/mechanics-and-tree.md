@@ -1,0 +1,157 @@
+---
+game: poe2
+game_version: "1.0.0 (Full Release, live 2026-12-11)"
+last_verified: 2026-12-08
+sources:
+  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Condensed by extraction; every line was checked to quote the notes exactly, and numbers in each line appear in the quoted text."
+note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
+topic: "PoE2 1.0.0: core mechanics and passive tree changes"
+---
+
+# PoE2 1.0.0: core mechanics and passive tree changes
+
+Systemic changes (ailments, debuffs, flasks, charms, Spirit buffs, hazards) and the passive tree overhaul. The new tree's data is not in these notes: GGG said it would publish the tree JSON shortly before release. `current.md` summarises what matters most for builds.
+
+## Player Changes
+
+- Campaign experience: adjusted to reduce players being underlevelled relative to monsters
+- Corrupted Blood: reworked into a debuff causing additional Life Loss when taking damage
+- Corrupted Blood: can be inflicted up to half maximum Life by default
+- Corrupted Blood: Life lost to damage removes an equal amount of Corrupted Blood, doubling the Life loss
+- Corrupted Blood: Life loss beyond the removable Corrupted Blood is not doubled
+- Corrupted Blood: excess Life Recovery harmlessly removes it
+- Corrupted Blood: hits that inflict it cannot also remove it
+- Decay: new debuff applied by a number of Chaos skills
+- Decay: applied by Contagion, Essence Drain and Profane Ritual; removable by Soul Extraction
+- Opening Blows: new keyword for hits against enemies above a Life threshold
+- Opening Blows: Life threshold is 65% for Normal, 80% Magic, 90% Rare, 95% Unique enemies
+- Marohi Erqi: now Opening Blows Heavy Stun enemies (was Heavy Stuns enemies on Full Life)
+- Decimating Strike: now removes between 5% and 30% of Life via Opening Blows
+- Poison: base duration now 4 seconds (was 2)
+- Necrotic Poison: new Poison type that does not count toward the maximum Poisons on a target
+- Gas Clouds: now always inflict a single Necrotic Poison while targets remain in the cloud
+- Gas Clouds: no longer repeatedly inflict new poisons while targets stay in the cloud
+- Gas Clouds: a target cannot be affected by multiple Gas Cloud poisons at once
+- Bleeding: base Magnitude now 30% of pre-mitigation Physical damage per second (was 15%)
+- Bleeding: base duration on Monsters now 8 seconds (was 5 seconds)
+- Ignite: base duration now 5 seconds (was 4 seconds)
+- Ignite spread from Wildfire and similar effects: now every 0.5 seconds (was 1 second)
+- Arcane Surge: buff now lasts 8 seconds (was 4)
+- Volatility buff: removed from the game; related support gems deleted on login
+- Exposure: now -30% to Elemental Resistances by default (was -20%)
+- Trial of the Sekhemas: damage dealt to Ward now causes Honour loss
+- Charm Slots: maximum now 6 (was 3)
+- Critical Weakness: now +1% Total Critical Hit Chance, no longer scaling with Hit crit modifiers (was Base Critical Hit Chance)
+- Critical Weakness: duration now 8 seconds by default (was 4)
+- Critical Weakness: maximum stacks now 10 (was 20)
+- Armour Break and Fully Broken Armour: base duration on Enemies now 15 seconds (was 12)
+- Fully Broken Armour: now 25% increased Physical Damage taken (was 20%)
+- Sundered Armour: now an additional 25% increased Physical Damage taken (was 20%)
+- Impale: now easier to apply, with new Passive Skill Tree options to invest in it
+- Impale: default stack limit now 20 (was 60)
+- Impale: extracting from a Poisoned target causes an explosion dealing stored damage within 1.5 metres
+- Impale: hits that can inflict Impale are now always prevented from extracting it
+- Dreadfist: no longer has the Critical Hits cannot Extract Impale modifier, now automatic from its Critical Hits inflict Impale modifier
+- Freeze and Pin: can now be Consumed on enemies multiple times before immobilisation is removed
+- Freeze and Pin: consumable once on Normal and Magic enemies, twice on Rare, three times on Unique by default
+- Freeze and Pin: enemies become immune only after enough consumes to fully remove the debuff
+- Freeze and Pin: additional methods now exist to increase the consume count
+- Flasks: potency significantly enhanced for much better sustain, aiming for parity with Life or Mana Leech
+- Withered: now 5% increased Damage over time Taken (was 5% increased Chaos Damage Taken)
+- Withered: can now be inflicted up to 10 times
+- Jagged Ground: base duration now 4 seconds
+- Jagged Ground: now slows enemies' movement speed by 40% by default
+- Archon of Undeath: now 25% more Undead Minion Damage (was Minion Damage)
+- Archon of Undeath: Undead Minion Command Skills now 100% increased Cooldown recovery (was 200% more Cooldown Recovery Rate)
+- Combo falloff: now always occurs after 6 seconds, not set per Skill and Support gem
+- Dual wielding: attacks hitting with both weapons in one use now always use average attack speed of both weapons
+- Dual wielding: triggered attacks from a weapon hit now consistently use that weapon's damage
+- Dual wielding: other triggered attacks now consistently alternate weapons
+- Spirit buffs: effects granted by Rite of the Passage and other sources changed; details follow
+- Spirit Of The Owl: 25% increased Energy Shield Recharge Rate, 30% increased Damage, 20% of Damage as Extra Cold Damage
+- Spirit Of The Owl: periodically summons a spiritual Owl that conjures a Freezing and Chilling Cold tornado
+- Spirit Of The Serpent: 20% of Damage as Extra Chaos Damage, 50% increased Poison Magnitude, 30% increased Damage
+- Spirit Of The Serpent: accompanied by Spiritual Snakes that periodically strike with Poisoning Chaos Damage
+- Spirit Of The Primate: 30% increased Minion Damage, +23% Chaos Resistance, +3% Maximum Chaos Resistance
+- Spirit Of The Primate: periodically summons a group of spiritual Primates
+- Spirit Of The Bear: 30% increased Life Regeneration Rate, 60% increased Stun Threshold and Stun Buildup, 8% reduced damage taken
+- Spirit Of The Bear: periodically summons a spiritual Bear whose slams deal extra Stun Damage
+- Spirit Of The Boar: 20% of Damage as Extra Physical Damage, 50% increased Bleeding Magnitude, 8% reduced damage taken
+- Spirit Of The Boar: periodically summons spiritual Boars that explode, dealing Physical Damage and Aggravating Bleeding
+- Spirit Of The Ox: 50% reduced Slowing Potency of Debuffs on you, 60% increased Elemental Ailment Threshold and Armour, 8% reduced damage taken
+- Spirit Of The Ox: periodically summons a stampede of Oxen that tramples and crushes enemies
+- Spirit Of The Wolf: 10% increased Skill Speed, 5% increased Movement Speed, Break Armour equal to 10% of Hit Damage
+- Spirit Of The Wolf: periodically summons a spiritual Wolf that uses a Maiming dash attack
+- Spirit Of The Stag: +3% to all Maximum Elemental Resistances, 10% increased Skill Speed, 5% increased Movement Speed, 20% of Damage as Extra Lightning Damage
+- Spirit Of The Stag: periodically summons a spiritual Stag that calls down Shocking Lightning bolts
+- Spirit Of The Cat: 60% increased Evasion Rating, 30% increased Critical Hit chance, 10% increased Skill Speed, 5% increased Movement Speed
+- Spirit Of The Cat: periodically summons a flurry of spiritual Cats that deal heavy damage to low Life enemies
+- Channelled skills: after ending or interruption, reuse needs input released and re-pressed, not as soon as possible; Parry excepted
+- Power: players now have 1 Power where relevant (was 5)
+- Companions: separate Revival Timer, reviving after 15 seconds
+- Hazards: can now only be triggered while armed
+- Hazards: duration only ticks down while armed
+- Hazards: end-of-duration triggers no longer ignore arming time
+- Hazards: end-of-duration triggers no longer reset duration on rearming, so they fire as soon as rearmed
+- Player Minions: no longer occasionally move around while idle
+- Seven Pillar landmark in Qimah: bonus removed for existing characters due to Interludes being removed
+
+## Passive Skill Tree Changes
+
+- Passive Tree: existing characters granted a free Passive Tree refund
+- Jewel Sockets: no longer appear on the main attribute highways
+- Jewel Sockets: now 63 across the tree, placed behind Notables and connecting tree parts
+- Jewels: missing socketed Jewels can be reclaimed to main inventory with /reclaimjewels
+- Duelist and Mercenary section: 140 new Duelist-themed Passive Skills added
+- Shadow and Monk section: 166 new Shadow-themed Passive Skills added
+- Huntress and Ranger section: 31 new Huntress-themed Passive Skills added
+- Warrior section: 22 new Fissure-themed Passive Skills added
+- Fragment Skills: 20 new Passive Skills interacting with them added
+- Warrior and Druid section: 37 new Totem Passive Skills added
+- Witch and Sorceress section: 23 new Physical Spell and Pin Passive Skills added
+- Witch and Sorcerer section: 23 new Mana Flask Passive Skills added
+- Huntress and Ranger section: 35 new Flask Passive Skills added
+- Witch and Sorceress section: 12 new Decay Passive Skills added
+- Druid section: 5 new Recoup Speed Passive Skills added
+- Small Passives granting Recoup: now 4% (was 3%)
+- Mercenary section: 8 new Ignite Speed and Fire Damage Passive Skills added
+- Emergency Aid keystone: Companions use your Life Flasks when reaching Low Life
+- Trarthan Ingenuity keystone: Grenade Skills usable with any Main Hand Martial Weapon
+- Trarthan Ingenuity keystone: Grenade Skills require consuming 10 Mana Flask charges
+- Arcane Archery keystone: a Wand can be equipped while wielding a Bow
+- Arcane Archery keystone: bonuses gained from Equipped Wand are 50% reduced
+- Withering Disintegration keystone: Withered you inflict also increases Chaos Hit Damage Taken
+- Withering Disintegration keystone: you deal no Damage over Time
+- Indomitable Will keystone: Energy Shield-based Stun or Ailment Threshold modifiers now use maximum Mana instead
+- Embrace the Night keystone: you have no Spirit
+- Embrace the Night keystone: Base Maximum Nightguard 100, +10 per level
+- Embrace the Night keystone: damage taken reserved from Nightguard before Life or Energy Shield
+- Embrace the Night keystone: Nightguard Reservation lasts 5 seconds
+- Pain Attunement keystone: 20% more Damage for 8 seconds when Hit on Low Life
+- Pain Attunement keystone: Hits against you have 50% more Critical Damage Bonus
+- Unwavering Stance keystone: cannot be Light Stunned
+- Unwavering Stance keystone: Hits taken while Sprinting build up 35% Heavy Stun instead of Heavily Stunning
+- Unwavering Stance keystone: Sprint bonus is halved
+- Dance with Death keystone: reworked and moved to the Duelist area
+- Dance with Death keystone: Hits with Parry Heavily Stun Enemies unless you have Danced with Death
+- Dance with Death keystone: gain Danced with Death for 2 seconds per Monster Power when Heavily Stunning with Parry
+- Dance with Death keystone: Hits taken while using Parry Heavily Stun you unless Parry started within 0.5 seconds
+- Dance with Death keystone: using Parry causes 20% Heavy Stun buildup on you
+- Passive Tree: sources of Maximum Endurance, Frenzy and Power Charges removed, except the Notables with Charge bonuses
+- Notables granting Maximum Charges: now +1 Maximum of a Charge (was +2)
+- Notables that had +1 Maximum Charge: now higher values of the paired stats instead
+- Slam Aftershock: all sources of its chance are now Surpassing
+- Slam Aftershock: the amount of these stats available has been increased
+- Passive Tree: almost all sources of increased Critical Hit chance removed
+- Critical Hit chance nodes: generally replaced with conditional damage from Critically Hitting or Critical Damage Bonus
+- Passive Tree: sources of Bleeding and Poison removed
+- Incision: sources removed from the Passive Skill Tree
+- Passive Tree: sources of Armour Break, Blind, Daze and Impale removed
+- Flask Passive Skills: bonuses during Flask Effects now granted for a fixed duration
+- Mana Flask Recovery Rate passives: values multiplied about 2.5 times, most now 25% (was 10%)
+- Life Recovery from Flasks passives: values multiplied about 2 times, most now 20% (was 10%)
+- Flask charges per Second passives: values multiplied about 2.5 times, most now 0.25 per Second (was 0.1)
+- Passive Tree: sources of Maximum Endurance, Frenzy and Power Charges removed, except the Notables with Charge bonuses
+- Notables granting Maximum Charges: now +1 Maximum of a Charge (was +2)
+- Growing Peril: now 1% increased Chaos Damage over Time per Capped Chaos Resistance (was per Volatility)
+- Crystal Immunities: requires more support gems of one colour than any other, not over half (clarified)

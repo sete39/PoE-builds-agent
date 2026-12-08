@@ -1,146 +1,151 @@
 ---
 game: poe2
-game_version: "0.5.5h (1.0 launches 2026-12-11)"
-leagues: "Runes of Aldur (0.5 league), Forbidden Rites (0.5.5 event); next: Conquerors of Wraeclast (1.0)"
-pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release; likely partial for 0.5.5; no 1.0 support yet"
-last_verified: 2026-12-05
-status_section_checked: 2026-12-06 ("Status on 2026-12-06" only; older sections as of 2026-12-05)
-expires: 2026-12-11
+game_version: "0.5.5h live until 1.0.0 launches 2026-12-11; this file describes 1.0.0 from the official notes"
+leagues: "Conquerors of Wraeclast (1.0, from 2026-12-11; SC, HC and SSF); Standard and Hardcore. Early Access league character creation closed with 1.0"
+pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release on 2026-12-08: models 0.5, not 1.0"
+last_verified: 2026-12-08
+notes_checked: "1.0.0 notes read in full on 2026-12-08, including the 'Updates for 8th December' log"
+expires: "When GGG amends the 1.0.0 notes or posts 1.0 hotfixes; when PoB-PoE2 ships a 1.0 release"
 sources:
-  - https://www.pathofexile.com/forum/view-thread/4013917 (official 1.0 press release, 2026-11-11; tier 1; re-fetched 2026-12-06)
-  - https://www.pathofexile.com/forum/view-thread/4016665 (0.5.5h patch notes, 2026-11-17, latest official patch thread on 2026-12-06; tier 1)
-  - https://poe2db.tw/us/Conquerors_of_Wraeclast_league (tier 2, fetched 2026-12-06)
-  - https://www.keengamer.com/articles/news/path-of-exile-2-adds-the-shadow-and-conquerors-of-wraeclast-league-at-its-december-11-launch (2026-11-07; tier 4)
-  - https://mixed-news.com/en/path-of-exile-2-1-0-shadow-duelist-acts-reveal/ (2026-11-07; tier 4)
-  - https://poe2db.tw/us/Version_1.0.0 (2026-12-03 compilation of GGG interviews; tier 3; re-read 2026-12-06)
-  - https://geekyinc.com/path-of-exile-2-best-league-starter-builds-1-0/ (2026-11-08; tier 4, pre-launch opinion citing Maxroll)
-  - https://poe2db.tw/us/Version_0.5.0 (mirror of official 0.5.0 notes; tier 2; re-fetched 2026-12-05 to confirm the 0.5 bullets)
-  - PoB-PoE2 0.23.1 data (CHANGELOG.md release date; TreeData/0_5 ascendancies; Mageblood unique exists) and poe-agent version-check 2026-12-05 (v0.23.1 is the latest tag)
-  - https://www.notebookcheck.net/Path-of-Exile-2-Return-of-the-Ancients-brings-forth-complete-endgame-overhaul-and-the-iconic-Mageblood-belt.1291769.0.html (tier 3/4)
-  - https://vulkk.com/2026/06/12/path-of-exile-2-update-0-5-2-changes-overview/ (tier 3/4)
-  - https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-1-0-whats-new (2026-12-01; tier 4)
-  - https://mein-mmo.de/path-of-exile-2-1-0-release-hub/ (2026-11-24; tier 4)
-  - https://www.pcgamesn.com/path-of-exile-2/1-0-interview-melee-duelist-swords (2026-08-27; tier 3)
+  - https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08, with an update log; tier 1). Per-topic digests in `patch-1.0/`
+  - https://www.pathofexile.com/forum/view-thread/4013917 (official 1.0 press release, 2026-11-11; tier 1)
+  - https://poe2db.tw/us/Version_1.0.0 (2026-12-03 compilation of GGG interviews; tier 3; only for claims the notes don't cover)
+  - poe-agent version-check 2026-12-08 (PoB-PoE2 latest tag v0.23.1; poe.ninja lists only Standard and Hardcore for PoE2)
 ---
 
-# PoE2: current state (0.5.5, days before 1.0)
+# PoE2: current state (1.0.0 "Full Release", launching 2026-12-11)
 
-> **On or after 2026-12-11, treat this whole file as outdated.** Run
-> `workflows/patch-sync.md` from the official 1.0 notes. Until PoB-PoE2 ships a 1.0
-> release, PoB numbers for 1.0 builds are unreliable; advise qualitatively and say so.
+> **PoB-PoE2 does not model 1.0.** Until a PoB-PoE2 release supports 1.0, every PoB number
+> for a 1.0 build is a 0.5 number: crit, ailments, supports, uniques, tree and bases have all
+> changed. Advise from the notes, say the numbers are 0.5 numbers, and re-measure once PoB
+> updates (`workflows/patch-sync.md`). The new tree's data was not in the notes ("available
+> shortly before release").
 
-## 0.5 "Return of the Ancients" (patch, 2026-05-29), league "Runes of Aldur"
+Detail per topic, condensed from the notes (each line was checked against the notes' text):
+`patch-1.0/mechanics-and-tree.md`, `ascendancies.md`, `new-ascendancies.md`, `skills.md`,
+`supports.md`, `uniques.md`, `items.md`, `endgame-and-fixes.md`. Read the file for the build's
+skills and items before giving 1.0 advice.
 
-[unverified: the patch name and date come from tier 3/4 sources; the notes mirror confirms
-the league name and the bullets below]
+## What 1.0.0 changes for builds (official notes, tier 1)
 
-- New defence **Runic Ward**; **Deflect** formula changed (150 × (1 − A / (A + 0.12 × D)),
-  cap 95%); armour/evasion from items and modifiers increased at higher levels.
-- Broad **ES recharge nerf** (e.g. small faster-start passives 6%, previously 15%).
-- **Leech** limited to one instance per resource; hits over 40,000 damage count as 40,000.
-- Weapon **+skill-level** mods reduced (e.g. two-hander +melee levels +5 at tier 1, previously +7).
-- New ascendancies: **Martial Artist** (Monk), **Spirit Walker** (Huntress).
-- Atlas rework. **Mageblood added to PoE2**.
+**Release and league**
+- Acts 5 and 6 added; Interludes removed (their content moved elsewhere). Over 120 new bases.
+- League **Conquerors of Wraeclast**: recruit troops, a faction stronghold, castles with a
+  crafting material that replaces unwanted mods with **random fractured mods**; commanders who
+  run maps for you; a global faction war over 100+ castles. SC, HC and SSF versions.
+- Early Access characters stay accessible, but Early Access league character creation closed.
+- Existing characters got a **free passive tree refund**; multi-choice ascendancy nodes must be
+  re-selected.
 
-## 0.5.x
+**New classes**: Duelist (Knight; the notes also list "New Ascendancy: The Master at Arms" but
+show no tree, and the November press release said it would come later, so check in game) and
+Shadow (Assassin, Infiltrator), each with 20+ new skills and new bases (swords, daggers,
+traps). Knight, Assassin and Infiltrator nodes: `patch-1.0/new-ascendancies.md` (transcribed
+from the notes' images).
 
-[unverified: 0.5.x items are from tier 3/4 sources; not re-checked against official notes]
+**Passive tree**
+- 63 jewel sockets, now behind notables, off the attribute highways; passive-radius jewels
+  (uniques included) have 30% smaller radius.
+- **Removed from the tree:** almost all increased critical hit chance; sources of bleed,
+  poison and incision; armour break, blind, daze and impale; maximum charges except the
+  former +2 notables (now +1).
+- Flask nodes roughly doubled (mana flask recovery 25%, life 20%, charge gain 0.25/s);
+  "during flask effect" bonuses now last a fixed duration.
+- New keystones: Emergency Aid, Trarthan Ingenuity (grenades with any martial weapon, cost 10
+  mana flask charges), Arcane Archery (wand with a bow), Withering Disintegration, Indomitable
+  Will (mana instead of ES for stun/ailment threshold), Embrace the Night (no Spirit;
+  Nightguard). Pain Attunement, Unwavering Stance and Dance with Death reworked.
 
-- 0.5.2 (2026-06-12): reduced monster lethality and boss one-shots; Delirium nerfed.
-- 0.5.4: reportedly no skill or ascendancy balance changes.
-- 0.5.5 **Forbidden Rites** event (2026-09-04): Ritual in the campaign, Trial of Chaos
-  overhaul, Wildwood. poe.ninja indexes both Forbidden Rites and Runes of Aldur
-  economies (both returned data on 2026-12-05).
+**Ailments and debuffs**
+- Poison: base duration 4 s (was 2); new **Necrotic Poison** doesn't count towards the poison
+  limit; gas clouds apply one Necrotic Poison while you stand in them. Poison I-III supports
+  removed; poison chance gone from jewels and corruptions.
+- Bleed: magnitude 30% of pre-mitigation physical hit damage per second (was 15%); 8 s on
+  monsters (was 5). Bleed I-IV supports removed; bleed chance gone from jewels and several
+  other mod pools.
+- Ignite: 5 s (was 4). Exposure: −30% resistance (was −20%). Fully Broken Armour: 25% increased
+  physical damage taken (was 20%), armour break 15 s.
+- **Critical Weakness**: +1% to *total* crit chance per stack (was base), 8 s, max 10 stacks
+  (was 20).
+- Freeze and Pin can be consumed several times (rares twice, uniques three times).
+- Impale: limit 20 stacks (was 60), easier to apply. Withered: 5% increased damage over time
+  taken, up to 10 stacks. Corrupted Blood reworked. New **Decay** debuff for chaos skills.
+- **Volatility removed** entirely; its supports are deleted on login.
 
-## Status on 2026-12-06 (checked by research agents; quotes in the sources above)
+**Supports**: 82 new support entries (including Elemental Penetration, which replaces the removed Fire, Cold
+and Lightning Penetration supports: existing gems are converted) and 38 removed entries (among them
+Bleed, Poison, Armour Break, Pin II/III, Inexorable/Pinpoint Critical, Volatility). Check every
+support in a build against `patch-1.0/supports.md`. Supports no longer assume attacks hit
+(Hollow Form and trap throwing lose many supports). Gems can be reshaped back to uncut gems for
+gold (Hooded One).
 
-- **The full 1.0 patch notes are not published.** The latest official patch thread is
-  0.5.5h (2026-11-17). Until they are, every 1.0 change below is pre-launch reporting.
-- **PoB-PoE2 has no 1.0 release** (latest v0.23.1, 2026-07-28). PoB numbers for 1.0 builds
-  will be unreliable until it does: advise qualitatively and say so.
-- League mechanic (poe2db league page, tier 2, re-fetched 2026-12-06): recruit an army and
-  "lead your army to victory", build a faction stronghold, and a crafting material that lets
-  you "replace unwanted modifiers with random fractured modifiers which are then locked onto
-  the item even when doing other crafts".
-- **Official 1.0 press release** (https://www.pathofexile.com/forum/view-thread/4013917,
-  2026-11-11, tier 1, re-fetched 2026-12-06): full release "on December 11 (PST)" with Acts 5
-  and 6; new **Shadow** class "specialising in daggers, traps, and the art of stealth" with a
-  new resource, Darkness, "that empowers strikes while in stealth"; Duelist ascendancy
-  **Knight** with "War Banners, and mounted combat" and a Squire "that can use any melee Skill
-  Gems"; "The Duelists' second ascendancy, Master of Arms, will arrive at a later date."; the
-  passive tree "has also undergone a massive overhaul, introducing hundreds of new stats" with
-  jewel sockets relocated; the Atlas tree "reforged into 70 more impactful nodes".
-- Shadow ascendancies at launch: Assassin and Infiltrator (poe2db: "On release, the Shadow
-  will have two Ascendancy Classes"). Master of Arms is **not** at launch (press release above;
-  poe2db's older "In 1.0" wording is superseded).
-- poe2db also lists 1.0 pages for Gem Reshaping, Death Recap, Hotswapping, Active Pause and the
-  1.0 passive tree; read them on poe2db.tw before relying on 1.0 details.
-- The reported reworks of Mercenary, Infernalist, Blood Mage and Acolyte of Chayula are
-  **not confirmed** by any official or datamined source.
-- Early Access character migration: not found in official sources.
-- Pre-launch starter picks (Geeky Inc, tier 4, attributing tiers to Maxroll, unverified):
-  Disciple of Varashta Djinn minions, Hollow Form Whirling Assault (Martial Artist), Twister
-  Gemling Legionnaire (called the riskiest for 1.0), Grim Pillars spell totem Oracle, Twister
-  Spirit Walker, Ice Shot Deadeye. Expect these to change once the notes are out.
+**Crit**: tree crit chance removed, Critical Weakness weaker, crit chance gone from jewels,
+martial weapon crit mods are now *local increased* crit (57-66% at tier 1), gloves can roll crit
+chance and lost crit damage. Cast on Critical: energy per hit capped at the target's Monster
+Power, and a hidden multiplier giving extra energy removed. Expect crit builds and CoC loops
+to lose a lot.
 
-## 1.0 developer statements (pre-launch, compiled by poe2db)
+**Casters**: +gem-level mods are now prefixes and smaller (staff all-spell +4, was +6; staff
+element +5, was +7; wand +3/+4, was +4/+5; focus +1, was +2); cast speed mods lower. Ring
+elemental damage and amulet spell damage mods higher; runes in wands and staves much stronger.
 
-Source: https://poe2db.tw/us/Version_1.0.0 (page dated 2026-12-03, a community compilation
-of GGG interviews and streams with timestamps; lines below re-read on the live page
-2026-12-06). These are summaries of what the game director said before launch, not patch
-notes (tier 3). Treat each as "planned", and replace with the official notes when they ship.
+**Attacks**: Total Attack Time replaced by Added Attack Time (global attack speed now fully
+applies to slams and similar skills); two-handed weapons about 1.3× one-handed (was 1.4×) and
+two-hand added damage mods −9%; many base attack speeds changed; quivers lost flat elemental
+attack mods and some bow damage (41-45%, was 51-58%); crossbow skills reworked. Item quality
+cap 50% (was 40%).
 
-**Build-defining changes**
-- **Crit**: "Crit chance is gone from the passive tree, only crit damage stays. The idea is
-  gear gives you the chance and the tree amplifies it. Daggers get around 25% base crit and
-  you can still reach around 60%." "Crit gets nerfed, so the top end of cast on crit comes
-  down." Jewels "lose some crit power" (five-mod jewels were a bug).
-- **Passive tree**: the big 1.0 change. "No Masteries"; "No life nodes on the passive tree"
-  (defence nodes instead); "60 something" jewel sockets placed in the middle of node clusters
-  ("you need 4-5 nodes to reach one"); some nodes unlock hidden clusters of 3-4 nodes.
-- **Supports**: "A lot of support gems got reworked and many support penalties are removed";
-  more supports work for both attacks and spells. Supports can be **recut** for gold (poe2db
-  Gem Reshaping: "Spend Gold Coins to revert a cut Support Gem back to its uncut state").
-  About 20% of the wanted balance changes made 1.0; the 0.5.5 balance changes were held for 1.0.
-- **Ailments**: "Ailments get harder to apply. The Bleed support is removed, bleed has to
-  come from bleed skills"; "Bleed lasts 8 seconds"; bleed builds up blood loss that other skills
-  consume. Poison: "only one gas cloud (gaseous poison) on a monster", poison "buffed a lot",
-  base duration "from 2 to probably 6 seconds"; necrotic poison "stacks infinitely". Ignite
-  unchanged in design ("hardest hitting skills will always be best at it"). Corrupting Blood
-  "corrupts life, you take double damage for that amount until you heal to full".
-- **Nerfs named**: Gemling (gem qualities of outlier skills, e.g. Explosive Spear frenzy-charge
-  spam; "Around 32% of players played Gemling last season"); crit; Shroud + Pounce may be
-  nerfed before launch; "Cyclone Knight was by far the strongest thing at the event" (a
-  creator's demo report, expects a heavy nerf).
-- **Defences**: "no single big change between the three defences in 1.0, just passive tree
-  rebalancing"; up to 6 charm slots.
-- **Other**: no free respecs; maces lose fixed attack times; Aftershocks become a separate
-  effect for every damage type; traps count as attacks and can leech; no sword + dagger
-  dual wield; gem-level mods on weapons: "No major change".
-- **New classes**: Shadow (Assassin, Infiltrator) is built on Stealth, Darkness (an Ambush gives
-  3% more damage per point of Darkness in the demo) and traps that combine on detonation;
-  Duelist is stance based (ready, blood and sand stances, 8 s; "high level Duelist damage
-  depends on understanding the stances"); Knight has a Squire companion that uses your gear and
-  gems. Master of Arms comes after launch (official press release).
-- **Tools**: a death recap showing damage types, mitigation and the monster that did most
-  damage (can't trace damage over time yet); an in-game build planner for guide files; no
-  in-game DPS meter at launch.
+**Minions**: a bug fix cuts Spectre and Tamed Beast spell and flat-attack damage by about 25% /
+55% / 70% at gem level 10 / 20 / 30 (high-power attackers partly compensated); companions
+revive after 15 s (others 7.5 s); Archon of Undeath reworked; Infernal Hound no longer a
+companion.
 
-## 1.0 "Conquerors of Wraeclast" (2026-12-11), as reported before launch (tier 4 unless noted)
+**Defence and utility**: up to 6 charm slots (was 3; belt implicits +1-2); Arcane Surge 8 s;
+body armour life T1 +225-250 (was 200-214); Stone runes add ailment threshold; Witchhunter's
+Sorcery Ward capped at 5,000 (was 32,000).
 
-- Full release, **free-to-play**, Acts 5–6.
-- **10 classes, 26 ascendancies**; new **Shadow** (Assassin, Infiltrator) and **Duelist**
-  (Knight; sources conflict on whether Master-at-Arms ships at launch).
-- **Passive tree overhaul** with jewel sockets moved into clusters; **support gem rebalance**;
-  40+ new and 70+ reworked uniques; 200+ new base types.
-- Atlas tree reduced from 300+ nodes to ~70.
-- Reworks to Mercenary, Infernalist, Blood Mage and Acolyte of Chayula.
-- **Death Recap** added (useful for death diagnosis).
-- Early Access characters reportedly move to a separate league (2024 FAQ, not reconfirmed).
-- Reported bleed/poison number changes are **unconfirmed speculation**.
+**Totems**: you pay the totem's skill cost on every use, and totems use your skill's cooldown.
 
-## Meta
+**Ascendancies**: reworks or large changes for Infernalist (Covenants, Demon Magus, hound
+command), Blood Mage (Dominate, Exsanguinate, Blood Reservoir), Acolyte of Chayula (Keeper of
+the Flame companion, Herald of the Dreamer, Unravelling choices) and Invoker (Elemental
+Expression is an attack); Gemling Legionnaire's quality effects re-tuned skill by skill;
+Pathfinder concoctions buffed; Martial Artist and Witchhunter nerfed. `patch-1.0/ascendancies.md`.
 
-Not verified for the current event. After 1.0, use the poe.ninja PoE2 builds page
-(browser) from the first days, with the caveats in `knowledge/principles/ladder-data.md`.
-Early-1.0 meta will be driven by guides and streamers, not proven power.
+**Endgame**: the Core Atlas tree is rebuilt (75 points to fill), points only from fortress or
+quest maps; league pinnacle bosses give 3 atlas points (was 6); some maps can now be failed
+(no retry on death).
+
+## Pre-launch claims checked against the notes
+
+| Claim (source) | Notes say |
+|---|---|
+| Crit chance gone from the tree (GGG interviews) | Confirmed: "Removed almost all sources of increased Critical Hit chance" |
+| "60 something" jewel sockets | Confirmed: 63 |
+| No masteries, no life nodes on the tree | Not in the notes (tree data pending): still tier 3 |
+| Bleed support removed; bleed 8 s | Confirmed (8 s on monsters only; magnitude doubled to 30%) |
+| Poison duration "probably 6 s" | **Wrong: 4 s**. One gas-cloud poison per target and Necrotic Poison stacking freely: confirmed |
+| Gemling nerf | Quality effects changed per skill (mixed); not a blanket nerf |
+| Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree: unresolved |
+| Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: smaller changes |
+| Up to 6 charm slots | Confirmed |
+| Maces lose fixed attack times | Confirmed in general: Total Attack Time removed from all skills |
+| Atlas tree about 70 nodes | 75 points to fully allocate |
+| Death Recap | Confirmed ("Added the new Death Recap UI") |
+| No free respec | Existing characters got a free tree refund at launch; later respec rules not stated |
+| Traps count as attacks and leech; Aftershocks per damage type | Not checked in the notes: tier 3 |
+
+## Meta and prices
+
+- No 1.0 meta yet. After launch, read the poe.ninja PoE2 builds page (browser) from the first
+  days, with the caveats in `knowledge/principles/ladder-data.md`. Early meta follows guides
+  and streamers, not proven power.
+- On 2026-12-08 poe.ninja lists only **Standard and Hardcore** for PoE2, so market commands
+  default to Standard. Pass `--league` once the Conquerors of Wraeclast economy appears.
+
+## History (0.5)
+
+- 0.5 "Return of the Ancients" (2026-05-29), league Runes of Aldur: Runic Ward, deflect formula
+  change, ES recharge nerf, leech capped at one instance per resource and 40,000 damage, weapon
+  +skill-level mods reduced, Martial Artist and Spirit Walker, Mageblood.
+- 0.5.5 Forbidden Rites event (2026-09-04), last patch 0.5.5h (2026-11-17).

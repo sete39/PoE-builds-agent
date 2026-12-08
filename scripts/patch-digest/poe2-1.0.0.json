@@ -1,0 +1,84 @@
+{
+ "header": {
+  "game": "poe2",
+  "game_version": "1.0.0 (Full Release, live 2026-12-11)",
+  "last_verified": "2026-12-08",
+  "sources": [
+   "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Condensed by extraction; every line was checked to quote the notes exactly, and numbers in each line appear in the quoted text."
+  ],
+  "note": "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
+ },
+ "files": [
+  {
+   "name": "mechanics-and-tree.md",
+   "title": "PoE2 1.0.0: core mechanics and passive tree changes",
+   "intro": "Systemic changes (ailments, debuffs, flasks, charms, Spirit buffs, hazards) and the passive tree overhaul. The new tree's data is not in these notes: GGG said it would publish the tree JSON shortly before release. `current.md` summarises what matters most for builds.",
+   "parts": [
+    "03",
+    "05"
+   ],
+   "group": "heading"
+  },
+  {
+   "name": "ascendancies.md",
+   "title": "PoE2 1.0.0: ascendancy changes (existing ascendancies)",
+   "intro": "Changes to the 0.5 ascendancies. The new Knight, Assassin and Infiltrator trees are in `new-ascendancies.md`; Master at Arms is announced in the notes with no tree shown. Multi-choice ascendancy nodes must be re-selected on existing characters.",
+   "parts": [
+    "04"
+   ],
+   "group": "heading+subject"
+  },
+  {
+   "name": "skills.md",
+   "title": "PoE2 1.0.0: skill gem changes",
+   "intro": "Changes to existing skills, by weapon or skill family. New Duelist and Shadow skills are only named in the notes (list in `current.md`). Player skill cooldowns also changed how they work (first section).",
+   "parts": [
+    "06"
+   ],
+   "group": "heading+subject"
+  },
+  {
+   "name": "supports.md",
+   "title": "PoE2 1.0.0: support gem changes",
+   "intro": "Support gems added, removed and changed. \"Removed\" means the notes say the gem can no longer be obtained; they don't say whether existing copies keep working, except that Volatility supports are deleted on login and the Fire, Cold and Lightning Penetration supports convert to the new Elemental Penetration. Check every support in a build against the removed list first.",
+   "parts": [
+    "07"
+   ],
+   "group": "subject",
+   "kinds_as_lists": [
+    "removed"
+   ],
+   "lists_only_names": true
+  },
+  {
+   "name": "uniques.md",
+   "title": "PoE2 1.0.0: unique item changes",
+   "intro": "New, reworked, rebalanced and renamed uniques. Many changes do not affect existing copies of an item (the notes say so per item; some can be updated with a Divine Orb). Check the in-game item, not this list, for an item you own.",
+   "parts": [
+    "02"
+   ],
+   "group": "subject",
+   "kinds_as_lists": [
+    "new"
+   ]
+  },
+  {
+   "name": "items.md",
+   "title": "PoE2 1.0.0: item, crafting, rune and base changes",
+   "intro": "Caster gem-level mods moved and shrank, two-hand weapons fell relative to one-hand, martial-weapon crit is now a local increase, jewels lost crit chance and ailment-chance mods and passive-radius jewels lost 30% radius, quality cap rose to 50%. Weapon base damage changes are not listed in the notes.",
+   "parts": [
+    "08"
+   ],
+   "group": "heading"
+  },
+  {
+   "name": "endgame-and-fixes.md",
+   "title": "PoE2 1.0.0: endgame, league, monster, UI changes and build-relevant bug fixes",
+   "intro": "Atlas and endgame changes, then bug fixes that change how a build plays (crashes, visuals and text fixes left out). A fixed bug can make a build weaker than its 0.5 numbers suggested.",
+   "parts": [
+    "09"
+   ],
+   "group": "heading"
+  }
+ ]
+}

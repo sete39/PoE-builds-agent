@@ -4,6 +4,7 @@ game_version: "0.5"
 pob_version: "0.23.1"
 last_verified: 2026-12-06
 expires: 2026-12-11 (PoE2 1.0 adds 200+ bases and rebalances supports; re-derive every table from pob mods once PoB-PoE2 supports 1.0)
+notes_checked: "2026-12-08 against the official 1.0.0 notes: banner added; tables are still 0.5 PoB data"
 sources:
   - PoB-PoE2 0.23.1 data through poe-agent pob mods --base ... --ilvl 82 (Helix Spear, Critical Wand, Gold Ring, Gold Amulet, Adorned Gloves, Volant Quiver, Ruby/Emerald/Sapphire, Ruby Charm, Ultimate Life Flask) and pob gem "Lightning Arrow"; read 2026-12-06. Tiers are derived by the engine; PoE2 weights are eligibility flags only.
   - Reference weapon DPS computed by PoB-PoE2 0.23.1 (poe-agent pob add-item + pob underbuilt) for the exact items listed, 2026-12-06.
@@ -14,6 +15,17 @@ sources:
 
 Lower confidence than PoE1: PoE2 changes every patch, and PoB-PoE2 lags (`pob-pitfalls.md`).
 **Prefer the engine to this file.**
+
+> **1.0.0 item changes (official notes, 2026-12-08; `patch-1.0/items.md`).** The tables below
+> are 0.5 PoB data. In 1.0.0: caster +gem-level mods are **prefixes** with lower maximums (staff
+> +4 all spells / +5 element, wand +3 / +4, focus +1); cast speed mods lower; ring elemental and
+> amulet spell damage mods higher; martial-weapon crit is a **local increase** (57-66% at tier
+> 1, not +5% flat); gloves roll crit chance, not crit damage; two-handers ≈1.3× one-handers (was
+> 1.4×) and two-hand added damage −9%; quivers lose flat elemental attack mods and bow damage
+> tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon-specific crit
+> damage and bleed/poison/blind/daze chance, radius jewels 30% smaller; belts give +1-2 charm
+> slots (up to 6) and new flask-charge prefixes; runes in wands and staves much stronger; item
+> quality cap 50%. Re-read the pools with `pob mods` once PoB-PoE2 supports 1.0.
 
 | Need | Command |
 |---|---|
@@ -102,7 +114,7 @@ skills" on weapon, amulet, gloves and quiver are major damage mods, unlike PoE1 
 | Helix Spear, endgame | 175% phys, 77% phys + 188 acc, adds 32–55 phys, 27% AS, +4.7% crit | 2.03 | 823 phys |
 | Helix Spear, flat elemental endgame | adds 94–143 fire, 76–116 cold, 6–218 lightning, 27% AS | 2.03 | 791 total (663 ele) |
 
-### Weapon targets by stage [heuristic, unverified, 0.5; void after 1.0]
+### Weapon targets by stage [heuristic, unverified, 0.5; void in 1.0: base damage and speeds changed]
 
 | Stage | One-handed martial weapon |
 |---|---|
