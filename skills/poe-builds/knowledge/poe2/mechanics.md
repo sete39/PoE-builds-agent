@@ -44,7 +44,7 @@ The rest of this file is 0.5 and what PoB-PoE2 0.23.1 computes. In 1.0.0, per th
 | Companion revive | 7.5 s | 15 s (other minions 7.5 s) |
 | Energy (meta gems) | scales past the ailment threshold | % of ailment threshold capped at 100%, so max base Energy per instance = the target's Power; Cast on Critical lost a hidden energy multiplier |
 | Totems | own cooldowns, skill cost free | use your skill's cooldown and charges; you pay the cost on each use |
-| Skill cooldowns | start on use | start when the effect begins (interrupts no longer waste them) |
+| Skill cooldowns | start on use | most start when the effect begins (interrupts no longer waste them) |
 | Attack time | some skills had Total Attack Time | all now Added Attack Time: global attack speed fully applies |
 | Dual wield | inconsistent | skills hitting with both weapons use the average attack speed |
 | Tree | crit chance; sources of bleed, poison, impale, armour break, blind, daze; max charges | all removed (impale gets new scaling nodes; max-charge +2 notables now +1); 63 jewel sockets behind notables; radius jewels 30% smaller |
@@ -81,7 +81,8 @@ The rest of this file is 0.5 and what PoB-PoE2 0.23.1 computes. In 1.0.0, per th
 
 - Resistances: elemental cap 75%; campaign penalty to **elemental** resistances, −10%
   per act up to −60% in endgame (PoB-PoE2 0.23.1 applies it to fire, cold and lightning
-  only, not chaos).
+  only, not chaos). The 1.0.0 notes do not give the penalty schedule for the new six-act
+  campaign without Interludes; check it in game.
 - Armour vs physical (and, with modifiers, part of elemental), evasion, **deflection**
   (0.5: chance = 150 × (1 − A / (A + 0.12 × D)), cap 95%; modelled in PoB-PoE2 0.23.1), block, energy shield (recharge nerfed in 0.5), **Runic Ward**
   (new in 0.5), life.

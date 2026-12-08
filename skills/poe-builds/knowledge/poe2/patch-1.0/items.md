@@ -208,3 +208,4 @@ Caster gem-level mods moved and shrank, two-hand weapons fell relative to one-ha
 - Medved's Tending soul modifiers on Body Armour: now 1–15% increased Life, Mana or Spirit (was 1–20%)
 - Sword Spear base type: renamed to Bladed Spear
 - Item quality hard cap: now 50% (was 40%)
+- Staff, Wand and Focus damage prefixes: values not finalised in the notes; generally lower than the mods they replace, especially at high tiers

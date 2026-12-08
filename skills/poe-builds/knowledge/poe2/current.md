@@ -61,7 +61,8 @@ from the notes' images). The notes only name the new skills:
 - **Removed from the tree:** almost all increased critical hit chance; sources of bleed,
   poison and incision; armour break, blind, daze and impale; maximum charges except the
   former +2 notables (now +1).
-- Flask nodes roughly doubled (mana flask recovery 25%, life 20%, charge gain 0.25/s);
+- Flask nodes multiplied about 2× to 2.5× (most mana flask recovery nodes 25%, was 10%; life
+  20%, was 10%; charge gain 0.25/s, was 0.1);
   "during flask effect" bonuses now last a fixed duration.
 - New keystones: Emergency Aid, Trarthan Ingenuity (grenades with any martial weapon, cost 10
   mana flask charges), Arcane Archery (wand with a bow), Withering Disintegration, Indomitable
@@ -93,12 +94,16 @@ gold (Hooded One).
 
 **Crit**: tree crit chance removed, Critical Weakness weaker, crit chance gone from jewels,
 martial weapon crit mods are now *local increased* crit (57-66% at tier 1), gloves can roll crit
-chance and lost crit damage. Cast on Critical: energy per hit capped at the target's Monster
-Power, and a hidden multiplier giving extra energy removed. Expect crit builds and CoC loops
+chance and lost crit damage. Energy from skills that scale with the enemy's Ailment
+Threshold: base Energy per instance is capped at the target's Monster Power. Cast on Critical
+lost a hidden multiplier that gave extra energy. Expect crit builds and CoC loops
 to lose a lot.
 
 **Casters**: +gem-level mods are now prefixes and smaller (staff all-spell +4, was +6; staff
-element +5, was +7; wand +3/+4, was +4/+5; focus +1, was +2); cast speed mods lower. Ring
+element +5, was +7; wand +3/+4, was +4/+5; focus +1, was +2); cast speed mods lower. Staff, wand and
+focus damage prefixes now give *more* damage of their type instead of *increased*; the notes say
+those values are not final and will generally be lower, mostly at high tiers, and new suffixes for
+these bases are still to be announced. Ring
 elemental damage and amulet spell damage mods higher; runes in wands and staves much stronger.
 
 **Attacks**: Total Attack Time replaced by Added Attack Time (global attack speed now fully

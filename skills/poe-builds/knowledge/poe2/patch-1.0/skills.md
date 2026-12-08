@@ -31,7 +31,7 @@ Changes to existing skills, by weapon or skill family. The new Duelist and Shado
 - **Molten Fissure aftershocks**: can now hit the same target multiple times when several fissures aftershock together; minimum interval now 0.5 seconds (was 0.2 seconds)
 - **Molten Fissure skills**: aftershocks now deal 70% less damage
 - **Undead minion skills**: Minion skills: new Undead type added to Undead-category minion skills such as Raise Zombie and Unearth
-- **Spectres and Tamed Beasts**: Minion damage: calculations unified, fixing Spectre and Tamed Beast bugs; much less Spell damage and flat added Attack damage, about 25% less at level 10, 55% at 20, 70% at 30
+- **Spectres and Tamed Beasts**: Minion damage: calculations unified, fixing Spectre and Tamed Beast bugs; much less Spell damage and flat added Attack damage, about 25% less at level 10, 55% at 20, 70% at 30; the flat-added-damage fix largely offsets the damage nerf for high-power attack Spectres and Tamed Beasts
 - **Quadrillas and Mighty Silverfist**: High-power minion flat Attack damage bonus now applies to Spectres and Tamed Beasts: Quadrillas +100%, Mighty Silverfist +363%
 - **Summon skills**: level-up text now states that minion base stats improve
 - **Persistent Minion gems**: Quality now also applies to skills minions use when commanded (was only the summon skill)

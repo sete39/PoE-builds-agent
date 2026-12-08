@@ -3,7 +3,7 @@ game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
 last_verified: 2026-12-08
 sources:
-  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, 2026-12-08; tier 1): six screenshots of the Knight, Assassin and Infiltrator ascendancy trees, transcribed by an agent and spot-checked against two of the images."
+  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, 2026-12-08; tier 1): six screenshots of the Knight, Assassin and Infiltrator ascendancy trees. Transcribed by an agent; Knight1, Knight2 and Assassin part 1 checked by eye, and Assassin part 2 plus both Infiltrator images re-transcribed blind by a second agent with no differences in any text or number."
 note: "Only the highlighted notables have text in the images; small nodes, exact connections and some granted skills (Cadigan's Forge choices) are not shown. Master at Arms has no image. Values are the images' (gem level 15/18 tooltips), not PoB numbers."
 topic: "PoE2 1.0.0: new ascendancies (Knight, Assassin, Infiltrator)"
 ---
@@ -117,7 +117,7 @@ Kalguuran Standard (Attack; Buff, Persistent, Trigger, AoE, Lightning, Duration,
 ---
 ## Assassin (Shadow) - Assassin_Tree_Part1.png, Assassin_Tree_Part2.png
 
-Layout: a root at the right of the ring fans out in many arcs to the left. Upper arcs lead to Soul Collector (top left, small chain of nodes) and Reaper's Touch (top, just left of centre) and Lethal Venom (top right, start of the right arcs). Middle: Prospero's Blade (left of centre, on a branch below the two empty socket-like slots). Lower: First Blood (lower middle, red icon), Dark Fortune (lower, at the bottom end of a chain) and Marked for Death (lower right of centre). Elusive Shade (far right, a separate node) and Veil of Night (right, lower) connect from the right side. Exact edge-by-edge connections not fully determinable.
+Layout: a root at the right of the ring fans out in many arcs to the left. Upper arcs lead to Soul Collector (top left, small chain of nodes) and Reaper's Touch (top, just left of centre) and Lethal Venom (top right, start of the right arcs). Middle: Prospero's Blade (left of centre, on a branch below the two empty socket-like slots). Lower: First Blood (lower middle, red icon), Dark Fortune (lower, at the bottom end of a chain) and Marked for Death (lower right of centre). Veil of Night is a multi-choice node on the right (lower) side, and Elusive Shade is its second option (see below). Exact edge-by-edge connections not fully determinable.
 
 ### Soul Collector (notable)
 Gain 1 Killstreak per Power of slain enemies
@@ -160,15 +160,17 @@ Unique Bosses drop Prospero's Coins when slain
 You can equip up to 2 Prospero's Coins
 Flavour: As I lay at death's door, I reached for the coin. Prospero's deal bound my life to his will, for a price.
 
-### Elusive Shade (notable; the node icon shows a "2" marker; appears a distinct node)
+### Elusive Shade (option 2 of the Veil of Night choice node)
 Grants Skill: Into The Shadows
 Deflect all Hits while in Stealth
 Flavour: I am but a shade, ephemeral and fleeting.
 
-### Veil of Night (notable)
+### Veil of Night (option 1 of a choice node)
 Grants Skill: Into The Shadows
 Deflected Hits do not break Stealth
 Flavour: I will remain unseen under the veil of night.
+
+How to read the numbers: every multi-choice node in these images carries a gold numeral on its icon (Lead the Crusade, Bannerlord, The Grand Heist and Target: Cadigan's Forge all show "1"). In Assassin part 1 the Veil of Night node in the ring shows "1" and is linked to a copy of the same node drawn outside the ring showing "2", which points to Elusive Shade. Both grant Into The Shadows. Reading: one choice node, option 1 Veil of Night (Deflected Hits do not break Stealth) or option 2 Elusive Shade (Deflect all Hits while in Stealth), so you get one or the other, not both. This is inferred from the numerals; the image has no "Select One" list for it.
 
 Into The Shadows (skill tooltip): Spell; Trigger, AoE, Duration. Level 18. Cooldown Time 8.00s. Cast Time Instant. Requires Level 78.
 "Your supernaturally enhanced reflexes allow you to turn the tables on enemies. This Skill is automatically Triggered when you are Hit, causing you to enter Stealth, create a Shade, and dull the senses of enemies around you, reducing their ability to detect you as if they were Blinded."
@@ -331,6 +333,7 @@ Flavour: The King of Kalguur's personal forge is tended by untold hammers. Legen
 ---
 ## Possible reading issues
 - Small-node (non-highlighted) passives are never described in these images.
+- Node counts read from the images: Assassin ring 8 notable-sized and 9 small nodes, plus the Elusive Shade copy outside it; Infiltrator ring 8 notable-sized and 10 small nodes. Both have a root on the right edge and Assassin has two empty socket-like slots.
 - Exact tree connections cannot be reliably read; only rough positions given.
 - "Remnants of Kalguur" / "Fragments Of The Past" capitalisation as shown; no [illegible] words.
-- Killstreak milestone 600 line wraps ("per second up to 40%"); transcribed as read. The "2" marker on Elusive Shade's node is as seen in the icon.
+- Killstreak milestone 600 line wraps ("per second up to 40%"); transcribed as read. The "1"/"2" numerals mark choice nodes (see Veil of Night).

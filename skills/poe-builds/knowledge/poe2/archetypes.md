@@ -53,7 +53,7 @@ behind it. Check a skill with `pob gem "<skill>" --levels 1,20,21 --game poe2`.
 
 > 0.5 patterns. Trees, supports and several ascendancies changed in 1.0.0: use these for how
 > authors structure a build, not as a 1.0 recipe. Cast on Critical Comet in particular lost
-> energy (energy per hit capped at the target's Power, a hidden multiplier removed).
+> energy (base Energy per instance capped at the target's Power, a hidden multiplier removed).
 
 From 119 maxroll PoE2 guides (2026-12-07): 76 text guides (21 for 0.5.5, 5 for 0.5.4, the
 rest 0.1-0.4 or undated) and 43 planners for 0.5.4/0.5.5. Patterns that repeat across

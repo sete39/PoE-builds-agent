@@ -205,7 +205,7 @@ Support gems added, removed and changed. "Removed" means the notes say the gem c
 - **Medved's Felling**: reworked; gained if paying 1% of max Life per 5 Rage; grants 20% of max Rage on Melee hit and 5% increased Attack Speed per 5 Rage
 - **Morgana's Tempest**: supported skills no longer have 35% less Damage
 - **Muster**: 7% more Damage per Undead Reviving Minion type only, not all Reviving minions
-- **Mysticism I**: reworked to grant Mysticism while on full Energy Shield with a supported skill active
+- **Mysticism I**: reworked to grant Mysticism while on full Energy Shield with a supported skill active; Mysticism buff: 15% more Spell Damage, and Mana costs become Energy Shield costs
 - **Mysticism II**: reworked; Mysticism on full Energy Shield plus 35% increased effect while a supported skill is active
 - **Nova Projectiles II**: renamed to Burst Nova; Burst Nova: adds a 4 second cooldown (was 8)
 - **Olroth's Conviction**: costs +500 Runic Ward, instead of 100% of Life and Mana cost as Runic Ward cost

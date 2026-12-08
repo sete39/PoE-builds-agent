@@ -25,7 +25,9 @@ Lower confidence than PoE1: PoE2 changes every patch, and PoB-PoE2 lags (`pob-pi
 > added-elemental attack mods and bow damage tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon-specific crit
 > damage and bleed/poison/blind/daze chance, radius jewels 30% smaller; belts give +1-2 charm
 > slots (up to 6) and new flask-charge prefixes; runes in wands and staves much stronger; item
-> quality cap 50%. Re-read the pools with `pob mods` once PoB-PoE2 supports 1.0.
+> quality cap 50%. Staff, wand and focus damage prefixes now give *more* damage
+> of their type instead of *increased*; the notes say those values are not final (generally lower,
+> mostly at high tiers) and new suffixes for these bases are still to come. Re-read the pools with `pob mods` once PoB-PoE2 supports 1.0.
 
 | Need | Command |
 |---|---|
