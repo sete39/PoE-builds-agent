@@ -14,126 +14,126 @@ New, reworked, rebalanced and renamed uniques. The notes give only the names of 
 
 **New (66):** Abyssus, Aegis Aurora, Agnar, Ancestral Commander, Ashcaller, Belmund's Bandolier, Belmund's Bane, Benevolence, Blue Tongue, Bonemeld, Conqueror's Demand, Cradle of Blood, Daresso's Defiance, Death's Hand, Domhan's Despair, Dreadroar, Duskblight, Edge of Confluence, Elysium, Ervig's Ruin, Fellflight, Fidelio, Gatecrasher, Graveturn Bell, Greentusk, Hand of the Lords, Hand of Weeping Black, Hiltless, Hinekora's Will, Iter Exilium, Kaom's Roots, Makoto, Nighthowl, Nightwalker, Oro's Sacrifice, Penance, Reach of Night, Redbeak, Reins of the Lord, Requiem, Riptide, Sable Edge, Screamcatcher, Seven-League Step, Shattered Moon, Shiversting, Siegebreaker, Solerai's Radiance, Sorrowshroud, Spinehail, Stalwart Ode, The Celestial Brace, The Flame of Hope, The Hallowed Monarch, The Honoured Dead, The Leviathan, The River, The Sands of Time, The Thaumic Draw, The Wanderer, The Watcher in the Dark, Torchoak Step, Vile Communion, Windripper, Winter's Bite, Zalatl's Ire.
 
-- **Aerisvane's Wings**: renamed to Pledge of Absolution.; removed Decimating Strike and +20-30 Intelligence.; Armour and Evasion now 80-120% increased (was 50-70%), Attack Speed 8-14% (was 5-10%).; Deflection Rating equal to 100% of Missing Armour; Armour Break Duration 80-100% increased; self-break 1% of Physical Hit damage.; Divine Strikes while Armour is Fully Broken; hits against you break Armour for 40-60% of Physical Damage.
-- **Alpha's Howl**: now grants Werewolf Pack skill summoning exploding Cold Damage Werewolf companions.; gains Packleader modifier; Spirit now +60 (was +100).
-- **Apron of Emiran**: Evasion and Energy Shield now 100-150% increased (was 30-50%).; adds +50-60 Life and the Guillotine skill for bleeding and culling.
-- **Ashrend**: now grants Oaksworn Flame skill creating roots that give a Fire damage boost when stood on.
-- **Beetlebite**: no longer drops from King in the Mists, now dropped in Act 2.; now on Threaded Shoes base, level requirement 16 (was 52).; Movement Speed now 15-20% (was 20-30%).; no longer grants 100% increased Thorns damage.; 50% chance to knock back bleeding enemies; Attacks gain 5-7 to 10-14 Physical Damage.; now grants Beetle Swarm skill, passively spawning beetles that explode and break Armour.
-- **Birth of Fury**: no longer grants Drop Ignited Ground while moving.; now grants Flamewalker skill leaving Ignited Ground trails; its Ignites can Spread.; adds +40-60 Armour, 25% of Armour applies to Fire Damage, immune to Flammability.
-- **Bloodbarrier**: Block now Inflicts Corrupted Blood equal to 200% of Max Life (was 50% of Max Life per second for 5 seconds).; Parry deals Physical Damage equal to 5% of target's Corrupted Blood.
-- **Blood Price**: 80-100% increased Armour, +180-220 Maximum Life, enemies in Presence have at least 10% Life Reserved.; Attacks gain Physical Damage equal to 25-33% of their Life Cost; grants Blood Magic.
-- **Blue Flame Bracers**: 120-160% increased Armour and Energy Shield; Cold Damage also feeds Flammability and Ignite magnitudes.; no longer grants +20 Maximum Energy Shield.; now grants Frostflame skill giving Ignited enemies Volatile Ice that deals Cold Damage.; Fire and Cold Resistance now 20-30% each (was 10-15%).
-- **Briskwrap**: 60-100% increased Evasion Rating, +20-30 Dexterity, 20-30% Cold Resistance, Deflection 20-30% of Evasion.; every 3 seconds consumes a Corpse for 1-3 Life and Mana Flask Charges and 25% Frenzy Charge chance.
-- **Byrnabas**: now grants Storm Caster skill creating periodic Lightning or Cold Tornadoes.; now has Cold and Lightning variants, +1 to Limit of Storm Skills.; Cold variant grants 30-40% Cold Resistance; Lightning variant grants 30-40% Lightning Resistance.
-- **Candlemaker**: 30-50% increased Fire Damage (was 20-40%).; now grants Incinerate skill, a channelled Fire torrent that Ignites enemies and grows stronger over time.
-- **Deathblow**: gains 1 Reaper's Touch per Power of slain Rare or Unique enemy, up to 100; Hits on Normal or Magic targets get Culling Strike.
-- **Dustbloom**: Fragile Regrowth buff up to 10 stacks; when Hit, lose stacks to recover 10% of Max Life and Mana per stack.; 100-150% increased Evasion Rating, 20-30% Cold Resistance, 10-50% Recoup Speed and Life and Mana Regeneration Rate.; 10-50% increased Flask Recovery Rate and Energy Shield Recharge Rate.
-- **Everlasting Gaze**: now regenerates 4-6 Life per second and grants Zealot's Oath.; now grants Blessing of Lunaris skill, costing Energy Shield for a Cold damage buff; Cold Skill hits call Moonbeams.
-- **Forgotten Warden**: Evasion and Energy Shield now 150-200% increased (was 200-300%).; Spirit Vessel Minions can trigger Slam and Warcry effects as if they were a player.
-- **Gloomform**: no longer creates a Smoke Cloud when Stationary.; 100-150% increased Evasion and Energy Shield (was 100-150% increased Evasion Rating only).; enemies in your Presence are Blinded.; Double Evasion Rating while Sprinting; grants Shadow Illusion skill creating shades on dodge roll.
-- **Hinekora's Sight**: +500-1000 Accuracy and Evasion Rating (both were 300-600).; no longer grants Future-Past skill; now has Inevitable Attack Critical Hits.
-- **Icetomb**: no longer grants Thorns Damage equal to 10-18% of Maximum Mana.; 120-160% increased Armour and Energy Shield, +60-100 Maximum Mana.; grants Arctic Tomb skill, a frozen barrier up to 10 stages, each giving 10% more Armour.; +75% Cold Resistance (was 30-40%).
-- **Idle Hands**: now grants Idle Hands skill; Puppets cast your Spells from first Weapon Set, stacking Skill Speed per distinct spell.; 12% increased Skill Speed on Full Mana; the 25% increased Attack Speed on Full Mana is removed.
-- **Igniferis**: every 4 seconds recovers 4 Life per 0.5 Regeneration per second (was 1 Life per 0.2).; now grants Warmth skill, a free aura giving Life Regeneration, Recoup and Recoup Speed to you and allies.
-- **Infernoclasp**: renamed Molten Tenet and obtainable again.
-- **Molten Tenet**: +10-20 Strength, 25-50% Fire Resistance, 10% of Physical Damage as extra Fire Damage.; 25-50% of Armour applies to Fire Damage; Presence enemies gain 10% Physical as extra Fire; 10% of Fire prevented recouped as Life.
-- **Keelhaul**: Life and Mana Flasks gain 1-2 Charges per second (was 0.25), but 50% reduced Flask Recovery Rate each.; using a Flask triggers a Geyser skill on nearby enemies, dealing freezing Cold Damage.
-- **Kingsguard**: renamed The Biting Gale.
-- **The Biting Gale**: 70-100% increased Armour, +60-80 Maximum Life, 10-15% All Elemental Resistances, deflects Hits while Endurance Charges last.
-- **Lifesprig**: no longer leeches 1% of maximum Life when you Cast a Spell.; grants 5-10 Life Regeneration per second if you used a spell recently.; after spending 200 Mana, your next plant skill is Overgrown.
-- **Ligurium Talisman**: now has Self Sacrifice skill, sacrificing Life to regenerate more as Energy Shield.; now a Vaal Unique item.
-- **Nebuloch**: Attacks no longer consume an Endurance Charge on Critical Hit.; consumes an Endurance Charge to gain 150% of damage as extra Chaos Damage; 40-75% increased Critical Hit Chance.
-- **Nightscale**: now grants Siren's Scales skill, a persistent buff draining mana to reduce Physical and Cold damage taken.; no longer prevents Mana Regeneration unless you dealt a Critical Hit recently.; 100% increased Mana Regeneration after a recent Critical Hit (was 150%), 30-40% Critical Hit Chance (was 30-50%).
-- **Pragmatism**: now found on Maji Platemail base item type.; 200-260% increased Armour and Evasion (was 200-300%).; +17% Chaos Resistance (was -17%).; now also has +1-3 Charm Slots.; Charms can no longer be used; grants Wildwood Empowerment Bonuses based on equipped Charms.
-- **Obern's Bastion**: now grants Bastion of Light skill; charges while stationary, then gives Consecrated Ground buff.
-- **Pandemonius**: now grants Heart of Ice skill, chilling enemies in your Presence.; Hits on Frozen enemies invert their Elemental Resistances, Blind Chilled enemies on Hit, 50-100% Cold Resistance.
-- **Powertread**: 20% chance for Remnants to be Power Charge remnants instead.; now grants Power Leylines skill; standing on visible leylines grants Power Charges.; no longer grants 12% increased Critical Damage Bonus per Power Charge.
-- **Quatl's Molt**: now grants Serpent Bearer skill, storing Venom while sprinting and releasing Necrotic Poison when sprint ends.; +17-31% Chaos Resistance (was +17-23%).
-- **Radiant Grief**: +25-35% Fire Resistance (was 15-25%).; Light Radius increases and reductions also apply to Ignite Magnitude; +30-50 Maximum Life.; no longer Ignites enemies in your Presence as though dealt 200 Base Fire Damage.; now grants Radiance skill igniting enemies in an area; Light Radius increases also apply to its Area of effect.; Runeforged upgrade renamed Runemastered Lace Hood (was Runeforged Lace Hood).
-- **Radiant Grief Runemastered Verisium Upgrade**: no longer grants 30-50% increased Ignite Magnitude.
-- **Rondel of Fragility**: 10% Skill Speed (was 15-30%), 12-15% Crit Chance (was 20-30%), 20-30% Damage (was 30-50%), -10% Elemental Resistances (was -30%).; now grants Empower Medallion skill, a stacking buff increasing this Amulet's Modifier effects.
-- **Serpent's Egg**: incubates a new Modifier when dropped, hatching after 1000 monsters killed while equipped.
-- **Surefooted Sigil**: +10-15 Dexterity (was +5-15).; leaping Skills grant Agility when you land.
-- **Stone of Lazhwar**: 20-30% increased Mana Cost Efficiency, +5% Block chance per 10% Maximum Mana, loses 5% Maximum Mana on Block.; no longer has 15-25% chance to Block while holding a Focus.
-- **Trampletoe**: Overkill damage (30%, 2 metres) to nearby enemies no longer scales with your damage modifiers.; Overkill damage is proportional to the Overkilling Hit's damage instead of always Physical.; 20% increased Movement Speed (was 15%).
-- **The Dancing Mirage**: renamed Vow of Noama.
-- **Vow of Noama**: now grants Dancing Mirages skill, teleporting to past locations and gaining 10 Tailwind stacks.
-- **The Infinite Pursuit**: now grants Bonespear Field skill; bone spears erupt in front, Maiming and Impaling enemies.; Now grant 10-20% increased Hazard Critical Hit Chance, 50% increased Hazard Critical Hit Damage Bonus and 15% Movement Speed (previously 10%).; no longer grants increased ailment chance when hit, or 25% increased Movement Speed while Ailmented.
-- **Thunderstep**: can be obtained again.; 80-100% increased Evasion Rating, 15-25% Movement Speed, +10-15 Dexterity, +30-50% Lightning Resistance.; now grants Thunderous Impact skill; leaping Skills trigger it on landing, leaving Shocked Ground.
-- **Tidebreaker**: 140-180% increased Physical Damage (was 120-150%).; now grants Anchor Drop skill, dropping a massive Anchor on Rare or Unique enemies after a Heavy Stun.
-- **Titanrot Cataphract**: now grants Cannot be Light Stunned and Stone Ward skill, turning prevented damage into guard.
-- **Umbilicus Immortalis**: removes 30-40% reduced Flask Effect Duration, 20-30% increased Flask Charges, and Minions cannot Die effect.; Minions have 20-30% increased maximum Life; Undead Minions cannot be killed and deal less damage per missing Life.; +20-30 Intelligence, Life Flask applies to Minions, Life Flasks gain 0.5 Charges per second.; now found on Rawhide Belt base item type.
-- **Windscream**: 15-20% Movement Speed (was 10-20%).; now grants Whispers of Doom.
-- **Xoph's Blood**: now grants Avatar of Fire; 10-20% of Non-Fire Damage taken as Fire Damage.
-- **Zerphi's Serape**: now found on Torment Jacket base, level requirement 65.; 210-270% increased Evasion and Energy Shield, Life Regeneration can overflow Max Life, -50 to 0% less Life Regen Rate.; lose 1% Life per second while you have a Soul, 2-4% Life Regen Rate per Soul, grants Soul Eater.
-- **Adonia's Ego**: Pinnacle of Power base duration now 12 seconds (was 5 seconds per Power Charge consumed).
-- **Ab Aeterno**: 30% Movement Speed (was 15-30%).
-- **Arakaali's Gift**: recovers Life equal to 40-60% of Mana Flask recovery amount (was 15-20%).
-- **Atziri's Acuity**: Chance to Bleed on Hit Mutated Modifier replaced by 30-50% increased Magnitude of Bleeding inflicted.
-- **Shattering Spite**: Shattering Spite (Atziri's Contempt): 0.45 seconds Added Attack Time (was 0.35 seconds Total Attack Time).
-- **Atziri's Rule**: Mirror of Refraction no longer creates additional Projectiles from shattering Mirrors.
-- **Blackflame**: Withered inflicted increases Fire Hit Damage taken only (was all Fire Damage taken).
-- **Bristleboar**: no longer grants 3-5 Life Regenerated per second.; +15-20 Maximum Rage, and Rage grants 1 Life Regenerated per second.; gain 30 Rage when Critically Hit by an enemy (was +10).
-- **Cadiro's Gambit**: Crescendo Arrows chain 6 additional times; no longer 60% increased Damage per chain.; Diamond Arrows crits are Lucky with 60% increased Critical Damage Bonus (was all Hits are Critical Hits).
-- **Carnage Heart**: 25% of Physical Attack Damage Leeched as Life; no longer 100-200% increased Life Leeched.; gain 50% damage while leeching (was 25-50%).
-- **Corona of the Red Sun**: no longer grants Accuracy Rating.; 40-60% increased Armour; leech 5-15% of Physical Attack Damage vs Ignited enemies; Fire also feeds Life Leech.
-- **Coward's Legacy**: 5% increased Movement Speed; always counts as on Low Life (was at 75% of Max Life or below); Cursed with Despair.
-- **Decree of Loyalty**: 100-200% increased Armour and Energy Shield (was 200-300%).
-- **Doedre's Tenure**: Spells have +0.1 second Total Cast Time (was 15-25% reduced cast speed).
-- **Doryani's Prototype**: also provides -20 to -40% Lightning Resistance.; can no longer gain the cultivated modifier that grants Lightning Resistance.
-- **Edyrn's Tusks**: cannot be Heavy Stunned while Sprinting, and Possessed by Spirit of the Boar.; no longer has 50% reduced Slowing Potency of Debuffs on You.; no longer grants 50% chance to inflict Bleeding on Hit.
-- **Empire's Grasp**: no longer grants 10-20% increased Global Physical Damage.; grants Sundered Armour when knocking back enemies with Fully Broken Armour.
-- **Enfolding Dawn**: +10-20% All Elemental Resistances (was +5-15%).
-- **Ezomyte Peak**: +100-160 Stun Threshold, 15-25% increased Area of Effect (was 10-20%).
-- **Foxshade**: 20% increased Movement Speed on Full Life (was 10%), +80-120 Evasion Rating (was +50-70).
-- **Fury of the King**: Molten Crash has 0.65 seconds Added Attack Time (was 0.55 seconds Total Attack Time).
-- **Glowswarm**: Mana Flasks gain 0.3-0.5 Charges per second (was 0.17-0.25).
-- **Guiding Palm of the Eye**: now has 50% reduced Spirit.
-- **Guiding Palm of the Heart**: now has 50% reduced Spirit.
-- **Guiding Palm of the Mind**: now has 50% reduced Spirit.
-- **Headhunter**: +10-20 Strength (was +20-40), +10-20 Dexterity (was 20-40).; corrupting a Headhunter Belt can grant an enchantment that replaces a stolen Modifier with a different one.
-- **Irongrasp**: +100 Strength (was +20-30).; now found on Knight Armour base, level requirement 45.
-- **Icefang's Orbit**: no longer 10-20% chance to Poison on Hit; 25-35% increased Magnitude of Poison inflicted.
-- **Immaculate Adherence**: Divinity Regeneration 8% of Base Divinity (was 25%); 50% reduced maximum Divinity per Corrupted Item (was 20%).
-- **Keeper of the Arc**: no longer alternates 40% less damage taken every 5 seconds.; Runic Influx cycles 40% less Hit damage taken down to 10% over 10 seconds, and back up.; Runic Influx also cycles 10% less Damage over Time taken up to 40% over 10 seconds, and back down
-- **Killjoy**: now on Buckled Wraps base, level requirement 45 (was 16), gains 25-35 Life per enemy killed.; 70-100% increased Evasion and Energy Shield (was 30-60%), 60-90 Maximum Life (was 30-50).
-- **Legionstride**: 20% increased Movement Speed and 100% increased Block chance while Sprinting.
-- **The Last Lament**: Requiem no longer has a mana cost.
-- **Liminal Coil**: Coiling Bolts base Critical Hit Chance 9% (was 7%).
-- **Meginord's Girdle**: level requirement now 40.; 30-45% Cold Resistance (was +10-15%).; gain 10 Glory per second during Life Flasks, and 5-30 Rage when one ends with 200+ Strength.
-- **Melting Maelstrom**: only one Flask Effect instance active at a time (was unlimited).
-- **Midnight Braid**: now on Linen Belt base; grants Arcane Surge when using a Mana Flask.; +10-15% to all Elemental Resistances (was +5-10).
-- **Myris Uxor**: now grants Executioner buff with 100% increased Culling Strike Threshold and damage vs low-life enemies.; no longer grants 100% increased Culling Strike Threshold directly.
-- **Nightfall**: Soaring Midnight base cost now 0, so it can scale with base costs from other sources.; Embrace the Fall has 1.5 seconds Base Attack Time (was 0.6 seconds Base and 0.6 seconds Total).
-- **Olroth's Resolve**: no longer regenerates 2.5-5% of maximum Runic Ward per second, or grants Guard equal to Runic Ward on end.; on effect end, lose 50% of Runic Ward to gain 200% of that as Guard for 10 seconds.
-- **Palm of the Dreamer**: now has 100% reduced Spirit.
-- **Redemption**: gain 1 Explosive Rhythm every 1-2 Grenade Skill uses (was every 2-3).
-- **Redflare Conduit**: 80-100% increased Evasion and Energy Shield, +3 Maximum Power Charges.; Vaal Cultivation Orb can no longer remove the modifier that loses all Power Charges at maximum.
-- **Revered Resin**: Life Flasks gain 0.3-0.5 Charges per second (was 0.17-0.25).
-- **The Knight-errant**: no longer grants Iron Reflexes.; grants 1 Valour per metre travelled; Valour replaces Rage.; Valour gives 1% more Armour and Evasion up to 40%; alternates every 5s between 100% Armour, 100% Evasion Rating, +30-50 Stun and Ailment Threshold.
-- **Rathpith Globe**: Non-Channelling Skills get 1% increased Spell Crit Chance per 100 Max Life (was 3%), 7% Spell Damage per 100 Max Life (was 6%).
-- **Vaal Cultivation Orb**: Vaal Cultivation Orb pool gains new modifiers, e.g. lose 4% Max Life per second and 7% increased Damage over Time per 100 Max Life.; Vaal Cultivation Orb pool: removed Non-Channelling Spells' 3% Spell Crit Chance and 6% Damage per 100 maximum Mana modifiers.; Vaal Cultivation Orb pool: these modifiers now count as one modifier (7% Life cost, plus per-100-Life crit and damage).
-- **Reverie**: 60-70% less Life Flask Recovery (was 40-60%).
-- **Runeseeker's Call**: 100% increased Effect of Socketed Runes (was 200%).
-- **The Stars Answer**: Small Stars base Critical Hit Chance 11% (was 8%), Large Stars 14% (was 12%).; Small Stars deal 245 to 368 Physical and Cold Damage at gem level 20 (was 240 to 361), with less Skill growth per level.; Large Stars deal 394 to 592 Physical and Cold Damage at gem level 20 (was 601 to 902), with less Skill growth per level.; base Area of Effect Small Stars 1 metre (was 0.8), Large Stars 1.7 metres (was 1.4).
-- **Ryslatha's Coil**: 30% Less Minimum Physical Attack Damage (was 30-40%).
-- **Sacred Flame**: now has 50% reduced Spirit.
-- **Seed of Cataclysm**: 25-40% increased Critical Hit Chance for Spells (was 30-50%).
-- **Tangletongue**: +4-6% Critical Hit Chance (was +5-8%).
-- **The Adorned**: 13-127% increased Effect of Jewel Socket Passives with Corrupted Magic Jewels (was 0-150%).; 3-29% increased Effect of Jewel Socket Passives with Corrupted Rare Jewels (was 0-75%).
-- **The Auspex**: Mist Raven far more reliably targets cullable enemies over non-cullable ones.
-- **The Belly of the Beast**: Life recovered from Flasks can Overflow.
-- **The Brass Dome**: -10 to -5% to all Maximum Elemental Resistances (was -5 to -1%).
-- **The Ordained**: +3-7% base Critical Hit Chance (was +5-8%).; 100-150% increased Physical Damage (was 150-250%).
-- **Righteous Descent**: now correctly uses Supports that benefit Skills that leap into the air.; 2.5 seconds Added Attack Time (was 2 seconds Total Attack Time).
-- **The Sentry**: no longer grants Accuracy Rating.; ignites deal Damage 10% faster per recently inflicted Ignite, up to 200%.; +20-30% Fire Resistance (was 20%).
-- **The Taming**: Wind Skills boosted by Elemental Ground no longer count as boosted by Ignited, Shocked, or Chilled Ground.; Wind Skills count as boosted by each Elemental Ground type with a 25-50% chance.
-- **The Unborn Lich**: Desecrated prefix no longer grants 20-30% Bleeding on Hit chance; now 40-50% increased Pin Buildup.
-- **His Foul Emergence**: Base Cast Time 2.4 seconds (was 1 second), no longer +1 second Total Cast Time.
-- **His Grave Command**: bound Undead Minion gains more Damage per Undead Minion you control; Soul Crystal monsters count as Undead Minions.
-- **Treefingers**: grants Ignore Strength requirements of main hand Weapon.
-- **Starborn Onslaught**: 1.5 seconds Added Attack Time (was 1.2 seconds Total Attack Time).
-- **Venopuncture**: no longer has 10-20% chance to inflict Bleeding on Hit.; Bleeding enemies you kill with Hits Shatter, replacing the Bleed chance.
-- **Ab Aeterno, Solus Ipse, Sine Aequo**: Runemastered base types improved (no figures given).
-- **Splinter of Lorrata**: Poison inflicted becomes Necrotic, no longer stacking infinitely.
-- **Strugglescream**: now has a chance to be Corrupted into a Rare.
+- **Aerisvane's Wings**: renamed to Pledge of Absolution; removed Decimating Strike and +20-30 Intelligence; Armour and Evasion now 80-120% increased (was 50-70%), Attack Speed 8-14% (was 5-10%); Deflection Rating equal to 100% of Missing Armour; Armour Break Duration 80-100% increased; self-break 1% of Physical Hit damage; Divine Strikes while Armour is Fully Broken; hits against you break Armour for 40-60% of Physical Damage
+- **Alpha's Howl**: now grants Werewolf Pack skill summoning exploding Cold Damage Werewolf companions; gains Packleader modifier; Spirit now +60 (was +100)
+- **Apron of Emiran**: Evasion and Energy Shield now 100-150% increased (was 30-50%); adds +50-60 Life and the Guillotine skill for bleeding and culling
+- **Ashrend**: now grants Oaksworn Flame skill creating roots that give a Fire damage boost when stood on
+- **Beetlebite**: no longer drops from King in the Mists, now dropped in Act 2; now on Threaded Shoes base, level requirement 16 (was 52); Movement Speed now 15-20% (was 20-30%); no longer grants 100% increased Thorns damage; 50% chance to knock back bleeding enemies; Attacks gain 5-7 to 10-14 Physical Damage; now grants Beetle Swarm skill, passively spawning beetles that explode and break Armour
+- **Birth of Fury**: no longer grants Drop Ignited Ground while moving; now grants Flamewalker skill leaving Ignited Ground trails; its Ignites can Spread; adds +40-60 Armour, 25% of Armour applies to Fire Damage, immune to Flammability
+- **Bloodbarrier**: Block now Inflicts Corrupted Blood equal to 200% of Max Life (was 50% of Max Life per second for 5 seconds); Parry deals Physical Damage equal to 5% of target's Corrupted Blood
+- **Blood Price**: 80-100% increased Armour, +180-220 Maximum Life, enemies in Presence have at least 10% Life Reserved; Attacks gain Physical Damage equal to 25-33% of their Life Cost; grants Blood Magic
+- **Blue Flame Bracers**: 120-160% increased Armour and Energy Shield; Cold Damage also feeds Flammability and Ignite magnitudes; no longer grants +20 Maximum Energy Shield; now grants Frostflame skill giving Ignited enemies Volatile Ice that deals Cold Damage; Fire and Cold Resistance now 20-30% each (was 10-15%)
+- **Briskwrap**: 60-100% increased Evasion Rating, +20-30 Dexterity, 20-30% Cold Resistance, Deflection 20-30% of Evasion; every 3 seconds consumes a Corpse for 1-3 Life and Mana Flask Charges and 25% Frenzy Charge chance
+- **Byrnabas**: now grants Storm Caster skill creating periodic Lightning or Cold Tornadoes; now has Cold and Lightning variants, +1 to Limit of Storm Skills; Cold variant grants 30-40% Cold Resistance; Lightning variant grants 30-40% Lightning Resistance
+- **Candlemaker**: 30-50% increased Fire Damage (was 20-40%); now grants Incinerate skill, a channelled Fire torrent that Ignites enemies and grows stronger over time
+- **Deathblow**: gains 1 Reaper's Touch per Power of slain Rare or Unique enemy, up to 100; Hits on Normal or Magic targets get Culling Strike
+- **Dustbloom**: Fragile Regrowth buff up to 10 stacks; when Hit, lose stacks to recover 10% of Max Life and Mana per stack; 100-150% increased Evasion Rating, 20-30% Cold Resistance, 10-50% Recoup Speed and Life and Mana Regeneration Rate; 10-50% increased Flask Recovery Rate and Energy Shield Recharge Rate
+- **Everlasting Gaze**: now regenerates 4-6 Life per second and grants Zealot's Oath; now grants Blessing of Lunaris skill, costing Energy Shield for a Cold damage buff; Cold Skill hits call Moonbeams
+- **Forgotten Warden**: Evasion and Energy Shield now 150-200% increased (was 200-300%); Spirit Vessel Minions can trigger Slam and Warcry effects as if they were a player
+- **Gloomform**: no longer creates a Smoke Cloud when Stationary; 100-150% increased Evasion and Energy Shield (was 100-150% increased Evasion Rating only); enemies in your Presence are Blinded; Double Evasion Rating while Sprinting; grants Shadow Illusion skill creating shades on dodge roll
+- **Hinekora's Sight**: +500-1000 Accuracy and Evasion Rating (both were 300-600); no longer grants Future-Past skill; now has Inevitable Attack Critical Hits
+- **Icetomb**: no longer grants Thorns Damage equal to 10-18% of Maximum Mana; 120-160% increased Armour and Energy Shield, +60-100 Maximum Mana; grants Arctic Tomb skill, a frozen barrier up to 10 stages, each giving 10% more Armour; +75% Cold Resistance (was 30-40%)
+- **Idle Hands**: now grants Idle Hands skill; Puppets cast your Spells from first Weapon Set, stacking Skill Speed per distinct spell; 12% increased Skill Speed on Full Mana; the 25% increased Attack Speed on Full Mana is removed
+- **Igniferis**: every 4 seconds recovers 4 Life per 0.5 Regeneration per second (was 1 Life per 0.2); now grants Warmth skill, a free aura giving Life Regeneration, Recoup and Recoup Speed to you and allies
+- **Infernoclasp**: renamed Molten Tenet and obtainable again
+- **Molten Tenet**: +10-20 Strength, 25-50% Fire Resistance, 10% of Physical Damage as extra Fire Damage; 25-50% of Armour applies to Fire Damage; Presence enemies gain 10% Physical as extra Fire; 10% of Fire prevented recouped as Life
+- **Keelhaul**: Life and Mana Flasks gain 1-2 Charges per second (was 0.25), but 50% reduced Flask Recovery Rate each; using a Flask triggers a Geyser skill on nearby enemies, dealing freezing Cold Damage
+- **Kingsguard**: renamed The Biting Gale
+- **The Biting Gale**: 70-100% increased Armour, +60-80 Maximum Life, 10-15% All Elemental Resistances, deflects Hits while Endurance Charges last
+- **Lifesprig**: no longer leeches 1% of maximum Life when you Cast a Spell; grants 5-10 Life Regeneration per second if you used a spell recently; after spending 200 Mana, your next plant skill is Overgrown
+- **Ligurium Talisman**: now has Self Sacrifice skill, sacrificing Life to regenerate more as Energy Shield; now a Vaal Unique item
+- **Nebuloch**: Attacks no longer consume an Endurance Charge on Critical Hit; consumes an Endurance Charge to gain 150% of damage as extra Chaos Damage; 40-75% increased Critical Hit Chance
+- **Nightscale**: now grants Siren's Scales skill, a persistent buff draining mana to reduce Physical and Cold damage taken; no longer prevents Mana Regeneration unless you dealt a Critical Hit recently; 100% increased Mana Regeneration after a recent Critical Hit (was 150%), 30-40% Critical Hit Chance (was 30-50%)
+- **Pragmatism**: now found on Maji Platemail base item type; 200-260% increased Armour and Evasion (was 200-300%); +17% Chaos Resistance (was -17%); now also has +1-3 Charm Slots; Charms can no longer be used; grants Wildwood Empowerment Bonuses based on equipped Charms
+- **Obern's Bastion**: now grants Bastion of Light skill; charges while stationary, then gives Consecrated Ground buff
+- **Pandemonius**: now grants Heart of Ice skill, chilling enemies in your Presence; Hits on Frozen enemies invert their Elemental Resistances, Blind Chilled enemies on Hit, 50-100% Cold Resistance
+- **Powertread**: 20% chance for Remnants to be Power Charge remnants instead; now grants Power Leylines skill; standing on visible leylines grants Power Charges; no longer grants 12% increased Critical Damage Bonus per Power Charge
+- **Quatl's Molt**: now grants Serpent Bearer skill, storing Venom while sprinting and releasing Necrotic Poison when sprint ends; +17-31% Chaos Resistance (was +17-23%)
+- **Radiant Grief**: +25-35% Fire Resistance (was 15-25%); Light Radius increases and reductions also apply to Ignite Magnitude; +30-50 Maximum Life; no longer Ignites enemies in your Presence as though dealt 200 Base Fire Damage; now grants Radiance skill igniting enemies in an area; Light Radius increases also apply to its Area of effect; Runeforged upgrade renamed Runemastered Lace Hood (was Runeforged Lace Hood)
+- **Radiant Grief Runemastered Verisium Upgrade**: no longer grants 30-50% increased Ignite Magnitude
+- **Rondel of Fragility**: 10% Skill Speed (was 15-30%), 12-15% Crit Chance (was 20-30%), 20-30% Damage (was 30-50%), -10% Elemental Resistances (was -30%); now grants Empower Medallion skill, a stacking buff increasing this Amulet's Modifier effects
+- **Serpent's Egg**: incubates a new Modifier when dropped, hatching after 1000 monsters killed while equipped
+- **Surefooted Sigil**: +10-15 Dexterity (was +5-15); leaping Skills grant Agility when you land
+- **Stone of Lazhwar**: 20-30% increased Mana Cost Efficiency, +5% Block chance per 10% Maximum Mana, loses 5% Maximum Mana on Block; no longer has 15-25% chance to Block while holding a Focus
+- **Trampletoe**: Overkill damage (30%, 2 metres) to nearby enemies no longer scales with your damage modifiers; Overkill damage is proportional to the Overkilling Hit's damage instead of always Physical; 20% increased Movement Speed (was 15%)
+- **The Dancing Mirage**: renamed Vow of Noama
+- **Vow of Noama**: now grants Dancing Mirages skill, teleporting to past locations and gaining 10 Tailwind stacks
+- **The Infinite Pursuit**: now grants Bonespear Field skill; bone spears erupt in front, Maiming and Impaling enemies; Now grant 10-20% increased Hazard Critical Hit Chance, 50% increased Hazard Critical Hit Damage Bonus and 15% Movement Speed (previously 10%); no longer grants increased ailment chance when hit, or 25% increased Movement Speed while Ailmented
+- **Thunderstep**: can be obtained again; 80-100% increased Evasion Rating, 15-25% Movement Speed, +10-15 Dexterity, +30-50% Lightning Resistance; now grants Thunderous Impact skill; leaping Skills trigger it on landing, leaving Shocked Ground
+- **Tidebreaker**: 140-180% increased Physical Damage (was 120-150%); now grants Anchor Drop skill, dropping a massive Anchor on Rare or Unique enemies after a Heavy Stun
+- **Titanrot Cataphract**: now grants Cannot be Light Stunned and Stone Ward skill, turning prevented damage into guard
+- **Umbilicus Immortalis**: removes 30-40% reduced Flask Effect Duration, 20-30% increased Flask Charges, and Minions cannot Die effect; Minions have 20-30% increased maximum Life; Undead Minions cannot be killed and deal less damage per missing Life; +20-30 Intelligence, Life Flask applies to Minions, Life Flasks gain 0.5 Charges per second; now found on Rawhide Belt base item type
+- **Windscream**: 15-20% Movement Speed (was 10-20%); now grants Whispers of Doom
+- **Xoph's Blood**: now grants Avatar of Fire; 10-20% of Non-Fire Damage taken as Fire Damage
+- **Zerphi's Serape**: now found on Torment Jacket base, level requirement 65; 210-270% increased Evasion and Energy Shield, Life Regeneration can overflow Max Life, -50 to 0% less Life Regen Rate; lose 1% Life per second while you have a Soul, 2-4% Life Regen Rate per Soul, grants Soul Eater
+- **Adonia's Ego**: Pinnacle of Power base duration now 12 seconds (was 5 seconds per Power Charge consumed)
+- **Ab Aeterno**: 30% Movement Speed (was 15-30%)
+- **Arakaali's Gift**: recovers Life equal to 40-60% of Mana Flask recovery amount (was 15-20%)
+- **Atziri's Acuity**: Chance to Bleed on Hit Mutated Modifier replaced by 30-50% increased Magnitude of Bleeding inflicted
+- **Shattering Spite**: Shattering Spite (Atziri's Contempt): 0.45 seconds Added Attack Time (was 0.35 seconds Total Attack Time)
+- **Atziri's Rule**: Mirror of Refraction no longer creates additional Projectiles from shattering Mirrors
+- **Blackflame**: Withered inflicted increases Fire Hit Damage taken only (was all Fire Damage taken)
+- **Bristleboar**: no longer grants 3-5 Life Regenerated per second; +15-20 Maximum Rage, and Rage grants 1 Life Regenerated per second; gain 30 Rage when Critically Hit by an enemy (was +10)
+- **Cadiro's Gambit**: Crescendo Arrows chain 6 additional times; no longer 60% increased Damage per chain; Diamond Arrows crits are Lucky with 60% increased Critical Damage Bonus (was all Hits are Critical Hits)
+- **Carnage Heart**: 25% of Physical Attack Damage Leeched as Life; no longer 100-200% increased Life Leeched; gain 50% damage while leeching (was 25-50%)
+- **Corona of the Red Sun**: no longer grants Accuracy Rating; 40-60% increased Armour; leech 5-15% of Physical Attack Damage vs Ignited enemies; Fire also feeds Life Leech
+- **Coward's Legacy**: 5% increased Movement Speed; always counts as on Low Life (was at 75% of Max Life or below); Cursed with Despair
+- **Decree of Loyalty**: 100-200% increased Armour and Energy Shield (was 200-300%)
+- **Doedre's Tenure**: Spells have +0.1 second Total Cast Time (was 15-25% reduced cast speed)
+- **Doryani's Prototype**: also provides -20 to -40% Lightning Resistance; can no longer gain the cultivated modifier that grants Lightning Resistance
+- **Edyrn's Tusks**: cannot be Heavy Stunned while Sprinting, and Possessed by Spirit of the Boar; no longer has 50% reduced Slowing Potency of Debuffs on You; no longer grants 50% chance to inflict Bleeding on Hit
+- **Empire's Grasp**: no longer grants 10-20% increased Global Physical Damage; grants Sundered Armour when knocking back enemies with Fully Broken Armour
+- **Enfolding Dawn**: +10-20% All Elemental Resistances (was +5-15%)
+- **Ezomyte Peak**: +100-160 Stun Threshold, 15-25% increased Area of Effect (was 10-20%)
+- **Foxshade**: 20% increased Movement Speed on Full Life (was 10%), +80-120 Evasion Rating (was +50-70)
+- **Fury of the King**: Molten Crash has 0.65 seconds Added Attack Time (was 0.55 seconds Total Attack Time)
+- **Glowswarm**: Mana Flasks gain 0.3-0.5 Charges per second (was 0.17-0.25)
+- **Guiding Palm of the Eye**: now has 50% reduced Spirit
+- **Guiding Palm of the Heart**: now has 50% reduced Spirit
+- **Guiding Palm of the Mind**: now has 50% reduced Spirit
+- **Headhunter**: +10-20 Strength (was +20-40), +10-20 Dexterity (was 20-40); corrupting a Headhunter Belt can grant an enchantment that replaces a stolen Modifier with a different one
+- **Irongrasp**: +100 Strength (was +20-30); now found on Knight Armour base, level requirement 45
+- **Icefang's Orbit**: no longer 10-20% chance to Poison on Hit; 25-35% increased Magnitude of Poison inflicted
+- **Immaculate Adherence**: Divinity Regeneration 8% of Base Divinity (was 25%); 50% reduced maximum Divinity per Corrupted Item (was 20%)
+- **Keeper of the Arc**: no longer alternates 40% less damage taken every 5 seconds; Runic Influx cycles 40% less Hit damage taken down to 10% over 10 seconds, and back up; Runic Influx also cycles 10% less Damage over Time taken up to 40% over 10 seconds, and back down
+- **Killjoy**: now on Buckled Wraps base, level requirement 45 (was 16), gains 25-35 Life per enemy killed; 70-100% increased Evasion and Energy Shield (was 30-60%), 60-90 Maximum Life (was 30-50)
+- **Legionstride**: 20% increased Movement Speed and 100% increased Block chance while Sprinting
+- **The Last Lament**: Requiem no longer has a mana cost
+- **Liminal Coil**: Coiling Bolts base Critical Hit Chance 9% (was 7%)
+- **Meginord's Girdle**: level requirement now 40; 30-45% Cold Resistance (was +10-15%); gain 10 Glory per second during Life Flasks, and 5-30 Rage when one ends with 200+ Strength
+- **Melting Maelstrom**: only one Flask Effect instance active at a time (was unlimited)
+- **Midnight Braid**: now on Linen Belt base; grants Arcane Surge when using a Mana Flask; +10-15% to all Elemental Resistances (was +5-10)
+- **Myris Uxor**: now grants Executioner buff with 100% increased Culling Strike Threshold and damage vs low-life enemies; no longer grants 100% increased Culling Strike Threshold directly
+- **Nightfall**: Soaring Midnight base cost now 0, so it can scale with base costs from other sources; Embrace the Fall has 1.5 seconds Base Attack Time (was 0.6 seconds Base and 0.6 seconds Total)
+- **Olroth's Resolve**: no longer regenerates 2.5-5% of maximum Runic Ward per second, or grants Guard equal to Runic Ward on end; on effect end, lose 50% of Runic Ward to gain 200% of that as Guard for 10 seconds
+- **Palm of the Dreamer**: now has 100% reduced Spirit
+- **Redemption**: gain 1 Explosive Rhythm every 1-2 Grenade Skill uses (was every 2-3)
+- **Redflare Conduit**: 80-100% increased Evasion and Energy Shield, +3 Maximum Power Charges; Vaal Cultivation Orb can no longer remove the modifier that loses all Power Charges at maximum
+- **Revered Resin**: Life Flasks gain 0.3-0.5 Charges per second (was 0.17-0.25)
+- **The Knight-errant**: no longer grants Iron Reflexes; grants 1 Valour per metre travelled; Valour replaces Rage; Valour gives 1% more Armour and Evasion up to 40%; alternates every 5s between 100% Armour, 100% Evasion Rating, +30-50 Stun and Ailment Threshold
+- **Rathpith Globe**: Non-Channelling Skills get 1% increased Spell Crit Chance per 100 Max Life (was 3%), 7% Spell Damage per 100 Max Life (was 6%)
+- **Vaal Cultivation Orb**: Vaal Cultivation Orb pool gains new modifiers, e.g. lose 4% Max Life per second and 7% increased Damage over Time per 100 Max Life; Vaal Cultivation Orb pool: removed Non-Channelling Spells' 3% Spell Crit Chance and 6% Damage per 100 maximum Mana modifiers; Vaal Cultivation Orb pool: these modifiers now count as one modifier (7% Life cost, plus per-100-Life crit and damage)
+- **Reverie**: 60-70% less Life Flask Recovery (was 40-60%)
+- **Runeseeker's Call**: 100% increased Effect of Socketed Runes (was 200%)
+- **The Stars Answer**: Small Stars base Critical Hit Chance 11% (was 8%), Large Stars 14% (was 12%); Small Stars deal 245 to 368 Physical and Cold Damage at gem level 20 (was 240 to 361), with less Skill growth per level; Large Stars deal 394 to 592 Physical and Cold Damage at gem level 20 (was 601 to 902), with less Skill growth per level; base Area of Effect Small Stars 1 metre (was 0.8), Large Stars 1.7 metres (was 1.4)
+- **Ryslatha's Coil**: 30% Less Minimum Physical Attack Damage (was 30-40%)
+- **Sacred Flame**: now has 50% reduced Spirit
+- **Seed of Cataclysm**: 25-40% increased Critical Hit Chance for Spells (was 30-50%)
+- **Tangletongue**: +4-6% Critical Hit Chance (was +5-8%)
+- **The Adorned**: 13-127% increased Effect of Jewel Socket Passives with Corrupted Magic Jewels (was 0-150%); 3-29% increased Effect of Jewel Socket Passives with Corrupted Rare Jewels (was 0-75%)
+- **The Auspex**: Mist Raven far more reliably targets cullable enemies over non-cullable ones
+- **The Belly of the Beast**: Life recovered from Flasks can Overflow
+- **The Brass Dome**: -10 to -5% to all Maximum Elemental Resistances (was -5 to -1%)
+- **The Ordained**: +3-7% base Critical Hit Chance (was +5-8%); 100-150% increased Physical Damage (was 150-250%)
+- **Righteous Descent**: now correctly uses Supports that benefit Skills that leap into the air; 2.5 seconds Added Attack Time (was 2 seconds Total Attack Time)
+- **The Sentry**: no longer grants Accuracy Rating; ignites deal Damage 10% faster per recently inflicted Ignite, up to 200%; +20-30% Fire Resistance (was 20%)
+- **The Taming**: Wind Skills boosted by Elemental Ground no longer count as boosted by Ignited, Shocked, or Chilled Ground; Wind Skills count as boosted by each Elemental Ground type with a 25-50% chance
+- **The Unborn Lich**: Desecrated prefix no longer grants 20-30% Bleeding on Hit chance; now 40-50% increased Pin Buildup
+- **His Foul Emergence**: Base Cast Time 2.4 seconds (was 1 second), no longer +1 second Total Cast Time
+- **His Grave Command**: bound Undead Minion gains more Damage per Undead Minion you control; Soul Crystal monsters count as Undead Minions
+- **Treefingers**: grants Ignore Strength requirements of main hand Weapon
+- **Starborn Onslaught**: 1.5 seconds Added Attack Time (was 1.2 seconds Total Attack Time)
+- **Venopuncture**: no longer has 10-20% chance to inflict Bleeding on Hit; Bleeding enemies you kill with Hits Shatter, replacing the Bleed chance
+- **Ab Aeterno, Solus Ipse, Sine Aequo**: Runemastered base types improved (no figures given)
+- **Splinter of Lorrata**: Poison inflicted becomes Necrotic, no longer stacking infinitely
+- **Strugglescream**: now has a chance to be Corrupted into a Rare

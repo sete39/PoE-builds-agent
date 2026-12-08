@@ -85,11 +85,11 @@ for f in cfg['files']:
             if h != last_heading:
                 md += ['', f'## {h}', '']
                 last_heading = h
-            md.append(f'- **{s}**: ' + '; '.join(dict.fromkeys(strip_subject(o) for o in os_)))
+            md.append(f'- **{s}**: ' + '; '.join(dict.fromkeys(strip_subject(o).rstrip('.') for o in os_)))
         elif f.get('group') == 'heading':
             md += [f'## {key}', ''] + [f'- {o["short"]}' for o in os_] + ['']
         else:
-            md.append(f'- **{key}**: ' + '; '.join(dict.fromkeys(strip_subject(o) for o in os_)))
+            md.append(f'- **{key}**: ' + '; '.join(dict.fromkeys(strip_subject(o).rstrip('.') for o in os_)))
     open(os.path.join(out, f['name']), 'w').write('\n'.join(md).rstrip() + '\n')
     print(f['name'], len(objs), 'changes', os.path.getsize(os.path.join(out, f['name'])), 'bytes', file=sys.stderr)
 
