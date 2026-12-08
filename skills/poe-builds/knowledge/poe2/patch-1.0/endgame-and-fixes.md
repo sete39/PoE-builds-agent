@@ -3,7 +3,7 @@ game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
 last_verified: 2026-12-08
 sources:
-  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Condensed by extraction; every line was checked to quote the notes exactly, and numbers in each line appear in the quoted text."
+  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Lines are paraphrases written by extraction agents. A script checked that each one comes with an exact quote from the notes and that its numbers appear in that quote; a sample was also read by hand. When wording matters, read the notes."
 note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
 topic: "PoE2 1.0.0: endgame, league, monster, UI changes and build-relevant bug fixes"
 ---

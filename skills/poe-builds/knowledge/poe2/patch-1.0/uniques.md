@@ -3,83 +3,17 @@ game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
 last_verified: 2026-12-08
 sources:
-  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Condensed by extraction; every line was checked to quote the notes exactly, and numbers in each line appear in the quoted text."
+  - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Lines are paraphrases written by extraction agents. A script checked that each one comes with an exact quote from the notes and that its numbers appear in that quote; a sample was also read by hand. When wording matters, read the notes."
 note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
 topic: "PoE2 1.0.0: unique item changes"
 ---
 
 # PoE2 1.0.0: unique item changes
 
-New, reworked, rebalanced and renamed uniques. Many changes do not affect existing copies of an item (the notes say so per item; some can be updated with a Divine Orb). Check the in-game item, not this list, for an item you own.
+New, reworked, rebalanced and renamed uniques. The notes give only the names of the 66 new uniques (listed first), not their mods. Many changes do not affect existing copies of an item (the notes say so per item; some can be updated with a Divine Orb). Check the in-game item, not this list, for an item you own.
 
 **New (66):** Abyssus, Aegis Aurora, Agnar, Ancestral Commander, Ashcaller, Belmund's Bandolier, Belmund's Bane, Benevolence, Blue Tongue, Bonemeld, Conqueror's Demand, Cradle of Blood, Daresso's Defiance, Death's Hand, Domhan's Despair, Dreadroar, Duskblight, Edge of Confluence, Elysium, Ervig's Ruin, Fellflight, Fidelio, Gatecrasher, Graveturn Bell, Greentusk, Hand of the Lords, Hand of Weeping Black, Hiltless, Hinekora's Will, Iter Exilium, Kaom's Roots, Makoto, Nighthowl, Nightwalker, Oro's Sacrifice, Penance, Reach of Night, Redbeak, Reins of the Lord, Requiem, Riptide, Sable Edge, Screamcatcher, Seven-League Step, Shattered Moon, Shiversting, Siegebreaker, Solerai's Radiance, Sorrowshroud, Spinehail, Stalwart Ode, The Celestial Brace, The Flame of Hope, The Hallowed Monarch, The Honoured Dead, The Leviathan, The River, The Sands of Time, The Thaumic Draw, The Wanderer, The Watcher in the Dark, Torchoak Step, Vile Communion, Windripper, Winter's Bite, Zalatl's Ire.
 
-- **Abyssus**: new unique item added.
-- **Aegis Aurora**: new unique item added.
-- **Agnar**: new unique item added.
-- **Ancestral Commander**: new unique item added.
-- **Ashcaller**: new unique item added.
-- **Belmund's Bandolier**: new unique item added.
-- **Belmund's Bane**: new unique item added.
-- **Benevolence**: new unique item added.
-- **Blue Tongue**: new unique item added.
-- **Bonemeld**: new unique item added.
-- **Conqueror's Demand**: new unique item added.
-- **Cradle of Blood**: new unique item added.
-- **Daresso's Defiance**: new unique item added.
-- **Death's Hand**: new unique item added.
-- **Domhan's Despair**: new unique item added.
-- **Dreadroar**: new unique item added.
-- **Duskblight**: new unique item added.
-- **Edge of Confluence**: new unique item added.
-- **Elysium**: new unique item added.
-- **Ervig's Ruin**: new unique item added.
-- **Fellflight**: new unique item added.
-- **Fidelio**: new unique item added.
-- **Gatecrasher**: new unique item added.
-- **Graveturn Bell**: new unique item added.
-- **Greentusk**: new unique item added.
-- **Hand of the Lords**: new unique item added.
-- **Hand of Weeping Black**: new unique item added.
-- **Hiltless**: new unique item added.
-- **Hinekora's Will**: new unique item added.
-- **Iter Exilium**: new unique item added.
-- **Kaom's Roots**: new unique item added.
-- **Makoto**: new unique item added.
-- **Nighthowl**: new unique item added.
-- **Nightwalker**: new unique item added.
-- **Oro's Sacrifice**: new unique item added.
-- **Penance**: new unique item added.
-- **Reach of Night**: new unique item added.
-- **Redbeak**: new unique item added.
-- **Reins of the Lord**: new unique item added.
-- **Requiem**: new unique item added.
-- **Riptide**: new unique item added.
-- **Sable Edge**: new unique item added.
-- **Screamcatcher**: new unique item added.
-- **Seven-League Step**: new unique item added.
-- **Shattered Moon**: new unique item added.
-- **Shiversting**: new unique item added.
-- **Siegebreaker**: new unique item added.
-- **Solerai's Radiance**: new unique item added.
-- **Sorrowshroud**: new unique item added.
-- **Spinehail**: new unique item added.
-- **Stalwart Ode**: new unique item added.
-- **The Celestial Brace**: new unique item added.
-- **The Flame of Hope**: new unique item added.
-- **The Hallowed Monarch**: new unique item added.
-- **The Honoured Dead**: new unique item added.
-- **The Leviathan**: new unique item added.
-- **The River**: new unique item added.
-- **The Sands of Time**: new unique item added.
-- **The Thaumic Draw**: new unique item added.
-- **The Wanderer**: new unique item added.
-- **The Watcher in the Dark**: new unique item added.
-- **Torchoak Step**: new unique item added.
-- **Vile Communion**: new unique item added.
-- **Windripper**: new unique item added.
-- **Winter's Bite**: new unique item added.
-- **Zalatl's Ire**: new unique item added.
 - **Aerisvane's Wings**: renamed to Pledge of Absolution.; removed Decimating Strike and +20-30 Intelligence.; Armour and Evasion now 80-120% increased (was 50-70%), Attack Speed 8-14% (was 5-10%).; Deflection Rating equal to 100% of Missing Armour; Armour Break Duration 80-100% increased; self-break 1% of Physical Hit damage.; Divine Strikes while Armour is Fully Broken; hits against you break Armour for 40-60% of Physical Damage.
 - **Alpha's Howl**: now grants Werewolf Pack skill summoning exploding Cold Damage Werewolf companions.; gains Packleader modifier; Spirit now +60 (was +100).
 - **Apron of Emiran**: Evasion and Energy Shield now 100-150% increased (was 30-50%).; adds +50-60 Life and the Guillotine skill for bleeding and culling.

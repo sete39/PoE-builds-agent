@@ -21,7 +21,8 @@ sources:
 > updates (`workflows/patch-sync.md`). The new tree's data was not in the notes ("available
 > shortly before release").
 
-Detail per topic, condensed from the notes (each line was checked against the notes' text):
+Detail per topic, paraphrased from the notes (a script checked each line's quote and numbers
+against the notes; a sample was read by hand):
 `patch-1.0/mechanics-and-tree.md`, `ascendancies.md`, `new-ascendancies.md`, `skills.md`,
 `supports.md`, `uniques.md`, `items.md`, `endgame-and-fixes.md`. Read the file for the build's
 skills and items before giving 1.0 advice.
@@ -41,7 +42,18 @@ skills and items before giving 1.0 advice.
 show no tree, and the November press release said it would come later, so check in game) and
 Shadow (Assassin, Infiltrator), each with 20+ new skills and new bases (swords, daggers,
 traps). Knight, Assassin and Infiltrator nodes: `patch-1.0/new-ascendancies.md` (transcribed
-from the notes' images).
+from the notes' images). The notes only name the new skills:
+- Duelist: Arcane Parry, Blade Conduit, Blade Plunge, Bloodied Blade, Charged Slash, Cyclone,
+  Earthrend, Echoing Strikes, Engage, Eviscerate, Gladiator's Prowess, Haemorrhage, Intimidate,
+  Perforate, Rain of Steel, Rending Dash, Sand Scour, Sandblast, Seething Metal, Slicing Winds,
+  Shock and Awe, Skewer, Worldcutter.
+- Shadow: Blade of Night, Blade Vortex, Cloak of Darkness, Cluster Trap, Cobra Lash, Concussive
+  Trap, Contingency Plan, Detonate, Duplicity, Eclipse, Electrocution Trap, Ethereal Knives, Fire
+  Trap, Freezing Trap, Grim Bargain, Jagged Edge, Nightmare, Null Trap, Pestilent Volley, Poison
+  Trap, Scrap Collector, Shadow Assault, Shadow Extraction, Shroud, Viper's Bite, Viper Strike,
+  Weaver's Trap, Whirling Blades, Whispers of the Damned.
+- Others: Molten Forge (mace), Blood Rage (spear), Spirits of Solerai (Sorceress persistent),
+  Soul Extraction (occult).
 
 **Passive tree**
 - 63 jewel sockets, now behind notables, off the attribute highways; passive-radius jewels
@@ -70,7 +82,7 @@ from the notes' images).
 - Freeze and Pin can be consumed several times (rares twice, uniques three times).
 - Impale: limit 20 stacks (was 60), easier to apply. Withered: 5% increased damage over time
   taken, up to 10 stacks. Corrupted Blood reworked. New **Decay** debuff for chaos skills.
-- **Volatility removed** entirely; its supports are deleted on login.
+- **Volatility removed** entirely; the Volatility and Catharsis supports are deleted on login.
 
 **Supports**: 82 new support entries (including Elemental Penetration, which replaces the removed Fire, Cold
 and Lightning Penetration supports: existing gems are converted) and 38 removed entries (among them
@@ -91,8 +103,10 @@ elemental damage and amulet spell damage mods higher; runes in wands and staves 
 
 **Attacks**: Total Attack Time replaced by Added Attack Time (global attack speed now fully
 applies to slams and similar skills); two-handed weapons about 1.3× one-handed (was 1.4×) and
-two-hand added damage mods −9%; many base attack speeds changed; quivers lost flat elemental
-attack mods and some bow damage (41-45%, was 51-58%); crossbow skills reworked. Item quality
+two-hand added damage mods −9%; many base attack speeds changed; quivers can no longer roll the
+Cremating, Entombing and Electrocuting added-elemental attack mods, and bow damage on quivers
+tops at 41-45% (was 51-58%); crossbow skills reworked. Spark and Twister can re-hit the same
+target once per 1 s (was 0.66 s), and Twister's damage fell (65-171%, was 80-232%). Item quality
 cap 50% (was 40%).
 
 **Minions**: a bug fix cuts Spectre and Tamed Beast spell and flat-attack damage by about 25% /
@@ -109,7 +123,8 @@ Sorcery Ward capped at 5,000 (was 32,000).
 **Ascendancies**: reworks or large changes for Infernalist (Covenants, Demon Magus, hound
 command), Blood Mage (Dominate, Exsanguinate, Blood Reservoir), Acolyte of Chayula (Keeper of
 the Flame companion, Herald of the Dreamer, Unravelling choices) and Invoker (Elemental
-Expression is an attack); Gemling Legionnaire's quality effects re-tuned skill by skill;
+Expression is an attack); Gemling Legionnaire's extra quality effects mostly cut (many halved,
+charge-saving and attack-speed effects swapped for damage or area; a few raised);
 Pathfinder concoctions buffed; Martial Artist and Witchhunter nerfed. `patch-1.0/ascendancies.md`.
 
 **Endgame**: the Core Atlas tree is rebuilt (75 points to fill), points only from fortress or
@@ -125,7 +140,7 @@ quest maps; league pinnacle bosses give 3 atlas points (was 6); some maps can no
 | No masteries, no life nodes on the tree | Not in the notes (tree data pending): still tier 3 |
 | Bleed support removed; bleed 8 s | Confirmed (8 s on monsters only; magnitude doubled to 30%) |
 | Poison duration "probably 6 s" | **Wrong: 4 s**. One gas-cloud poison per target and Necrotic Poison stacking freely: confirmed |
-| Gemling nerf | Quality effects changed per skill (mixed); not a blanket nerf |
+| Gemling nerf | Confirmed in effect: most of the 78 Advanced Thaumaturgy quality effects listed were reduced or replaced with different effects; a few rose (Frostflame Nova, Skyfall, Herald of Blood) |
 | Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree: unresolved |
 | Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: smaller changes |
 | Up to 6 charm slots | Confirmed |
@@ -133,7 +148,7 @@ quest maps; league pinnacle bosses give 3 atlas points (was 6); some maps can no
 | Atlas tree about 70 nodes | 75 points to fully allocate |
 | Death Recap | Confirmed ("Added the new Death Recap UI") |
 | No free respec | Existing characters got a free tree refund at launch; later respec rules not stated |
-| Traps count as attacks and leech; Aftershocks per damage type | Not checked in the notes: tier 3 |
+| Traps count as attacks and leech; Aftershocks per damage type | Throwing a trap is named as an attack that doesn't hit (many supports stop applying); trap leech and per-type aftershocks are not in the notes. All slam aftershock chance is now Surpassing |
 
 ## Meta and prices
 

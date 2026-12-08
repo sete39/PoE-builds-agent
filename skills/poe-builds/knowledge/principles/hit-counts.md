@@ -7,6 +7,7 @@ sources:
   - https://poedb.tw/us/Spectral_Throw (tier 2; 3.21.0 note "reduced from 300ms to 225ms"), fetched 2026-12-06
   - https://poe2db.tw/us/Projectile and https://poe2db.tw/us/Chain (tier 2), fetched 2026-12-06
   - https://www.pathofexile.com/forum/view-thread/4013318 (PoE2 0.5 forum guide, tier 3), fetched 2026-12-06
+  - https://pathofexile2.com/news/683 (official PoE2 1.0.0 notes, 2026-12-08; tier 1), for the 1.0.0 paragraph and the Spark/Twister row only
 ---
 
 # Hit counts: what a PoB DPS number counts
@@ -83,7 +84,7 @@ calculated". Re-run the check on the current version, the list changes):
 
 | Skill | Line or stat PoB ignores |
 |---|---|
-| Spark, Twister | Projectiles (Twisters) fired at the same time can Hit the same target no more than once every 0.66 seconds |
+| Spark, Twister | Projectiles (Twisters) fired at the same time can Hit the same target no more than once every 0.66 seconds (0.5; **1 second in 1.0.0**) |
 | Hailstorm Rounds | Impact: Can Hit each enemy only once every 0.2 seconds |
 | Tornado Shot | `tornado_shot_number_of_hits_allowed=8` (hidden) |
 | Herald of Thunder | `herald_of_thunder_storm_max_hits=3` (hidden) |
@@ -98,3 +99,11 @@ calculated". Re-run the check on the current version, the list changes):
 
 For each, decide whether PoB's number is too high or too low for the content, from the
 line's meaning, and say so.
+
+**PoE2 1.0.0 hit-rule changes (official notes, 2026-12-08; PoB-PoE2 0.23.1 has none of them).**
+Spark and Twister re-hit timer 1 s (was 0.66 s). Molten Fissure aftershocks (Volcanic Fissure,
+Forge Hammer and others) can hit the same target several times when fissures overlap, at most
+every 0.5 s (was 0.2 s), and deal 70% less damage. Ice Tipped Arrows' Ice Fragments trigger once
+per enemy per skill use. Ice Shot's shards are a fixed 7 projectiles. Ancestral Boost creates 2
+Ancestors that often hit the same target, each dealing 50% less damage. Gas clouds apply one
+Necrotic Poison per target while it stays inside. Details: `knowledge/poe2/patch-1.0/skills.md`.

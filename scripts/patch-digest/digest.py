@@ -55,6 +55,8 @@ for f in cfg['files']:
     if f.get('only_kinds'):
         objs = [o for o in objs if o['kind'] in f['only_kinds']]
     objs = [o for o in objs if o['kind'] not in f.get('exclude_kinds', [])]
+    seen = set()  # the notes sometimes repeat a sentence: keep the first
+    objs = [o for o in objs if not ((o['subject'], o['quote']) in seen or seen.add((o['subject'], o['quote'])))]
     for o in objs:
         if swapped(o):
             flagged.append((f['name'], o['short'], o['quote']))

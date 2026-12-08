@@ -21,8 +21,8 @@ Lower confidence than PoE1: PoE2 changes every patch, and PoB-PoE2 lags (`pob-pi
 > +4 all spells / +5 element, wand +3 / +4, focus +1); cast speed mods lower; ring elemental and
 > amulet spell damage mods higher; martial-weapon crit is a **local increase** (57-66% at tier
 > 1, not +5% flat); gloves roll crit chance, not crit damage; two-handers ≈1.3× one-handers (was
-> 1.4×) and two-hand added damage −9%; quivers lose flat elemental attack mods and bow damage
-> tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon-specific crit
+> 1.4×) and two-hand added damage −9%; quivers lose the Cremating, Entombing and Electrocuting
+> added-elemental attack mods and bow damage tops at 41-45%; body armour life tier 1 +225-250; jewels lose crit chance, weapon-specific crit
 > damage and bleed/poison/blind/daze chance, radius jewels 30% smaller; belts give +1-2 charm
 > slots (up to 6) and new flask-charge prefixes; runes in wands and staves much stronger; item
 > quality cap 50%. Re-read the pools with `pob mods` once PoB-PoE2 supports 1.0.
