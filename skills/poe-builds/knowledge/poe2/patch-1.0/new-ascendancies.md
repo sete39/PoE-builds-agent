@@ -4,7 +4,7 @@ game_version: "1.0.0 (Full Release, live 2026-12-11)"
 last_verified: 2026-12-08
 sources:
   - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, 2026-12-08; tier 1): six screenshots of the Knight, Assassin and Infiltrator ascendancy trees. Transcribed by an agent; Knight1, Knight2 and Assassin part 1 checked by eye, and Assassin part 2 plus both Infiltrator images re-transcribed blind by a second agent with no differences in any text or number."
-note: "Only the highlighted notables have text in the images; small nodes, exact connections and some granted skills (Cadigan's Forge choices) are not shown. Master at Arms has no image. Values are the images' (gem level 15/18 tooltips), not PoB numbers."
+note: "Only the highlighted notables have text in the images; small nodes, exact connections and some granted skills (Cadigan's Forge choices) are not shown. Master at Arms has no image, and the official full-release page (pathofexile2.com/fullrelease, checked 2026-12-08) gives it only a one-line description. Values are the images' (gem level 15/18 tooltips), not PoB numbers."
 topic: "PoE2 1.0.0: new ascendancies (Knight, Assassin, Infiltrator)"
 ---
 
