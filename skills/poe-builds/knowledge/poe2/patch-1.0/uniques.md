@@ -95,7 +95,7 @@ New, reworked, rebalanced and renamed uniques. The notes give only the names of 
 - **Irongrasp**: +100 Strength (was +20-30).; now found on Knight Armour base, level requirement 45.
 - **Icefang's Orbit**: no longer 10-20% chance to Poison on Hit; 25-35% increased Magnitude of Poison inflicted.
 - **Immaculate Adherence**: Divinity Regeneration 8% of Base Divinity (was 25%); 50% reduced maximum Divinity per Corrupted Item (was 20%).
-- **Keeper of the Arc**: no longer alternates 40% less damage taken every 5 seconds.; Runic Influx cycles 40% less Hit damage taken down to 10% over 10 seconds, and back up.
+- **Keeper of the Arc**: no longer alternates 40% less damage taken every 5 seconds.; Runic Influx cycles 40% less Hit damage taken down to 10% over 10 seconds, and back up.; Runic Influx also cycles 10% less Damage over Time taken up to 40% over 10 seconds, and back down
 - **Killjoy**: now on Buckled Wraps base, level requirement 45 (was 16), gains 25-35 Life per enemy killed.; 70-100% increased Evasion and Energy Shield (was 30-60%), 60-90 Maximum Life (was 30-50).
 - **Legionstride**: 20% increased Movement Speed and 100% increased Block chance while Sprinting.
 - **The Last Lament**: Requiem no longer has a mana cost.

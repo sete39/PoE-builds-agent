@@ -46,8 +46,9 @@ Known differences (details in `patch-1.0/`):
 - **Minions**: Spectres and Tamed Beasts lost about 25% / 55% / 70% spell damage and benefit from flat
   added attack damage at gem level 10 / 20 / 30 (a bug fix; a second fix largely offsets it for
   high-power attackers, e.g. Quadrilla +100%, Mighty Silverfist +363% added damage); PoB 0.23.1 may carry the old calculation.
-- **Totems** now use your skill's cooldown and you pay their costs; **Cast on Critical** energy
-  is capped: base Energy per instance at most the target's Power.
+- **Totems** now use your skill's cooldown and you pay their costs; Energy from
+  skills scaled by the enemy's Ailment Threshold is capped (base Energy per instance at most the
+  target's Monster Power), and **Cast on Critical** lost a hidden energy multiplier.
 - **Uniques**: 66 new, many reworked (`patch-1.0/uniques.md`); PoB has the 0.5 versions.
 
 So for 1.0 builds: compare builds with each other only loosely, never quote PoB DPS as a 1.0

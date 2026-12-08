@@ -17,7 +17,7 @@ PoE2 archetypes are built around **setup → payoff** loops and a **Spirit budge
 After 1.0, re-derive specifics from patch notes, PoB and the poe.ninja PoE2 builds page.
 
 > **1.0.0 (official notes, 2026-12-08) changes the scaling routes below.** Almost all increased crit
-> chance left the tree, Energy per instance is capped at the target's Power and Cast on Critical
+> chance left the tree, base Energy per instance is capped at the target's Power and Cast on Critical
 > lost a hidden energy multiplier (crit and CoC loops weaker); the tree no longer inflicts bleed,
 > poison, impale or armour break, and the Bleed, Poison and Armour Break supports were removed
 > (impale got new tree options instead), while bleed
