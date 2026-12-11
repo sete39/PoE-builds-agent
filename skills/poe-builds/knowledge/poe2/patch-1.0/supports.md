@@ -128,8 +128,8 @@ Support gems added, removed and changed. "Removed" means the notes say the gem c
 - **Break Endurance**: re-enabled; 10% Surpassing Chance for an Endurance Charge per Power of Fully Armour Broken enemies
 - **Break Posture**: can be obtained again
 - **Brittle Armour**: Fully Broken Armour from supported skills also increases Cold Damage taken from Hits
-- **Brutality I**: 25% of Damage as Extra Physical and 50% less Elemental Damage (was 25% more Physical, no Elemental)
-- **Brutality II**: 30% of Damage as Extra Physical and 50% less Elemental Damage (was 30% more Physical, no Elemental)
+- **Brutality I**: 25% of Damage as Extra Physical and 50% less Elemental Damage (was 25% more Physical, no Elemental, **no Chaos**; the no-chaos line is gone in 1.0 per poe2db's version history)
+- **Brutality II**: 30% of Damage as Extra Physical and 50% less Elemental Damage (was 30% more Physical, no Elemental, **no Chaos**; no longer blocks chaos in 1.0)
 - **Brutality III**: renamed to Pure Brutality; Pure Brutality: no longer 20% chance to ignore Enemy Physical Damage reduction (was 20%)
 - **Caltrops**: triggered skill scales with supported skill level, 75-234% Weapon Damage at level 20 (was 75% of default)
 - **Catalysing Elements**: triggered skill cooldown now 0.5 seconds (was 1 second); triggered skill deals 25% more damage at level 1 and grows faster per level

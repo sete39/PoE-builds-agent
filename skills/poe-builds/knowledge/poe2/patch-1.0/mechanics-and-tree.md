@@ -179,7 +179,7 @@ Any class can use these; they are not Shadow-only.
   Shadows (30% Ambush damage), Assassinate, Careful Planning, Weak Points, Shadewalk and Nimble Hands;
   a Monk sees Mystic Stance, Crashing Wave, Flow State, Essence of the Storm, Step Like Mist and
   Flow Like Water there instead. Nodes further out are the same for both.
-- **Unresolved**: poe2db's Shroud page shows a 25 Spirit persistent buff ("Gain Stealth after not
-  using Skills or being Hit for a short time"), while its gem list tags Shroud Attack/Melee/Travel and
-  previews showed a dagger dash with a cooldown. Check in game before relying on either.
-
+- **Shroud** (poe2db, re-read 2026-12-11; an earlier render showed a 25 Spirit buff instead): tier 1
+  dagger Attack, 9 s cooldown; dash in a direction, enter Stealth, leave a Shade that hits and Blinds
+  within 2.5 m (Uniques within 8 m). A kill resets the cooldown if it has no uses left and you are
+  not in Stealth. Usable while using other skills.
