@@ -275,14 +275,19 @@ cannot show which seed gives Fast Rot on which notable.
   when Ambushing; cannot otherwise poison. Quality: up to 20% increased poison duration and extra
   chains after hitting a poisoned target.
 - Base poison limit is 1 (PoB CalcSetup); Rage max 30 (keyword text).
-- **These want the opposite of the Lethal Venom plan.** The Necrotic made by conversion keeps a
-  scalable, refreshed duration, so total damage per converted poison grows with poison duration, and
-  the number converted grows with the poison limit. Lethal Venom allows one regular poison on a
-  target, so it caps each conversion at one. Our reading: a conversion build skips Lethal Venom,
-  stacks poison limit (Building Toxins, Escalating Poison, Viper Strike's dual-wield +1, Stacking
-  Toxins) and poison duration (Lasting Toxins, Escalating Toxins, duration small nodes).
-- Estimate (our arithmetic; assumes 1.5 attacks/s daggers with 50% increased attack speed): with a
-  limit of 3–4, 80% increased duration and a rotation of two Viper Strikes then one Viper's Bite,
-  about 13 Necrotic stacks; one Viper Strike per Bite about 19; 180% increased duration about 21.
-  The Lethal Venom fast plan reaches about 6–10. Untested: whether Viper's Bite's own hit poisons
-  before or after converting, and how often the serpent triggers on bosses.
+- **They do not help the Lethal Venom fast-poison plan.** Converting the single regular poison
+  before it expires gives up Lethal Venom's 50% roll at a 16 s copy, and the converted Necrotic keeps
+  the shortened duration (our reading of "duration is refreshed": the poison's own scalable duration).
+  Cobra Lash's Necrotic uses Cobra Lash's own hit, so it loses Viper Strike's 120% more magnitude:
+  a clear tool, not a boss upgrade.
+- **A separate conversion plan** would skip Lethal Venom, which caps each conversion at one regular
+  poison. It would instead stack poison limit (Viper Strike's dual-wield +1, Building Toxins, Escalating
+  Poison) and duration (Lasting Toxins 40%, Escalating Toxins up to 100%).
+- Estimate (our arithmetic; assumes 1.5 attacks/s daggers with 50% increased attack speed, 2 poisons
+  per dual-wield Viper Strike; serpent left out): with both Lasting Toxins and Escalating Toxins, about
+  16–17 Necrotic stacks; with Lasting Toxins only, about 9–10. The Lethal Venom fast plan is about
+  6–8 stacks at 30% more magnitude (Swift Affliction I), so about 8–10 in comparable terms.
+  Comparable on paper; test before choosing.
+- Test in game first: how often the serpent (Necrotic, 50% more magnitude, not limited by the poison
+  cap) triggers on bosses; whether Viper's Bite's own hit poisons before or after converting; and what
+  duration the converted poison gets.
