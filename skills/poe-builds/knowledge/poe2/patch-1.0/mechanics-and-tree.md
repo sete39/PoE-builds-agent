@@ -4,6 +4,8 @@ game_version: "1.0.0 (Full Release, live 2026-12-11)"
 last_verified: 2026-12-11
 sources:
   - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Lines are paraphrases written by extraction agents. A script checked that each one comes with an exact quote from the notes and that its numbers appear in that quote; a sample was also read by hand. When wording matters, read the notes."
+  - "https://poe2db.tw/us/Keywords (in-game keyword text, 1.0 data, read 2026-12-11; tier 2): the Shadow mechanics section only"
+  - "https://pathofexile2.com/internal-api/content/game-passive-skill-tree (official 1.0 tree data, read 2026-12-11; tier 1): class start overrides and Shade notables"
 note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
 topic: "PoE2 1.0.0: core mechanics and passive tree changes"
 ---
@@ -150,3 +152,34 @@ Systemic changes (ailments, debuffs, flasks, charms, Spirit buffs, hazards) and 
 - Notables granting Maximum Charges: now +1 Maximum of a Charge (was +2)
 - Growing Peril: now 1% increased Chaos Damage over Time per Capped Chaos Resistance (was per Volatility)
 - Crystal Immunities: requires more support gems of one colour than any other, not over half (clarified)
+
+## Shadow mechanics, from the in-game keyword text (poe2db Keywords, 1.0, read 2026-12-11)
+
+Any class can use these; they are not Shadow-only.
+- **Shade**: a spectral clone of you; enemies target it as if it were you. Shades don't move or act on
+  their own, but **Ambushing with a Melee Attack makes each Shade in range Echo that attack**. Default
+  duration 6 s (affected by Skill Effect Duration), default **Shade Limit 3**. Shades follow your
+  current weapon set.
+- **Echo** (clones such as Shades): 50% less damage, otherwise identical, part of the same skill use;
+  the damage is dealt by you.
+- **Spectral Shade**: 100% of physical damage converted to chaos. The tree notable **Veil Beyond Death**
+  ("Your Shades are Spectral") grants it.
+- **Ambushing**: an attack used from Stealth that breaks Stealth. It expends all your Darkness for 2%
+  more damage per Darkness. **Default maximum Darkness is 30 for every character**; it decays only
+  after 30 s without gaining any. Darkness and Rage push each other out; Valour blocks both.
+- **Engulfed in Darkness**: Blinds; impaling an Engulfed target grants 1 Darkness (up to 50/s).
+- **Glory**: each skill gains and loses its own Glory separately (Eclipse, Archon of Chayula and
+  Nightmare don't share a pool).
+- Shade notables on the tree that a Monk can reach (official tree, distance from the Shadow/Monk
+  start): Veil Beyond Death (19 nodes), Deceptive Coin and Dissimulation (+1 Shade Limit each, 17),
+  A Debt to Darkness (+5 max Darkness, 16), Substitution (Shade life, recoup, 15), Whispers from the
+  Dark (enemies near Shades are Haunted, 15), Prospero's Due (Power Charges into extra Shades).
+- **Shared start, different nodes**: Shadow and Monk share a start, and 35 nodes around it change by
+  class (`overridePairs` in the tree data). Shadow-only versions near the start include From the
+  Shadows (30% Ambush damage), Assassinate, Careful Planning, Weak Points, Shadewalk and Nimble Hands;
+  a Monk sees Mystic Stance, Crashing Wave, Flow State, Essence of the Storm, Step Like Mist and
+  Flow Like Water there instead. Nodes further out are the same for both.
+- **Unresolved**: poe2db's Shroud page shows a 25 Spirit persistent buff ("Gain Stealth after not
+  using Skills or being Hit for a short time"), while its gem list tags Shroud Attack/Melee/Travel and
+  previews showed a dagger dash with a cooldown. Check in game before relying on either.
+

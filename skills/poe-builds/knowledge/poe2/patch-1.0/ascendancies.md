@@ -225,7 +225,10 @@ branch commit be5bcfb, both read 2026-12-11; they match node for node):
 - Option text from the official tree (pathofexile2.com/game/passive-skill-tree, read 2026-12-11):
   Threads of Chaos is one of: Unravelling (the old effect); Chaos Damage from Hits also contributes
   to Flammability and Ignite Magnitudes; ... to Freeze Buildup; ... to Shock Chance.
-- Start > Damage as Chaos (4% extra) > **Grasp of the Void** (Void Illusion).
+- Start > Damage as Chaos (4% extra) > **Grasp of the Void** (Void Illusion: a Shade on each dodge
+  roll, 1 Life, 2 s, 3 charges, 4 s cooldown; explodes when an enemy breaks it).
+- The Chaos Damage node before Archon touches both Herald of the Dreamer and Chayula's Gift, so
+  Grasp + Herald + Gift + Archon costs exactly 8 points.
 - Start > Leech > **Sap of Nightmares** (leech also from chaos damage).
 - **Gone from the ascendancy**: Embrace the Darkness (Darkness as a damage buffer; the tree keystone
   Embrace the Night now gives a similar Nightguard buffer), Deepening Shadows and Inner Turmoil.
