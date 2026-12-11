@@ -3,7 +3,7 @@ game: poe2
 game_version: "0.5.5h live until 1.0.0 launches 2026-12-11; this file describes 1.0.0 from the official notes"
 leagues: "Conquerors of Wraeclast (1.0, from 2026-12-11; SC, HC and SSF); Standard and Hardcore. Early Access league character creation closed with 1.0"
 pob_support: "PoB-PoE2 0.24.0 (2026-12-08), the latest release on 2026-12-11: still models 0.5 (0_5 tree, no 1.0 gems). The dev branch has the 1.0 tree (2026-12-11) but no 1.0 gems yet"
-last_verified: 2026-12-08
+last_verified: 2026-12-11
 notes_checked: "1.0.0 notes read in full on 2026-12-08, including the 'Updates for 8th December' log"
 expires: "When GGG amends the 1.0.0 notes or posts 1.0 hotfixes; when PoB-PoE2 ships a 1.0 release"
 sources:
@@ -12,6 +12,8 @@ sources:
   - https://poe2db.tw/us/Version_1.0.0 (2026-12-03 compilation of GGG interviews; tier 3; only for claims the notes don't cover)
   - poe-agent version-check 2026-12-08 (PoB-PoE2 latest tag v0.23.1; poe.ninja lists only Standard and Hardcore for PoE2)
   - poe-agent version-check 2026-12-11 (PoB-PoE2 v0.24.0, still 0.5 data; dev branch commit be5bcfb adds the 1.0 tree)
+  - "Official passive tree, pathofexile2.com/game/passive-skill-tree (data: /internal-api/content/game-passive-skill-tree), read 2026-12-11; tier 1"
+  - "1.0.0 notes update logs for 10/12/26 and 11/12/26 (NZT), read 2026-12-11; tier 1"
 ---
 
 # PoE2: current state (1.0.0 "Full Release", launching 2026-12-11)
@@ -68,7 +70,7 @@ from the notes' images). The notes only name the new skills:
 - New keystones: Emergency Aid, Trarthan Ingenuity (grenades with any main-hand martial weapon, cost 10
   mana flask charges), Arcane Archery (wand with a bow), Withering Disintegration, Indomitable
   Will (mana instead of ES for stun/ailment threshold), Embrace the Night (no Spirit;
-  Nightguard). Pain Attunement, Unwavering Stance and Dance with Death reworked.
+  Nightguard). Pain Attunement and Unwavering Stance reworked; Dance with Death removed (11/12/26 update).
 
 **Ailments and debuffs**
 - Poison: base duration 4 s (was 2); new **Necrotic Poison** doesn't count towards the poison
@@ -153,7 +155,7 @@ the fortress or quest objectives; league pinnacle bosses give 3 points in their 
 | Bleed support removed; bleed 8 s | Confirmed (8 s on monsters only; magnitude doubled to 30%) |
 | Poison duration "probably 6 s" | **Wrong: 4 s**. One gas-cloud poison per target and Necrotic Poison stacking freely: confirmed |
 | Gemling nerf | Confirmed in effect: most of the 78 Advanced Thaumaturgy quality effects listed were reduced or replaced with different effects; a few rose (Frostflame Nova, Skyfall, Herald of Blood) |
-| Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree; the 1.0 tree data (PoB dev, 2026-12-11) has its nodes. Check in game whether it can be chosen |
+| Master of Arms after launch (press release) | Wrong: the notes' 2026-12-10 update added its tree images, and the official 1.0 tree has its nodes |
 | Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: Gemling's 78 quality effects changed, Witchhunter's Sorcery Ward cap 32,000 → 5,000, smaller Tactician changes |
 | Up to 6 charm slots | Confirmed |
 | Maces lose fixed attack times | Confirmed in general: Total Attack Time removed from all skills |
@@ -176,3 +178,18 @@ the fortress or quest objectives; league pinnacle bosses give 3 points in their 
   change, ES recharge nerf, leech capped at one instance per resource and 40,000 damage, weapon
   +skill-level mods reduced, Martial Artist and Spirit Walker, Mageblood.
 - 0.5.5 Forbidden Rites event (2026-09-04), last patch 0.5.5h (2026-11-17).
+
+## Notes updates after 8 December (read 2026-12-11)
+
+The notes gained "Updates for 10/12/26" and "Updates for 11/12/26" (NZT) logs. Build-relevant:
+- Extracting Impale from a Poisoned target: the explosion now deals 20% of the Impale's stored
+  damage (was 100% in the 8 December text) and inflicts Festering Wounds (+2% effect of Poison per
+  stack, 4 s, up to 20 stacks).
+- The Dance with Death keystone was removed (not moved to the Duelist area as first written).
+- Master at Arms tree images added; new uniques Ako's Answer, Echo of Kalandra (was Iter Exilium),
+  Silver Wolves Heirloom (was Domhan's Despair); Redblade Banner and The Fallen Formation reworked;
+  Fairgraves' Curse, Original Sin and Sunsplinter rebalanced.
+- New supports Sand and Death and Sin's Lament (lineage); Acidic Concoction (Pathfinder) now turns
+  poison Necrotic; Elemental Storm (Stormweaver) 20% more damage; crossbow mana costs listed;
+  caster weapon "more Spell Damage" prefix values and new caster suffixes are now final in the notes.
+- Several bow, crossbow, spear and quarterstaff implicits replaced (new items only).

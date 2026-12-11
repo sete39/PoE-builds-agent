@@ -342,18 +342,20 @@ Flavour: The King of Kalguur's personal forge is tended by untold hammers. Legen
 ---
 ## Checked against the 1.0 tree data (PoB dev, 2026-12-11)
 
-PoB's dev branch added the 1.0 passive tree on 2026-12-11. Its node text and connections match the
-images for Knight and Infiltrator. Multi-choice nodes (Bannerlord, The Grand Heist, Into the
-Shadows, Threads of Chaos) have no options in that file, so their options still come from the images.
+PoB's dev branch added the 1.0 passive tree on 2026-12-11, and the official tree
+(pathofexile2.com/game/passive-skill-tree, data at /internal-api/content/game-passive-skill-tree)
+matches it node for node; the official data also carries the multi-choice options. Node text and
+connections match the images for Knight and Infiltrator. The patch notes still show the
+2026-12-08 Assassin images (20%, 20 s); the live official tree has the values below.
 
 **Assassin: launch values differ from the images**
 - Lethal Venom: Non-Necrotic Poison you inflict has **50%** chance to be re-inflicted as Necrotic
   Poison after expiring, unscalable duration **16 seconds** (images: 20%, 20 seconds). The other two
   lines are unchanged (30% faster; one non-Necrotic Poison per target).
 - Reaper's Touch: 15% more Damage against **Rare and Unique** enemies (images: Unique only).
-- The node shown as Veil of Night / Elusive Shade is called **Into the Shadows** in the data
-  ("Grants Skill: Into The Shadows", no option text). This fits the reading that Veil of Night and
-  Elusive Shade are its two options.
+- The node shown as Veil of Night / Elusive Shade is **Into the Shadows** in the data. The official
+  tree confirms it is one node with two options: "Deflected Hits do not break Stealth" or
+  "Deflect all Hits while in Stealth", each also granting Into The Shadows.
 - Paths (2 points each, from the start): Poison Damage (12% poison magnitude) > Lethal Venom;
   Reduced Enemy Detection Range > Into the Shadows; Movement Speed while Stealthed > Dark Fortune
   (also reachable through Darkness Effect > Ambush Damage); Critical Damage vs Uniques > Reaper's
@@ -361,8 +363,9 @@ Shadows, Threads of Chaos) have no options in that file, so their options still 
   Mark Effect > Marked for Death (Assassin's Mark); Ambush Damage > First Blood (Bloodstalker);
   Reaper's Touch > Life and Mana on Kill > Soul Collector.
 
-**Master at Arms (Duelist) is in the 1.0 tree data**, though GGG's November press release said it
-would come later; check in game whether it can be chosen. Main nodes:
+**Master at Arms (Duelist) is in the 1.0 tree data and the patch notes** ("New Ascendancy: The
+Master at Arms", with five tree images added in the 2026-12-10 update; not transcribed here).
+Main nodes:
 - Manifold Master: an additional Weapon Set, 1 free Weapon Mastery per Weapon Set, martial weapons
   20% reduced attribute requirements, 6 passive points become Weapon Set points. Behind it,
   Weapon Masteries: Bombardment, Consideration, Conviction, Determination, Malice, Pinpoint, Ruin.

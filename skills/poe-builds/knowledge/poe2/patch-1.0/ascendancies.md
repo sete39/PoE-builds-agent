@@ -211,8 +211,8 @@ From the notes:
 - **Void Illusion**: the illusion is now a Shade; otherwise unchanged
 - **Archon of Chayula**: now has the Sustained tag
 
-From the 1.0 tree data (PoB dev branch, commit be5bcfb, read 2026-12-11; option text for
-multi-choice nodes is not in the file):
+From the 1.0 tree data (official tree at pathofexile2.com/game/passive-skill-tree and PoB dev
+branch commit be5bcfb, both read 2026-12-11; they match node for node):
 - Start > Chaos Resistance (+7%) > **Chayula's Gift** (+10% max chaos res, chaos res doubled, 20% of
   physical damage taken as chaos) > Chaos Damage > **Archon of Chayula**.
 - Start > Chaos Damage > **Herald of the Dreamer** (Herald of Chayula) > Chaos Damage > Archon.
@@ -220,7 +220,11 @@ multi-choice nodes is not in the file):
   Teachings** (you and your Keeper's melee hits grant each other Flame Training; Dreamer's Path).
 - Start > Skill Speed > **Waking Dream** (Into the Breach) > Chaos Damage > **Threads of Chaos**
   (the old Unravelling, now multi-choice), or > Skill Speed > **Lucid Dreaming** (Remnants 50%
-  increased effect, collected from 50% further; no flame-colour choice any more).
+  increased effect, collected from 50% further; still a choice of Red, Blue or Purple Flames of
+  Chayula).
+- Option text from the official tree (pathofexile2.com/game/passive-skill-tree, read 2026-12-11):
+  Threads of Chaos is one of: Unravelling (the old effect); Chaos Damage from Hits also contributes
+  to Flammability and Ignite Magnitudes; ... to Freeze Buildup; ... to Shock Chance.
 - Start > Damage as Chaos (4% extra) > **Grasp of the Void** (Void Illusion).
 - Start > Leech > **Sap of Nightmares** (leech also from chaos damage).
 - **Gone from the ascendancy**: Embrace the Darkness (Darkness as a damage buffer; the tree keystone

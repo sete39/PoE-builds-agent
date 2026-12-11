@@ -1,7 +1,7 @@
 ---
 game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
-last_verified: 2026-12-08
+last_verified: 2026-12-11
 sources:
   - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Lines are paraphrases written by extraction agents. A script checked that each one comes with an exact quote from the notes and that its numbers appear in that quote; a sample was also read by hand. When wording matters, read the notes."
 note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
@@ -49,7 +49,7 @@ Systemic changes (ailments, debuffs, flasks, charms, Spirit buffs, hazards) and 
 - Sundered Armour: now an additional 25% increased Physical Damage taken (was 20%)
 - Impale: now easier to apply, with new Passive Skill Tree options to invest in it
 - Impale: default stack limit now 20 (was 60)
-- Impale: extracting from a Poisoned target causes an explosion dealing stored damage within 1.5 metres
+- Impale: extracting from a Poisoned target causes an explosion dealing 20% of the stored damage within 1.5 metres and inflicting Festering Wounds (+2% Poison effect per stack, 4 s, max 20); 10/12/26 update, was 100% in the 8 December text
 - Impale: hits that can inflict Impale are now always prevented from extracting it
 - Dreadfist: no longer has the Critical Hits cannot Extract Impale modifier, now automatic from its Critical Hits inflict Impale modifier
 - Freeze and Pin: can now be Consumed on enemies multiple times before immobilisation is removed
@@ -132,11 +132,7 @@ Systemic changes (ailments, debuffs, flasks, charms, Spirit buffs, hazards) and 
 - Unwavering Stance keystone: cannot be Light Stunned
 - Unwavering Stance keystone: Hits taken while Sprinting build up 35% Heavy Stun instead of Heavily Stunning
 - Unwavering Stance keystone: Sprint bonus is halved
-- Dance with Death keystone: reworked and moved to the Duelist area
-- Dance with Death keystone: Hits with Parry Heavily Stun Enemies unless you have Danced with Death
-- Dance with Death keystone: gain Danced with Death for 2 seconds per Monster Power when Heavily Stunning with Parry
-- Dance with Death keystone: Hits taken while using Parry Heavily Stun you unless Parry started within 0.5 seconds
-- Dance with Death keystone: using Parry causes 20% Heavy Stun buildup on you
+- Dance with Death keystone: removed (11/12/26 update; the 8 December text said it was reworked and moved to the Duelist area)
 - Passive Tree: sources of Maximum Endurance, Frenzy and Power Charges removed, except the Notables with Charge bonuses
 - Notables granting Maximum Charges: now +1 Maximum of a Charge (was +2)
 - Notables that had +1 Maximum Charge: now higher values of the paired stats instead
