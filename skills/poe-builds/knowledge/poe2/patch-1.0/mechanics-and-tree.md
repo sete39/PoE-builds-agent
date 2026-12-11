@@ -199,7 +199,53 @@ Any class can use these; they are not Shadow-only.
   Poison small nodes (5% each, 12–19), Fast Acting Toxins (damaging ailments 12% faster, 23), 2 ×
   Faster Ailments (5%, 21–22), Building Toxins (20% reduced poison duration, 20). Supports: Escalating
   Poison (20% less duration), Tacati's Ire (2% faster per Rage; Rage pushes out Darkness). Slower:
-  Idol of Thruldana in martial weapons (10% slower). Many poison notables add duration (Lasting
+  Idol of Thruldana in martial weapons (10% slower on poe2db; see the conflict below). Many poison notables add duration (Lasting
   Toxins, Infused Edge, Instilled Venom, Festering Wounds), which works against this plan.
 - **Cobra Lash**: its first hit on a target with regular poison removes it and inflicts Necrotic
   Poison based on Cobra Lash's damage, on that target and on targets it chains to.
+
+### How short can the regular poison get for Lethal Venom (research 2026-12-11)
+
+Sources (poe2db 1.0 gem, keyword and rune pages, official tree; PoB 0.25.0 data where marked).
+
+- **Supports.** Swift Affliction I: 30% more damaging ailment magnitude (new in 1.0) and 20% less
+  duration of the skill and its damaging ailments. Swift Affliction II: same with 10% less. Acute
+  Affliction (renamed Swift III, same category, so only one of them): 30% less duration, and its 50%
+  more is for non-ailment damage only, so it does nothing for poison. Swift I beats Acute on
+  stacks × magnitude. Escalating Poison (own category, stacks with Swift): 20% less poison duration.
+  Tacati's Ire (lineage, level 65): 2% faster per Rage. Compressed Duration is Skill Effect Duration
+  only, not poison.
+- **Under Lethal Venom only one regular poison is on a target at a time**, so every "+1 poison" line
+  (Building Toxins, Escalating Poison, Viper Strike's dual-wield extra, the idol) does nothing there.
+  Only the duration part counts. Viper Strike's two dual-wield hits land together and the second
+  is blocked, so count poisoning attacks per second, not hits.
+- **Idol of Thruldana conflict:** poe2db 1.0 says martial weapon "Poisons you inflict deal Damage 10%
+  slower, +1 poison"; PoB 0.25.0 data says "25% reduced Poison Duration, +1 poison". Check in game.
+- **Items:** Emerald jewels "Damaging Ailments deal damage (4–6)% faster" (poe2db). "(14–20)% faster"
+  ailments mods exist only in PoB data (not found on poe2db ring, amulet, glove or dagger pages).
+  "50% less Poison Duration": Pathfinder's Overwhelming Toxicity (not Shadow), and a
+  `VolkuurLessPoisonDurationUnique__1` / "Volkuur's Clutch" stat in game data with no poe2db item
+  page (treat as not obtainable).
+- **Cycle model:** a new regular poison lands only on the first poisoning attack after the old one
+  expires, so cycle = attack interval × ceil(duration / attack interval) and Necrotic stacks ≈ 8 /
+  cycle. Shortening the poison below the attack interval gains nothing: the cap is 8 stacks per
+  poisoning attack per second (0.2 s only pays at 5 attacks/s, 0.1 s at 10).
+
+Estimate (our arithmetic; PoB cannot model Lethal Venom): duration D = 4 × (1 − reduced) × less ÷
+(1 + faster). Stacks shown as the range between perfect timing and a full attack interval of waiting.
+
+| Setup | Faster | D | Necrotic stacks at 4 attacks/s |
+|---|---|---|---|
+| Lethal Venom only | 30% | 3.08 s | 2.4–2.6 |
+| + tree faster (8 small, 2 ailment, Fast Acting Toxins) + 2 jewels at 6% | 104% | 1.96 s | about 4 |
+| + Building Toxins | 104% | 1.57 s | 4.4–5.1 |
+| + Escalating Poison | 104% | 1.25 s | 5.3–6.4 |
+| + Swift Affliction I (also 30% more magnitude) | 104% | 1.00 s | 6.4–8.0 |
+| + Tacati's Ire at 30 Rage held | 164% | 0.78 s | 7.8–10.3 |
+| + PoB-only mods (20% faster ailments, idol as 25% reduced) | 184% | 0.50 s | 10.7–16 |
+| + "50% less" unique (not obtainable) | 184% | 0.25 s | 16–32 |
+
+So with sources poe2db confirms, the floor is about 1.0 s (0.75–0.8 s with Tacati's Ire and 30
+Rage); 0.1–0.2 s is not reachable. Unknown, test in game first: whether the 16 s Necrotic copy keeps
+the regular poison's damage per second (if yes, "less duration" costs nothing), whether faster
+applies to it, and any minimum duration or server-tick floor.
