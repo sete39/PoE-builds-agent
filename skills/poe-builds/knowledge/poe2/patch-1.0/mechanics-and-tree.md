@@ -249,3 +249,14 @@ So with sources poe2db confirms, the floor is about 1.0 s (0.75–0.8 s with Tac
 Rage); 0.1–0.2 s is not reachable. Unknown, test in game first: whether the 16 s Necrotic copy keeps
 the regular poison's damage per second (if yes, "less duration" costs nothing), whether faster
 applies to it, and any minimum duration or server-tick floor.
+
+**Fast Rot (Undying Hate).** An Abyssal notable that Undying Hate (Timeless jewel, Very Large
+radius, in 1.0 data with 4 Desecrations) can put on a conquered notable, depending on the seed:
+"2% increased Magnitude of Damaging Ailments per 10 Tribute; 1% reduced Duration of Damaging
+Ailments per 10 Tribute" (poe2db). Each allocated small passive in the radius becomes "+5 to
+Tribute" and loses its own stat; attribute nodes keep theirs and add +3 (PoB 0.25 PassiveSpec).
+Notables in the radius are replaced too. So the jewel must sit away from the Faster Poison nodes
+and Building Toxins (socket 53779 covers two Faster Poison nodes and Building Toxins; 51396 covers
+none). Estimate: about 100 Tribute gives 10% reduced, which is additive with Building Toxins, so
+1.00 s becomes about 0.88 s (roughly one more Necrotic stack). PoB 0.25 has no seed table, so it
+cannot show which seed gives Fast Rot on which notable.
