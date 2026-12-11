@@ -7,8 +7,8 @@
   },
   "poe2": {
     "repo": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git",
-    "ref": "v0.23.1",
+    "ref": "v0.24.0",
     "game_version": "0.5",
-    "notes": "Last release 2026-07-28. Likely incomplete for 0.5.5; will not support 1.0 (2026-12-11) until a new release."
+    "notes": "0.24.0 (2026-12-08) still calculates 0.5 rules: 0_5 tree, no 1.0 gems (checked 2026-12-11). PoB's dev branch added the 1.0 passive tree on 2026-12-11 (commit be5bcfb) but still had no 1.0 gems (no Viper Strike, Cyclone or Fire Trap in Gems.lua)."
   }
 }

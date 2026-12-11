@@ -1,8 +1,9 @@
 ---
 game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
-last_verified: 2026-12-08
+last_verified: 2026-12-11
 sources:
+  - "PathOfBuilding-PoE2 dev branch src/TreeData/1_0/tree.lua (commit be5bcfb, 2026-12-11; the 1.0 passive tree data, tier 2): every node name, stat line and connection below was checked against it on 2026-12-11. Multi-choice options are not in that file."
   - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, 2026-12-08; tier 1): six screenshots of the Knight, Assassin and Infiltrator ascendancy trees. Transcribed by an agent; Knight1, Knight2 and Assassin part 1 checked by eye, and Assassin part 2 plus both Infiltrator images re-transcribed blind by a second agent with no differences in any text or number."
 note: "Only the highlighted notables have text in the images; small nodes, exact connections and some granted skills (Cadigan's Forge choices) are not shown. Master at Arms has no image, and the official full-release page (pathofexile2.com/fullrelease, checked 2026-12-08) gives it only a one-line description. Values are the images' (gem level 15/18 tooltips), not PoB numbers."
 topic: "PoE2 1.0.0: new ascendancies (Knight, Assassin, Infiltrator)"
@@ -337,3 +338,38 @@ Flavour: The King of Kalguur's personal forge is tended by untold hammers. Legen
 - Exact tree connections cannot be reliably read; only rough positions given.
 - "Remnants of Kalguur" / "Fragments Of The Past" capitalisation as shown; no [illegible] words.
 - Killstreak milestone 600 line wraps ("per second up to 40%"); transcribed as read. The "1"/"2" numerals mark choice nodes (see Veil of Night).
+
+---
+## Checked against the 1.0 tree data (PoB dev, 2026-12-11)
+
+PoB's dev branch added the 1.0 passive tree on 2026-12-11. Its node text and connections match the
+images for Knight and Infiltrator. Multi-choice nodes (Bannerlord, The Grand Heist, Into the
+Shadows, Threads of Chaos) have no options in that file, so their options still come from the images.
+
+**Assassin: launch values differ from the images**
+- Lethal Venom: Non-Necrotic Poison you inflict has **50%** chance to be re-inflicted as Necrotic
+  Poison after expiring, unscalable duration **16 seconds** (images: 20%, 20 seconds). The other two
+  lines are unchanged (30% faster; one non-Necrotic Poison per target).
+- Reaper's Touch: 15% more Damage against **Rare and Unique** enemies (images: Unique only).
+- The node shown as Veil of Night / Elusive Shade is called **Into the Shadows** in the data
+  ("Grants Skill: Into The Shadows", no option text). This fits the reading that Veil of Night and
+  Elusive Shade are its two options.
+- Paths (2 points each, from the start): Poison Damage (12% poison magnitude) > Lethal Venom;
+  Reduced Enemy Detection Range > Into the Shadows; Movement Speed while Stealthed > Dark Fortune
+  (also reachable through Darkness Effect > Ambush Damage); Critical Damage vs Uniques > Reaper's
+  Touch; Damage vs Uniques > Prospero's Blade (Soul Contracts, Prospero's Coins);
+  Mark Effect > Marked for Death (Assassin's Mark); Ambush Damage > First Blood (Bloodstalker);
+  Reaper's Touch > Life and Mana on Kill > Soul Collector.
+
+**Master at Arms (Duelist) is in the 1.0 tree data**, though GGG's November press release said it
+would come later; check in game whether it can be chosen. Main nodes:
+- Manifold Master: an additional Weapon Set, 1 free Weapon Mastery per Weapon Set, martial weapons
+  20% reduced attribute requirements, 6 passive points become Weapon Set points. Behind it,
+  Weapon Masteries: Bombardment, Consideration, Conviction, Determination, Malice, Pinpoint, Ruin.
+- Formative Years ("select a clever trick learned in your youth") and Traditions of Combat (choice of
+  Karui, Maraketh or Vaal Artefacts).
+- Lessons in War: "Select a Skill learned from your time with a Warband"; four Warband nodes reveal
+  more passives. Skill-specific notables include Avalanche, Deadly Current, Forged in Pain,
+  From the Ashes, Heat Mirage, Lightning Strikes, Molten Offering, Mountain's Favour, Myriad Flurry,
+  One with Winter, The Storm Lord and Tsoatha's Blessing.
+- Read `luajit` dumps of the data for exact text; these are summaries.

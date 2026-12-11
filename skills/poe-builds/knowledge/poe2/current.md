@@ -2,7 +2,7 @@
 game: poe2
 game_version: "0.5.5h live until 1.0.0 launches 2026-12-11; this file describes 1.0.0 from the official notes"
 leagues: "Conquerors of Wraeclast (1.0, from 2026-12-11; SC, HC and SSF); Standard and Hardcore. Early Access league character creation closed with 1.0"
-pob_support: "PoB-PoE2 0.23.1 (2026-07-28), the latest release on 2026-12-08: models 0.5, not 1.0"
+pob_support: "PoB-PoE2 0.24.0 (2026-12-08), the latest release on 2026-12-11: still models 0.5 (0_5 tree, no 1.0 gems). The dev branch has the 1.0 tree (2026-12-11) but no 1.0 gems yet"
 last_verified: 2026-12-08
 notes_checked: "1.0.0 notes read in full on 2026-12-08, including the 'Updates for 8th December' log"
 expires: "When GGG amends the 1.0.0 notes or posts 1.0 hotfixes; when PoB-PoE2 ships a 1.0 release"
@@ -11,6 +11,7 @@ sources:
   - https://www.pathofexile.com/forum/view-thread/4013917 (official 1.0 press release, 2026-11-11; tier 1)
   - https://poe2db.tw/us/Version_1.0.0 (2026-12-03 compilation of GGG interviews; tier 3; only for claims the notes don't cover)
   - poe-agent version-check 2026-12-08 (PoB-PoE2 latest tag v0.23.1; poe.ninja lists only Standard and Hardcore for PoE2)
+  - poe-agent version-check 2026-12-11 (PoB-PoE2 v0.24.0, still 0.5 data; dev branch commit be5bcfb adds the 1.0 tree)
 ---
 
 # PoE2: current state (1.0.0 "Full Release", launching 2026-12-11)
@@ -152,7 +153,7 @@ the fortress or quest objectives; league pinnacle bosses give 3 points in their 
 | Bleed support removed; bleed 8 s | Confirmed (8 s on monsters only; magnitude doubled to 30%) |
 | Poison duration "probably 6 s" | **Wrong: 4 s**. One gas-cloud poison per target and Necrotic Poison stacking freely: confirmed |
 | Gemling nerf | Confirmed in effect: most of the 78 Advanced Thaumaturgy quality effects listed were reduced or replaced with different effects; a few rose (Frostflame Nova, Skyfall, Herald of Blood) |
-| Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree: unresolved |
+| Master of Arms after launch (press release) | Notes list "New Ascendancy: The Master at Arms" without a tree; the 1.0 tree data (PoB dev, 2026-12-11) has its nodes. Check in game whether it can be chosen |
 | Reworks of Infernalist, Blood Mage, Acolyte, Mercenary | Infernalist, Blood Mage, Acolyte: confirmed large reworks. Mercenary: Gemling's 78 quality effects changed, Witchhunter's Sorcery Ward cap 32,000 → 5,000, smaller Tactician changes |
 | Up to 6 charm slots | Confirmed |
 | Maces lose fixed attack times | Confirmed in general: Total Attack Time removed from all skills |

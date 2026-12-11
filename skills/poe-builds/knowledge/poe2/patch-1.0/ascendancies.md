@@ -1,7 +1,7 @@
 ---
 game: poe2
 game_version: "1.0.0 (Full Release, live 2026-12-11)"
-last_verified: 2026-12-08
+last_verified: 2026-12-11
 sources:
   - "https://pathofexile2.com/news/683 (official 1.0.0 patch notes, posted 2026-12-08 with an 'Updates for 8th December' log; tier 1). Lines are paraphrases written by extraction agents. A script checked that each one comes with an exact quote from the notes and that its numbers appear in that quote; a sample was also read by hand. When wording matters, read the notes."
 note: "Patch-note text only: no PoB numbers (PoB-PoE2 has no 1.0 release yet). GGG may amend the notes before or after launch; re-check against the page when it matters."
@@ -201,6 +201,7 @@ Changes to the 0.5 ascendancies. No changes are listed for Amazon, Stormweaver, 
 
 ## Acolyte of Chayula
 
+From the notes:
 - **Order of the Keepers**: new passive granting a Keeper of the Flame Companion that uses socketed Quarterstaff Attacks
 - **Shared Teachings**: new passive granting Dreamer's Path, swapping places with your Keeper and exploding the body left behind
 - **Herald of the Dreamer**: new passive granting Herald of Chayula, Decay on Attack Hits and Chaos explosions; Dreamer's Wrath skill
@@ -209,6 +210,21 @@ Changes to the 0.5 ascendancies. No changes are listed for Amazon, Stormweaver, 
 - **Inner Turmoil**: passive removed
 - **Void Illusion**: the illusion is now a Shade; otherwise unchanged
 - **Archon of Chayula**: now has the Sustained tag
+
+From the 1.0 tree data (PoB dev branch, commit be5bcfb, read 2026-12-11; option text for
+multi-choice nodes is not in the file):
+- Start > Chaos Resistance (+7%) > **Chayula's Gift** (+10% max chaos res, chaos res doubled, 20% of
+  physical damage taken as chaos) > Chaos Damage > **Archon of Chayula**.
+- Start > Chaos Damage > **Herald of the Dreamer** (Herald of Chayula) > Chaos Damage > Archon.
+- Start > Skill Speed > **Order of the Keepers** (Keeper of the Flame) > Skill Speed > **Shared
+  Teachings** (you and your Keeper's melee hits grant each other Flame Training; Dreamer's Path).
+- Start > Skill Speed > **Waking Dream** (Into the Breach) > Chaos Damage > **Threads of Chaos**
+  (the old Unravelling, now multi-choice), or > Skill Speed > **Lucid Dreaming** (Remnants 50%
+  increased effect, collected from 50% further; no flame-colour choice any more).
+- Start > Damage as Chaos (4% extra) > **Grasp of the Void** (Void Illusion).
+- Start > Leech > **Sap of Nightmares** (leech also from chaos damage).
+- **Gone from the ascendancy**: Embrace the Darkness (Darkness as a damage buffer; the tree keystone
+  Embrace the Night now gives a similar Nightguard buffer), Deepening Shadows and Inner Turmoil.
 
 ## Martial Artist
 
