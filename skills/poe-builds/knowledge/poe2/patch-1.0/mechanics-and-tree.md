@@ -183,3 +183,23 @@ Any class can use these; they are not Shadow-only.
   dagger Attack, 9 s cooldown; dash in a direction, enter Stealth, leave a Shade that hits and Blinds
   within 2.5 m (Uniques within 8 m). A kill resets the cooldown if it has no uses left and you are
   not in Stealth. Usable while using other skills.
+
+## Poison speed and Necrotic Poison (keyword text and official tree, read 2026-12-11)
+
+- **Poison** lasts 4 s by default (keyword text). **Necrotic Poison** behaves like regular poison but
+  does not count toward the poison limit (any number can stack) and can never spread.
+- "Poisons deal damage X% faster" shortens the poison and raises its damage per second, total
+  unchanged (PoB 0.24 divides duration by the faster rate; PoB has no Necrotic Poison or Lethal Venom).
+- Assassin's **Lethal Venom**: 30% faster; no new regular poison while one is on the target; an
+  expiring regular poison has a 50% chance to come back as Necrotic for an unscalable 16 s. So the
+  shorter the regular poison and the sooner you re-poison after it expires, the more Necrotic
+  stacks build up (estimate: 0.5 × 16 / cycle time). Unverified: whether the Necrotic copy keeps the
+  original magnitude and the faster rate.
+- Shortening sources on the official tree (distance in nodes from the Shadow/Monk start): 8 × Faster
+  Poison small nodes (5% each, 12–19), Fast Acting Toxins (damaging ailments 12% faster, 23), 2 ×
+  Faster Ailments (5%, 21–22), Building Toxins (20% reduced poison duration, 20). Supports: Escalating
+  Poison (20% less duration), Tacati's Ire (2% faster per Rage; Rage pushes out Darkness). Slower:
+  Idol of Thruldana in martial weapons (10% slower). Many poison notables add duration (Lasting
+  Toxins, Infused Edge, Instilled Venom, Festering Wounds), which works against this plan.
+- **Cobra Lash**: its first hit on a target with regular poison removes it and inflicts Necrotic
+  Poison based on Cobra Lash's damage, on that target and on targets it chains to.
