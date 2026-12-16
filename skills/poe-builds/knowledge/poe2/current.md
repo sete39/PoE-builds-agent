@@ -2,7 +2,7 @@
 game: poe2
 game_version: "0.5.5h live until 1.0.0 launches 2026-12-11; this file describes 1.0.0 from the official notes"
 leagues: "Conquerors of Wraeclast (1.0, from 2026-12-11; SC, HC and SSF); Standard and Hardcore. Early Access league character creation closed with 1.0"
-pob_support: "PoB-PoE2 0.24.0 (2026-12-08), the latest release on 2026-12-11: still models 0.5 (0_5 tree, no 1.0 gems). The dev branch has the 1.0 tree (2026-12-11) but no 1.0 gems yet"
+pob_support: "PoB-PoE2 0.26.0 (2026-12-14): 1.0 tree (from 0.25.0) and 1.0 skills, supports and wording. Still no Shade echoes, Lethal Venom/Necrotic Poison stacking or Herald of Chayula Decay explosions (checked 2026-12-16)"
 last_verified: 2026-12-11
 notes_checked: "1.0.0 notes read in full on 2026-12-08, including the 'Updates for 8th December' log"
 expires: "When GGG amends the 1.0.0 notes or posts 1.0 hotfixes; when PoB-PoE2 ships a 1.0 release"
@@ -12,17 +12,18 @@ sources:
   - https://poe2db.tw/us/Version_1.0.0 (2026-12-03 compilation of GGG interviews; tier 3; only for claims the notes don't cover)
   - poe-agent version-check 2026-12-08 (PoB-PoE2 latest tag v0.23.1; poe.ninja lists only Standard and Hardcore for PoE2)
   - poe-agent version-check 2026-12-11 (PoB-PoE2 v0.24.0, still 0.5 data; dev branch commit be5bcfb adds the 1.0 tree)
+  - "PoB-PoE2 v0.26.0 (2026-12-14) pinned 2026-12-16"
+  - "Official hotfix and 1.0.0b posts plus What We Are Working On (2026-12-15), read 2026-12-16: see patch-1.0/launch-week.md"
   - "Official passive tree, pathofexile2.com/game/passive-skill-tree (data: /internal-api/content/game-passive-skill-tree), read 2026-12-11; tier 1"
   - "1.0.0 notes update logs for 10/12/26 and 11/12/26 (NZT), read 2026-12-11; tier 1"
 ---
 
 # PoE2: current state (1.0.0 "Full Release", launching 2026-12-11)
 
-> **PoB-PoE2 does not model 1.0.** Until a PoB-PoE2 release supports 1.0, every PoB number
-> for a 1.0 build is a 0.5 number: crit, ailments, supports, uniques, tree and bases have all
-> changed. Advise from the notes, say the numbers are 0.5 numbers, and re-measure once PoB
-> updates (`workflows/patch-sync.md`). The new tree's data was not in the notes ("available
-> shortly before release").
+> **PoB-PoE2 0.26.0 models 1.0** (tree, skills, supports). It does not model Shade echoes,
+> Lethal Venom/Necrotic Poison stacking or Herald of Chayula's Decay explosions; judge those from
+> the skill text. Launch-week patches, announced changes and community signals:
+> `patch-1.0/launch-week.md`.
 
 Detail per topic, paraphrased from the notes (a script checked each line's quote and numbers
 against the notes; a sample was read by hand):
