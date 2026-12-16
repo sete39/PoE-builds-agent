@@ -7,8 +7,8 @@
   },
   "poe2": {
     "repo": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git",
-    "ref": "v0.24.0",
-    "game_version": "0.5",
-    "notes": "0.24.0 (2026-12-08) still calculates 0.5 rules: 0_5 tree, no 1.0 gems (checked 2026-12-11). PoB's dev branch added the 1.0 passive tree on 2026-12-11 (commit be5bcfb) but still had no 1.0 gems (no Viper Strike, Cyclone or Fire Trap in Gems.lua)."
+    "ref": "v0.26.0",
+    "game_version": "1.0",
+    "notes": "0.26.0 (2026-12-14) adds 1.0 skills, supports and wording on top of 0.25.0's 1.0 tree (2026-12-11). Still no Lethal Venom or Necrotic Poison stacking model (checked 2026-12-16). Renames Darkness to Nightguard."
   }
 }

@@ -637,15 +637,17 @@ end
 -- Mod pool of a base
 ---------------------------------------------------------------------------
 local function findBase(name)
+	-- PoB keys bases by display name up to 0.25 and by metadata id from 0.26 (with b.name).
 	local bases = D().itemBases
-	if bases[name] then return name, bases[name] end
-	local q, cands = lower(name), {}
-	for n, b in pairs(bases) do
+	if bases[name] then return bases[name].name or name, bases[name] end
+	local q, cands, byName = lower(name), {}, {}
+	for key, b in pairs(bases) do
+		local n = b.name or key
 		if lower(n) == q then return n, b end
-		if lower(n):find(q, 1, true) then cands[#cands + 1] = n end
+		if lower(n):find(q, 1, true) and not byName[n] then cands[#cands + 1] = n; byName[n] = b end
 	end
 	table.sort(cands)
-	if #cands == 1 then return cands[1], bases[cands[1]] end
+	if #cands == 1 then return cands[1], byName[cands[1]] end
 	while #cands > 20 do table.remove(cands) end
 	error(("no base named '%s'%s"):format(name, #cands > 0 and ("; matches: " .. table.concat(cands, " | ")) or ""))
 end

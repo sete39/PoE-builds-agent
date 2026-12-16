@@ -649,8 +649,13 @@ function commands.search_data(args)
 		end
 	end
 	if kind == "any" or kind == "base" then
-		for name, base in pairs(((build and build.data) or data).itemBases or {}) do
-			if name:lower():find(q, 1, true) then add({ kind = "base", name = name, type = base.type, req = base.req }) end
+		local seen = {}
+		for key, base in pairs(((build and build.data) or data).itemBases or {}) do
+			local name = base.name or key  -- PoB 0.26+ keys PoE2 bases by metadata id
+			if not seen[name] and name:lower():find(q, 1, true) then
+				seen[name] = true
+				add({ kind = "base", name = name, type = base.type, req = base.req })
+			end
 		end
 	end
 	return res
