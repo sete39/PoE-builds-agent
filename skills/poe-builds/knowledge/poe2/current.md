@@ -1,6 +1,6 @@
 ---
 game: poe2
-game_version: "0.5.5h live until 1.0.0 launches 2026-12-11; this file describes 1.0.0 from the official notes"
+game_version: "1.0.0b Hotfix 3 (1.0 live since 2026-12-11)"
 leagues: "Conquerors of Wraeclast (1.0, from 2026-12-11; SC, HC and SSF); Standard and Hardcore. Early Access league character creation closed with 1.0"
 pob_support: "PoB-PoE2 0.26.0 (2026-12-14): 1.0 tree (from 0.25.0) and 1.0 skills, supports and wording. Still no Shade echoes, Lethal Venom/Necrotic Poison stacking or Herald of Chayula Decay explosions (checked 2026-12-16)"
 last_verified: 2026-12-11
@@ -18,7 +18,7 @@ sources:
   - "1.0.0 notes update logs for 10/12/26 and 11/12/26 (NZT), read 2026-12-11; tier 1"
 ---
 
-# PoE2: current state (1.0.0 "Full Release", launching 2026-12-11)
+# PoE2: current state (1.0 "Full Release", live since 2026-12-11)
 
 > **PoB-PoE2 0.26.0 models 1.0** (tree, skills, supports). It does not model Shade echoes,
 > Lethal Venom/Necrotic Poison stacking or Herald of Chayula's Decay explosions; judge those from

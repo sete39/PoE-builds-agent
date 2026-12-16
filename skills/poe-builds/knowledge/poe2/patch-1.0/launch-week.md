@@ -20,7 +20,7 @@ Latest live patch: **1.0.0b Hotfix 3**. No 1.0.0c or 1.0.1 yet.
 Build-relevant lines, quoted:
 - 1.0.0 Hotfix 4 (2026-12-12): "Shroud is temporarily not able to kill enemies with Hits, and cannot
   inflict damaging ailments." No later post lifts this (checked to 1.0.0b Hotfix 3).
-- Known issue (2026-12-12, GGG live updates): increases to maximum Darkness show wrong in the UI; you
+- Known issue (2026-12-12 10:20 PM, GGG live updates, pathofexile2.com/news/1758): increases to maximum Darkness show wrong in the UI; you
   can exceed the displayed maximum up to your real maximum. No fix posted yet.
 - 1.0.0b (2026-12-14):
   - Festering Wounds from extracting Impale on poisoned enemies now last 8 s (was 4 s).
@@ -59,7 +59,8 @@ Shadow clear-speed changes:
   pool, not this resource.
 - **Nightguard** is the pool from the keystone **Embrace the Night** (14 points from the Monk start):
   "You have no Spirit", base 100 Nightguard +10 per level, damage taken is reserved from Nightguard
-  first for 5 s. No Spirit means no Herald of Chayula.
+  first for 5 s. GGG's notes call Herald of Chayula a "Reservation Skill" (poe2db shows no Spirit
+  figure), so our reading is that no Spirit means no Herald of Chayula.
 
 ## What PoB 0.26 can and cannot calculate here
 
@@ -72,7 +73,7 @@ Shadow clear-speed changes:
 ## Herald of Chayula and Decay (poe2db 1.0 text)
 
 - Herald of Chayula (Attack, Persistent, AoE, Chaos, Herald, Payoff; needs a martial weapon):
-  "Non-Herald Attack Hits inflict (4–108) Decay" (4 at gem level 1, 108 at 20); attack killing blows
+  "Non-Herald Attack Hits inflict (4–108) Decay" (4 at gem level 1, 108 at 20, 194 at 25, 346 at 30); attack killing blows
   on Decayed targets cause an explosion that "Deals 1 Chaos damage per Decay Consumed", is "not based
   on Weapon Damage", can't be evaded, 2 m radius.
 - Dreamer's Wrath (from Herald of the Dreamer): makes the Herald explode on a living Decayed target;
@@ -108,8 +109,9 @@ The Mobalytics guide itself blocks us, and its third-party copies were not used.
 - Levelling: Shroud, then Viper Strike, Ethereal Knives, Blade of Night, Shadow Assault. Early boss
   rotation: Blade of Night, Shroud away, Ethereal Knives for Impales, then a Viper Strike Ambush.
 - Ascendancy: Waking Dream, Lucid Dreaming (chaos Remnants only), Herald of the Dreamer, Archon.
-- Keystone Withering Disintegration ("Withered you inflict also increases Chaos Hit Damage Taken;
-  You deal no Damage over Time"), so no poison.
+- Keystone choice not confirmed from an allowed source (the sources that list one were excluded).
+  Withering Disintegration (poe2db: "Withered you inflict also increases Chaos Hit Damage Taken;
+  You deal no Damage over Time") fits a chaos-hit build but rules out poison; ask the player.
 - Defence: life with evasion/ES early, then ES/evasion hybrid; Chaos Inoculation later with gear.
 - Caveats from the summaries: hard boss rotation, crit depends on gear, endgame untested at guide
   time; Archon's Breach questline reportedly bugged (unverified).

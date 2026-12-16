@@ -263,6 +263,10 @@ cannot show which seed gives Fast Rot on which notable.
 
 ### Conversion skills: Viper's Bite and Cobra Lash (new in 1.0, poe2db 2026-12-11)
 
+> **Announced 2026-12-15, not live yet:** Cobra Lash will spread the target's non-Necrotic poisons
+> without consuming them and prefer chaining to unpoisoned enemies (GGG "What We Are Working On").
+> The Cobra Lash lines below describe the live 1.0.0b text. See `launch-week.md`.
+
 - **Viper's Bite** (tier 9 dagger Strike, Dex/Int, 70% attack speed, 182–312% damage; dual wield:
   each weapon hits separately at 35% less): if the target is poisoned, all regular poison on it
   becomes Necrotic and its duration is refreshed. Inflicting Necrotic Poison whose total predicted
