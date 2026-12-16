@@ -276,7 +276,7 @@ local function idSets(tabKey, orderKey, setsKey, activeKey, service, extra)
 end
 
 KINDS.item_set = idSets("itemsTab", "itemSetOrderList", "itemSets", "activeItemSetId", "ItemSetService",
-	function(_, s, e) e.weapon_set = s.useSecondWeaponSet and 2 or 1 end)
+	function(_, s, e) e.weapon_set = tonumber(s.weaponSet) or (s.useSecondWeaponSet and 2 or 1) end)
 KINDS.item_set.label = "Item set"
 KINDS.item_set.use = function(b, i) b.itemsTab:SetActiveItemSet(KINDS.item_set.id(b, i)) end
 KINDS.item_set.copy = function(b, title)
@@ -406,8 +406,18 @@ end
 ---------------------------------------------------------------------------
 -- Weapon sets (PoE2: items, passives and skills per set; PoE1: weapon swap items only)
 ---------------------------------------------------------------------------
+-- PoB up to 0.24 keeps a boolean itemSet.useSecondWeaponSet; 0.25+ keeps itemSet.weaponSet (1-3).
+local function itemSetWeaponSet(itemSet)
+	if not itemSet then return 1 end
+	return tonumber(itemSet.weaponSet) or (itemSet.useSecondWeaponSet and 2 or 1)
+end
+
+local function setItemSetWeaponSet(itemSet, set)
+	if itemSet.weaponSet ~= nil then itemSet.weaponSet = set else itemSet.useSecondWeaponSet = set == 2 end
+end
+
 local function activeWeaponSet(b)
-	return b.itemsTab.activeItemSet and b.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1
+	return itemSetWeaponSet(b.itemsTab.activeItemSet)
 end
 
 local function slotWeaponSet(b, slotName)
@@ -423,7 +433,7 @@ function C.set_weapon_set(args)
 	if set ~= 1 and set ~= 2 then error("args.set must be 1 or 2") end
 	local from = activeWeaponSet(b)
 	if from ~= set then
-		b.itemsTab.activeItemSet.useSecondWeaponSet = set == 2
+		setItemSetWeaponSet(b.itemsTab.activeItemSet, set)
 		local main = b.skillsTab.socketGroupList[b.mainSocketGroup]
 		if main and main.slot and slotWeaponSet(b, main.slot) == from then
 			for index, sg in ipairs(b.skillsTab.socketGroupList) do
@@ -613,4 +623,5 @@ end
 
 -- Shared with later extensions (ext/analysis.lua): PoB's act table, level estimate, lab hints.
 ctx.points = { actTable = actTable, estimateLevel = estimateLevel, ascendancyExpected = ascendancyExpected,
-	activeWeaponSet = activeWeaponSet, slotWeaponSet = slotWeaponSet }
+	activeWeaponSet = activeWeaponSet, slotWeaponSet = slotWeaponSet,
+	itemSetWeaponSet = itemSetWeaponSet, setItemSetWeaponSet = setItemSetWeaponSet }

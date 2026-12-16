@@ -572,13 +572,13 @@ function C.dps_breakdown(args)
 		local sets = { [active] = res.current }
 		local other = active == 1 and 2 or 1
 		local itemSet = b.itemsTab.activeItemSet
-		local saved = itemSet.useSecondWeaponSet
+		local saved = P.itemSetWeaponSet(itemSet)
 		local ok, out = pcall(function()
-			itemSet.useSecondWeaponSet = other == 2
+			P.setItemSetWeaponSet(itemSet, other)
 			local _, base2 = b.calcsTab.calcs.getMiscCalculator(b)
 			return base2
 		end)
-		itemSet.useSecondWeaponSet = saved
+		P.setItemSetWeaponSet(itemSet, saved)
 		if not ok then error(out, 0) end
 		sets[other] = measure(out, other)
 		for s = 1, 2 do
