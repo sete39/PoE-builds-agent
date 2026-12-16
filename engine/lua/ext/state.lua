@@ -425,6 +425,18 @@ local function slotWeaponSet(b, slotName)
 	return slot and slot.weaponSet
 end
 
+-- Main socket group after switching weapon set from -> set: a main group bound to the old set's
+-- weapon slot moves to the first group bound to the new set's slot (otherwise unchanged).
+local function mainGroupForSet(b, from, set)
+	local main = b.skillsTab.socketGroupList[b.mainSocketGroup]
+	if main and main.slot and slotWeaponSet(b, main.slot) == from then
+		for index, sg in ipairs(b.skillsTab.socketGroupList) do
+			if sg.slot and slotWeaponSet(b, sg.slot) == set then return index end
+		end
+	end
+	return b.mainSocketGroup
+end
+
 -- Mirrors ItemsTab's weaponSwap1/weaponSwap2 buttons (including moving the main skill).
 function C.set_weapon_set(args)
 	ctx.requireBuild()
@@ -434,12 +446,7 @@ function C.set_weapon_set(args)
 	local from = activeWeaponSet(b)
 	if from ~= set then
 		setItemSetWeaponSet(b.itemsTab.activeItemSet, set)
-		local main = b.skillsTab.socketGroupList[b.mainSocketGroup]
-		if main and main.slot and slotWeaponSet(b, main.slot) == from then
-			for index, sg in ipairs(b.skillsTab.socketGroupList) do
-				if sg.slot and slotWeaponSet(b, sg.slot) == set then b.mainSocketGroup = index; break end
-			end
-		end
+		b.mainSocketGroup = mainGroupForSet(b, from, set)
 		b.itemsTab:AddUndoState()
 		ctx.recalc()
 	end
@@ -624,4 +631,5 @@ end
 -- Shared with later extensions (ext/analysis.lua): PoB's act table, level estimate, lab hints.
 ctx.points = { actTable = actTable, estimateLevel = estimateLevel, ascendancyExpected = ascendancyExpected,
 	activeWeaponSet = activeWeaponSet, slotWeaponSet = slotWeaponSet,
-	itemSetWeaponSet = itemSetWeaponSet, setItemSetWeaponSet = setItemSetWeaponSet }
+	itemSetWeaponSet = itemSetWeaponSet, setItemSetWeaponSet = setItemSetWeaponSet,
+	mainGroupForSet = mainGroupForSet }
