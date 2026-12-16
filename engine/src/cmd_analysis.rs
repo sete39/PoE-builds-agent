@@ -358,7 +358,8 @@ fn verify_other_set(session: &str, res: &Value) -> Result<Value> {
     let Some(pred) = res["weapon_sets"].as_array().and_then(|s| s.get((other - 1) as usize)) else { bail!("no weapon set data") };
     load_scratch(session)?;
     let out = (|| -> Result<Value> {
-        let code = format!("build.itemsTab.activeItemSet.useSecondWeaponSet = {}; build.buildFlag = true; runCallback('OnFrame'); runCallback('OnFrame'); return true", other == 2);
+        // PoB up to 0.24: boolean useSecondWeaponSet; 0.25+: numbered weaponSet (1-3).
+        let code = format!("local s = build.itemsTab.activeItemSet; if s.weaponSet ~= nil then s.weaponSet = {other} else s.useSecondWeaponSet = {} end; build.buildFlag = true; runCallback('OnFrame'); runCallback('OnFrame'); return true", other == 2);
         daemon::call(VERIFY_SESSION, None, "lua", json!({ "code": code }))?;
         let mut pred_stats = Map::new();
         if let Some(o) = pred["main_skill"].as_object() {

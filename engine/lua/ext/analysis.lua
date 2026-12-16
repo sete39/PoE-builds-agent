@@ -572,17 +572,13 @@ function C.dps_breakdown(args)
 		local sets = { [active] = res.current }
 		local other = active == 1 and 2 or 1
 		local itemSet = b.itemsTab.activeItemSet
-		local saved, savedMain = P.itemSetWeaponSet(itemSet), b.mainSocketGroup
+		local saved = P.itemSetWeaponSet(itemSet)
 		local ok, out = pcall(function()
-			-- Same main-group move as set_weapon_set: PoB 0.25+ derives the calculated weapon set
-			-- from the main socket group, so it must follow the switch here too.
-			b.mainSocketGroup = P.mainGroupForSet(b, active, other)
 			P.setItemSetWeaponSet(itemSet, other)
 			local _, base2 = b.calcsTab.calcs.getMiscCalculator(b)
 			return base2
 		end)
 		P.setItemSetWeaponSet(itemSet, saved)
-		b.mainSocketGroup = savedMain
 		if not ok then error(out, 0) end
 		sets[other] = measure(out, other)
 		for s = 1, 2 do
