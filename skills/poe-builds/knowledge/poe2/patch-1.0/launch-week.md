@@ -86,6 +86,26 @@ Shadow clear-speed changes:
   mods exist (PoB data), and "3% increased Decay inflicted per 100 maximum Life".
 - Keyword: Decay "does not inherently affect the target". Unknown: any cap on Decay per target,
   whether Shade echo hits inflict Decay, and which damage modifiers apply to the explosion.
+- The "Decay" support gem (T3: 25% less damage, 100% more Decay) lists only Essence Drain and
+  Profane Ritual on poe2db; PoB 0.26 does not offer it for Herald of Chayula.
+
+## Impales without Archon of Chayula (checked 2026-12-16/17, poe2db text + PoB 0.26 supports-for)
+
+Why it matters: impaling an Engulfed in Darkness target grants the impaler 1 Darkness (up to 50/s).
+Archon's Chayula's Will is the hands-free source late; before it:
+
+- Impale support (T4 Dex, cost x120%): "Supported Skills Impale 1 times on Hit" but the supported skill
+  "cannot Extract Impales". PoB lets it support Blade of Night, Shadow Assault and Herald of Chayula,
+  and the Engulf in Darkness skill that Blade of Night triggers (PoB lists that skill as a separate
+  group skill that accepts Impale). Whether one Impale gem in the Blade of Night socket group covers
+  the triggered skill in game is untested.
+- Impaling Blade I/II/III (T1/T3/T5, cost x110%): Strikes you use yourself periodically raise a giant
+  sword at a target in front (5 s cooldown); II and III add "Impales 1 times on Hit". PoB allows it
+  on Blade of Night and Shadow Assault; not on Wind Dancer.
+- Ethereal Knives used from Stealth: no hit, "Impales targets 1 times as though Hitting", Spectral,
+  does not break Stealth. Manual, but many Impales per cast (projectile count).
+- Wind Dancer accepts neither support in PoB 0.26.
+- Rule of thumb: put Impale on the clear/apply skill, keep it off the skill that should extract.
 
 ## Community signals for Acolyte of Chayula (tier 4, launch week, low confidence)
 
